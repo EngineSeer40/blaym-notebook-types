@@ -123,7 +123,8 @@ export interface RunOutputs {
 
 /**
  * A cell as it is in a snapshot and in the rebuilt state. `outputs` are grouped
- * by the run that produced them; the latest run is what Jupyter shows.
+ * by the run that produced them. A re-run replaces the cell's earlier finished
+ * groups; only groups of runs still in progress are kept beside the new one.
  * @additionalProperties false
  */
 export interface NotebookCell {
@@ -1172,6 +1173,38 @@ export interface SetActiveBranchRefused {
 }
 
 export type SetActiveBranchResponse = SetActiveBranchOk | SetActiveBranchRefused;
+
+/**
+ * Give a branch a new name. History is not touched: the name is kept beside it, and the latest
+ * name wins.
+ * @additionalProperties false
+ */
+export interface RenameBranchRequest {
+  explorationId: string;
+  branchId: string;
+  /** Trimmed, 1 to 80 characters. */
+  name: string;
+}
+
+export type RenameBranchRefusalReason = 'unknown_branch' | 'invalid_name' | 'unauthorized';
+
+/** @additionalProperties false */
+export interface RenameBranchOk {
+  status: 'ok';
+  branchId: string;
+  /** The name as stored (trimmed). */
+  name: string;
+}
+
+/** @additionalProperties false */
+export interface RenameBranchRefused {
+  status: 'refused';
+  reason: RenameBranchRefusalReason;
+  /** A short plain-language explanation. */
+  detail: string;
+}
+
+export type RenameBranchResponse = RenameBranchOk | RenameBranchRefused;
 
 /**
  * Ask to be the one recorder of a history. Tabs of the same editor share it.

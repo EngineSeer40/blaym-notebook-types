@@ -1017,6 +1017,45 @@ class RecordingGapStartedPayload(BaseModel):
     source: GapSource
 
 
+class RenameBranchOk(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    branchId: StrictStr
+    name: Annotated[StrictStr, Field(description='The name as stored (trimmed).')]
+    status: Literal['ok']
+
+
+class RenameBranchRefusalReason(StrEnum):
+    unknown_branch = 'unknown_branch'
+    invalid_name = 'invalid_name'
+    unauthorized = 'unauthorized'
+
+
+class RenameBranchRefused(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    detail: Annotated[
+        StrictStr, Field(description='A short plain-language explanation.')
+    ]
+    reason: RenameBranchRefusalReason
+    status: Literal['refused']
+
+
+class RenameBranchRequest(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    branchId: StrictStr
+    explorationId: StrictStr
+    name: Annotated[StrictStr, Field(description='Trimmed, 1 to 80 characters.')]
+
+
+class RenameBranchResponse(RootModel[RenameBranchOk | RenameBranchRefused]):
+    root: RenameBranchOk | RenameBranchRefused
+
+
 class ResolveCellRevisionCodeDiffers(BaseModel):
     model_config = ConfigDict(
         extra='forbid',

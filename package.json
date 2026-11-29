@@ -20,7 +20,7 @@
     "python:test": ".venv/bin/python -m pytest -q python/tests",
     "fixtures": "python3 scripts/make-fixtures.py"
   },
-  "license": "MIT",
+  "license": "Apache-2.0",
   "devDependencies": {
     "@types/jest": "^30.0.0",
     "jest": "^30.5.2",

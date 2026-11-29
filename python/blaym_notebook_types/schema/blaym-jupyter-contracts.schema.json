@@ -2215,7 +2215,7 @@
     },
     "NotebookCell": {
       "additionalProperties": false,
-      "description": "A cell as it is in a snapshot and in the rebuilt state. `outputs` are grouped by the run that produced them; the latest run is what Jupyter shows.",
+      "description": "A cell as it is in a snapshot and in the rebuilt state. `outputs` are grouped by the run that produced them. A re-run replaces the cell's earlier finished groups; only groups of runs still in progress are kept beside the new one.",
       "properties": {
         "cellId": {
           "type": "string"
@@ -5478,6 +5478,90 @@
         "reason"
       ],
       "type": "object"
+    },
+    "RenameBranchOk": {
+      "additionalProperties": false,
+      "properties": {
+        "branchId": {
+          "type": "string"
+        },
+        "name": {
+          "description": "The name as stored (trimmed).",
+          "type": "string"
+        },
+        "status": {
+          "const": "ok",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "branchId",
+        "name"
+      ],
+      "type": "object"
+    },
+    "RenameBranchRefusalReason": {
+      "enum": [
+        "unknown_branch",
+        "invalid_name",
+        "unauthorized"
+      ],
+      "type": "string"
+    },
+    "RenameBranchRefused": {
+      "additionalProperties": false,
+      "properties": {
+        "detail": {
+          "description": "A short plain-language explanation.",
+          "type": "string"
+        },
+        "reason": {
+          "$ref": "#/definitions/RenameBranchRefusalReason"
+        },
+        "status": {
+          "const": "refused",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "reason",
+        "detail"
+      ],
+      "type": "object"
+    },
+    "RenameBranchRequest": {
+      "additionalProperties": false,
+      "description": "Give a branch a new name. History is not touched: the name is kept beside it, and the latest name wins.",
+      "properties": {
+        "branchId": {
+          "type": "string"
+        },
+        "explorationId": {
+          "type": "string"
+        },
+        "name": {
+          "description": "Trimmed, 1 to 80 characters.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "explorationId",
+        "branchId",
+        "name"
+      ],
+      "type": "object"
+    },
+    "RenameBranchResponse": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/RenameBranchOk"
+        },
+        {
+          "$ref": "#/definitions/RenameBranchRefused"
+        }
+      ]
     },
     "ResolveCellRevisionCodeDiffers": {
       "additionalProperties": false,
