@@ -33,4 +33,4 @@ Validate any contract in TypeScript with `validateContract(typeName, value)`; `v
 
 ## License
 
-MIT
+Apache 2.0

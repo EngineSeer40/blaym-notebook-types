@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "blaym-notebook-types"
-version = "0.1.0a1"
+version = "0.1.0a2"
 description = "Shared Blaym Jupyter contracts: Pydantic models and JSON Schema"
 readme = "README.md"
 license = "Apache-2.0"
