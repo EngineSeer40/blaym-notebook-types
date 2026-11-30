@@ -1,6 +1,11 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "definitions": {
+    "ApiVersion": {
+      "const": 1,
+      "description": "The version of the service API itself (separate from `schemaVersion`).",
+      "type": "number"
+    },
     "AuthorConfidence": {
       "description": "How sure Blaym is about `authorHint`. `known` when the editor or tool gives a signal (for example an AI action announcement, or an agent edit matched to its saved chat turn); `guess` when inferred (for example by timing). Leave it out with `authorHint: 'unknown'`. The UI says when it is a guess.",
       "enum": [
@@ -36,6 +41,9 @@
         },
         {
           "$ref": "#/definitions/CellTypeChanged"
+        },
+        {
+          "$ref": "#/definitions/CellOutputsCleared"
         },
         {
           "$ref": "#/definitions/CellSourceChanged"
@@ -668,6 +676,100 @@
       ],
       "type": "object"
     },
+    "CellOutputsCleared": {
+      "additionalProperties": false,
+      "properties": {
+        "authorConfidence": {
+          "$ref": "#/definitions/AuthorConfidence"
+        },
+        "authorHint": {
+          "$ref": "#/definitions/AuthorHint"
+        },
+        "branchId": {
+          "description": "Made by Blaym's service, never by a browser.",
+          "type": "string"
+        },
+        "editor": {
+          "$ref": "#/definitions/Editor"
+        },
+        "eventId": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "explorationId": {
+          "description": "The notebook's history.",
+          "type": "string"
+        },
+        "links": {
+          "$ref": "#/definitions/EventLinks"
+        },
+        "originId": {
+          "description": "One recorder instance (for example one browser tab, one kernel listener, one chat reader). Never an editor: that is `editor`.",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/definitions/CellOutputsClearedPayload"
+        },
+        "schemaVersion": {
+          "const": 2,
+          "type": "number"
+        },
+        "tick": {
+          "description": "Dense running order for the whole history, from the writer.",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "type": {
+          "const": "cell_outputs_cleared",
+          "type": "string"
+        },
+        "userId": {
+          "description": "\"local\" in the first version.",
+          "type": "string"
+        },
+        "wallTimeMs": {
+          "description": "Clock time in milliseconds; a label only, never used for order.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "workspaceId": {
+          "description": "\"local\" in the first version.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "branchId",
+        "eventId",
+        "explorationId",
+        "originId",
+        "payload",
+        "schemaVersion",
+        "tick",
+        "type",
+        "userId",
+        "wallTimeMs",
+        "workspaceId"
+      ],
+      "type": "object"
+    },
+    "CellOutputsClearedPayload": {
+      "additionalProperties": false,
+      "description": "The user cleared a cell's output in the editor (a snapshot cannot say this). The cell loses its output groups, except those of runs that are still running.",
+      "properties": {
+        "cellId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "cellId"
+      ],
+      "type": "object"
+    },
+    "CellPosition": {
+      "description": "A position in, or a count of, a notebook's cells: a whole number from 0.",
+      "minimum": 0,
+      "type": "integer"
+    },
     "CellSourceChanged": {
       "additionalProperties": false,
       "properties": {
@@ -1209,6 +1311,159 @@
       ],
       "type": "string"
     },
+    "ClaimRecorderGranted": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "const": "granted",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "type": "object"
+    },
+    "ClaimRecorderRefused": {
+      "additionalProperties": false,
+      "properties": {
+        "detail": {
+          "description": "A short plain-language explanation.",
+          "type": "string"
+        },
+        "holderEditor": {
+          "$ref": "#/definitions/Editor",
+          "description": "The editor that holds the lease now."
+        },
+        "status": {
+          "const": "refused",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "holderEditor",
+        "detail"
+      ],
+      "type": "object"
+    },
+    "ClaimRecorderRequest": {
+      "additionalProperties": false,
+      "description": "Ask to be the one recorder of a history. Tabs of the same editor share it.",
+      "properties": {
+        "editor": {
+          "$ref": "#/definitions/Editor"
+        },
+        "explorationId": {
+          "type": "string"
+        },
+        "instanceId": {
+          "description": "One recorder instance (for example one browser tab).",
+          "type": "string"
+        }
+      },
+      "required": [
+        "explorationId",
+        "editor",
+        "instanceId"
+      ],
+      "type": "object"
+    },
+    "ClaimRecorderResponse": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/ClaimRecorderGranted"
+        },
+        {
+          "$ref": "#/definitions/ClaimRecorderRefused"
+        }
+      ]
+    },
+    "CreateBranchOk": {
+      "additionalProperties": false,
+      "properties": {
+        "branch": {
+          "$ref": "#/definitions/OutlineBranch"
+        },
+        "status": {
+          "const": "ok",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "branch"
+      ],
+      "type": "object"
+    },
+    "CreateBranchRefusalReason": {
+      "enum": [
+        "unknown_moment",
+        "moment_not_rebuildable",
+        "unsettled_moment",
+        "not_on_line",
+        "unauthorized"
+      ],
+      "type": "string"
+    },
+    "CreateBranchRefused": {
+      "additionalProperties": false,
+      "properties": {
+        "detail": {
+          "description": "A short plain-language explanation.",
+          "type": "string"
+        },
+        "reason": {
+          "$ref": "#/definitions/CreateBranchRefusalReason"
+        },
+        "status": {
+          "const": "refused",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "reason",
+        "detail"
+      ],
+      "type": "object"
+    },
+    "CreateBranchRequest": {
+      "additionalProperties": false,
+      "description": "Start a branch at a moment of an existing branch.",
+      "properties": {
+        "explorationId": {
+          "type": "string"
+        },
+        "fromBranchId": {
+          "type": "string"
+        },
+        "fromTick": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "explorationId",
+        "fromBranchId",
+        "fromTick",
+        "name"
+      ],
+      "type": "object"
+    },
+    "CreateBranchResponse": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/CreateBranchOk"
+        },
+        {
+          "$ref": "#/definitions/CreateBranchRefused"
+        }
+      ]
+    },
     "Editor": {
       "description": "Which editor recorded an event.",
       "enum": [
@@ -1307,13 +1562,122 @@
       },
       "type": "object"
     },
+    "EventsBetweenRequest": {
+      "additionalProperties": false,
+      "description": "Ask for the stored events on a branch's line from `fromTick` to `toTick` (both inclusive). The answer is an `EventsBetweenResponse`.",
+      "properties": {
+        "branchId": {
+          "type": "string"
+        },
+        "explorationId": {
+          "type": "string"
+        },
+        "fromTick": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "maxEvents": {
+          "description": "At most this many events; the default is 500 and the maximum 2,000.",
+          "maximum": 2000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "toTick": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "explorationId",
+        "branchId",
+        "fromTick",
+        "toTick"
+      ],
+      "type": "object"
+    },
+    "EventsBetweenResponse": {
+      "additionalProperties": false,
+      "description": "The events between two moments, in tick order. When `truncated`, `nextTick` is the tick of the first event left out.",
+      "properties": {
+        "apiVersion": {
+          "$ref": "#/definitions/ApiVersion"
+        },
+        "events": {
+          "items": {
+            "$ref": "#/definitions/BlaymEvent"
+          },
+          "type": "array"
+        },
+        "nextTick": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "apiVersion",
+        "events",
+        "truncated"
+      ],
+      "type": "object"
+    },
+    "EventsSinceRequest": {
+      "additionalProperties": false,
+      "description": "Ask for the events after a tick on a branch's line (what a viewer missed).",
+      "properties": {
+        "afterTick": {
+          "description": "Events with a higher tick are returned; 0 means from the start.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "branchId": {
+          "type": "string"
+        },
+        "explorationId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "explorationId",
+        "branchId",
+        "afterTick"
+      ],
+      "type": "object"
+    },
+    "EventsSinceResponse": {
+      "additionalProperties": false,
+      "description": "The answer to the navigator's \"what did I miss\": the stored events after a tick on a branch's line, and the outline as it is now.",
+      "properties": {
+        "apiVersion": {
+          "$ref": "#/definitions/ApiVersion"
+        },
+        "events": {
+          "items": {
+            "$ref": "#/definitions/BlaymEvent"
+          },
+          "type": "array"
+        },
+        "outline": {
+          "$ref": "#/definitions/HistoryOutline"
+        }
+      },
+      "required": [
+        "apiVersion",
+        "events",
+        "outline"
+      ],
+      "type": "object"
+    },
     "GapReason": {
-      "description": "Why a recorder could not see (ADR 0005).",
+      "description": "Why a recorder could not see (ADR 0005). `switched_off`: the user turned recording off for the notebook (an edge, not an outage).",
       "enum": [
         "no_client",
         "kernel_restart",
         "server_unavailable",
         "source_closed",
+        "switched_off",
         "unknown"
       ],
       "type": "string"
@@ -1356,6 +1720,23 @@
         "source",
         "reason",
         "startedTick"
+      ],
+      "type": "object"
+    },
+    "GetBlobRequest": {
+      "additionalProperties": false,
+      "description": "Ask for a stored blob's content. The answer is the bytes themselves, which are transport-level and not a contract.",
+      "properties": {
+        "contentHash": {
+          "type": "string"
+        },
+        "explorationId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "explorationId",
+        "contentHash"
       ],
       "type": "object"
     },
@@ -1430,6 +1811,144 @@
         "rootBranchId",
         "highestTick",
         "branches"
+      ],
+      "type": "object"
+    },
+    "IngestAccepted": {
+      "additionalProperties": false,
+      "description": "The event is stored. `duplicate` is true when the same event (same id and content) was already stored; the existing record is returned.",
+      "properties": {
+        "branchId": {
+          "type": "string"
+        },
+        "duplicate": {
+          "type": "boolean"
+        },
+        "eventId": {
+          "type": "string"
+        },
+        "status": {
+          "const": "accepted",
+          "type": "string"
+        },
+        "tick": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "status",
+        "eventId",
+        "branchId",
+        "tick",
+        "duplicate"
+      ],
+      "type": "object"
+    },
+    "IngestOutcome": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/IngestAccepted"
+        },
+        {
+          "$ref": "#/definitions/IngestRefused"
+        }
+      ]
+    },
+    "IngestRefusalReason": {
+      "description": "Why the service refused one event.",
+      "enum": [
+        "unauthorized",
+        "unsupported_schema_version",
+        "unknown_branch",
+        "not_active_recorder",
+        "invalid_event",
+        "conflict",
+        "missing_blob",
+        "bad_first_event"
+      ],
+      "type": "string"
+    },
+    "IngestRefused": {
+      "additionalProperties": false,
+      "description": "The event is not stored. `rebuild` carries the rebuilder's own answer when the reason is `invalid_event`.",
+      "properties": {
+        "detail": {
+          "description": "A short plain-language explanation.",
+          "type": "string"
+        },
+        "eventId": {
+          "type": "string"
+        },
+        "reason": {
+          "$ref": "#/definitions/IngestRefusalReason"
+        },
+        "rebuild": {
+          "$ref": "#/definitions/RebuildResult"
+        },
+        "status": {
+          "const": "refused",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "eventId",
+        "reason",
+        "detail"
+      ],
+      "type": "object"
+    },
+    "IngestRequest": {
+      "additionalProperties": false,
+      "description": "Events from a recorder. They go to the active branch unless `targetBranchId` names another existing branch (a change made just before a branch switch and delivered just after).",
+      "properties": {
+        "editor": {
+          "$ref": "#/definitions/Editor",
+          "description": "The editor sending the events; the claimant of the one-recorder lease."
+        },
+        "events": {
+          "items": {
+            "$ref": "#/definitions/RecorderEvent"
+          },
+          "type": "array"
+        },
+        "explorationId": {
+          "type": "string"
+        },
+        "instanceId": {
+          "description": "The recorder instance sending the events (for example one browser tab).",
+          "type": "string"
+        },
+        "targetBranchId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "explorationId",
+        "editor",
+        "instanceId",
+        "events"
+      ],
+      "type": "object"
+    },
+    "IngestResponse": {
+      "additionalProperties": false,
+      "description": "One outcome per event of the request, in the same order.",
+      "properties": {
+        "apiVersion": {
+          "$ref": "#/definitions/ApiVersion"
+        },
+        "outcomes": {
+          "items": {
+            "$ref": "#/definitions/IngestOutcome"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "apiVersion",
+        "outcomes"
       ],
       "type": "object"
     },
@@ -1696,7 +2215,7 @@
     },
     "NotebookCell": {
       "additionalProperties": false,
-      "description": "A cell as it is in a snapshot and in the rebuilt state. `outputs` are grouped by the run that produced them; the latest run is what Jupyter shows.",
+      "description": "A cell as it is in a snapshot and in the rebuilt state. `outputs` are grouped by the run that produced them. A re-run replaces the cell's earlier finished groups; only groups of runs still in progress are kept beside the new one.",
       "properties": {
         "cellId": {
           "type": "string"
@@ -1833,6 +2352,32 @@
       ],
       "type": "object"
     },
+    "NotebookFingerprint": {
+      "additionalProperties": false,
+      "description": "What a recorder knows of a notebook's content, to tell a move or a copy from a new notebook.",
+      "properties": {
+        "cellIds": {
+          "description": "The notebook's own cell ids, when it has stable ones (nbformat 4.5 or newer).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "nbformat": {
+          "description": "nbformat version as `major.minor`, for example `4.5`.",
+          "type": "string"
+        },
+        "sourceHash": {
+          "description": "Hash of all cell sources.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "nbformat",
+        "sourceHash"
+      ],
+      "type": "object"
+    },
     "NotebookMetadataChanged": {
       "additionalProperties": false,
       "properties": {
@@ -1920,6 +2465,103 @@
       },
       "required": [
         "metadata"
+      ],
+      "type": "object"
+    },
+    "NotebookNotice": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "$ref": "#/definitions/NotebookNoticeCode"
+        }
+      },
+      "required": [
+        "code"
+      ],
+      "type": "object"
+    },
+    "NotebookNoticeCode": {
+      "description": "A quiet notice about how the notebook was identified.",
+      "enum": [
+        "moved",
+        "copied"
+      ],
+      "type": "string"
+    },
+    "NotebookRegistration": {
+      "additionalProperties": false,
+      "description": "A recorder instance announces itself for a notebook (a path). Idempotent.",
+      "properties": {
+        "cellAliases": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "The editor's temporary cell id to Blaym's cell id, where they differ.",
+          "type": "object"
+        },
+        "cellIdsStable": {
+          "description": "True when the editor's cell ids are the notebook's own stable ids.",
+          "type": "boolean"
+        },
+        "collaboration": {
+          "description": "True when the editor reports collaboration mode (not supported yet).",
+          "type": "boolean"
+        },
+        "editor": {
+          "$ref": "#/definitions/Editor"
+        },
+        "fingerprint": {
+          "$ref": "#/definitions/NotebookFingerprint"
+        },
+        "instanceId": {
+          "description": "One recorder instance (for example one browser tab).",
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "setRecording": {
+          "description": "Switch recording on or off for this notebook; absent leaves it as it is.",
+          "type": "boolean"
+        },
+        "takeover": {
+          "description": "Ask to become the active recorder even if another instance holds it.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "path",
+        "editor",
+        "instanceId",
+        "cellIdsStable",
+        "fingerprint",
+        "cellAliases"
+      ],
+      "type": "object"
+    },
+    "NotebookRenameRequest": {
+      "additionalProperties": false,
+      "description": "A notebook file was renamed or moved in the editor.",
+      "properties": {
+        "instanceId": {
+          "description": "The recorder instance that saw the rename.",
+          "type": "string"
+        },
+        "newPath": {
+          "type": "string"
+        },
+        "notebookId": {
+          "type": "string"
+        },
+        "oldPath": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "notebookId",
+        "instanceId",
+        "oldPath",
+        "newPath"
       ],
       "type": "object"
     },
@@ -2012,6 +2654,35 @@
       "required": [
         "oldPath",
         "newPath"
+      ],
+      "type": "object"
+    },
+    "NotebookSaveNotice": {
+      "additionalProperties": false,
+      "description": "The editor is about to save, or has saved, the notebook file, so the watcher can tell its own saves from outside writes.",
+      "properties": {
+        "instanceId": {
+          "type": "string"
+        },
+        "notebookId": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "phase": {
+          "enum": [
+            "started",
+            "finished"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "notebookId",
+        "instanceId",
+        "path",
+        "phase"
       ],
       "type": "object"
     },
@@ -2148,6 +2819,111 @@
       ],
       "type": "object"
     },
+    "NotebookStatus": {
+      "additionalProperties": false,
+      "description": "The answer to a registration and to the heartbeat.",
+      "properties": {
+        "active": {
+          "description": "Whether the asking instance is the active recorder.",
+          "type": "boolean"
+        },
+        "apiVersion": {
+          "$ref": "#/definitions/ApiVersion"
+        },
+        "cellRevisions": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "The tip revision of every cell (never goes down).",
+          "type": "object"
+        },
+        "explorationId": {
+          "type": "string"
+        },
+        "holderInstanceId": {
+          "type": "string"
+        },
+        "needsRegister": {
+          "description": "The server restarted: register again (and resend the aliases).",
+          "type": "boolean"
+        },
+        "needsResync": {
+          "description": "The recorder should send a fresh `notebook_snapshot`.",
+          "type": "boolean"
+        },
+        "notebookId": {
+          "description": "Blaym's id of the notebook; also the history's `explorationId`.",
+          "type": "string"
+        },
+        "notices": {
+          "items": {
+            "$ref": "#/definitions/NotebookNotice"
+          },
+          "type": "array"
+        },
+        "openGaps": {
+          "items": {
+            "$ref": "#/definitions/OpenGap"
+          },
+          "type": "array"
+        },
+        "reason": {
+          "$ref": "#/definitions/NotebookStatusReason"
+        },
+        "recording": {
+          "description": "Whether recording is on for this notebook.",
+          "type": "boolean"
+        },
+        "runsOpen": {
+          "description": "Runs of this notebook still running.",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "apiVersion",
+        "notebookId",
+        "explorationId",
+        "recording",
+        "active",
+        "needsRegister",
+        "needsResync",
+        "runsOpen",
+        "openGaps",
+        "cellRevisions",
+        "notices"
+      ],
+      "type": "object"
+    },
+    "NotebookStatusReason": {
+      "description": "Why an instance is not the active recorder.",
+      "enum": [
+        "other_recorder_active",
+        "collaboration_not_supported"
+      ],
+      "type": "string"
+    },
+    "OpenGap": {
+      "additionalProperties": false,
+      "description": "A gap still open, for the recorder that opened it to close.",
+      "properties": {
+        "gapId": {
+          "type": "string"
+        },
+        "reason": {
+          "$ref": "#/definitions/GapReason"
+        },
+        "source": {
+          "$ref": "#/definitions/GapSource"
+        }
+      },
+      "required": [
+        "gapId",
+        "source",
+        "reason"
+      ],
+      "type": "object"
+    },
     "OutlineBranch": {
       "additionalProperties": false,
       "description": "One branch in the outline. The root branch has no parent; every other branch names its parent and the parent's last tick that it includes.",
@@ -2187,6 +2963,19 @@
         "name",
         "ownTicks",
         "runSpans"
+      ],
+      "type": "object"
+    },
+    "OutlineRequest": {
+      "additionalProperties": false,
+      "description": "Ask for the shape of a history. The answer is a `HistoryOutline`.",
+      "properties": {
+        "explorationId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "explorationId"
       ],
       "type": "object"
     },
@@ -2574,6 +3363,76 @@
       },
       "required": [
         "tick"
+      ],
+      "type": "object"
+    },
+    "PrepareOutputsRequest": {
+      "additionalProperties": false,
+      "description": "Raw nbformat output objects (from a snapshot or a paste) to be turned into output items by the service's one output builder.",
+      "properties": {
+        "explorationId": {
+          "type": "string"
+        },
+        "outputs": {
+          "description": "Raw nbformat output objects.",
+          "items": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "maxItems": 200,
+          "type": "array"
+        }
+      },
+      "required": [
+        "explorationId",
+        "outputs"
+      ],
+      "type": "object"
+    },
+    "PrepareOutputsResponse": {
+      "additionalProperties": false,
+      "description": "One item per requested output, in the same order.",
+      "properties": {
+        "apiVersion": {
+          "$ref": "#/definitions/ApiVersion"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/OutputItem"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "apiVersion",
+        "items"
+      ],
+      "type": "object"
+    },
+    "PutBlobResponse": {
+      "additionalProperties": false,
+      "description": "What storing a blob did. `contentHash` is the hash of what was stored (redacted and, if too big, shortened); `truncated` says it was shortened.",
+      "properties": {
+        "contentHash": {
+          "type": "string"
+        },
+        "originalBytes": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "storedBytes": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "contentHash",
+        "storedBytes",
+        "originalBytes",
+        "truncated"
       ],
       "type": "object"
     },
@@ -3149,6 +4008,72 @@
             },
             "type": {
               "const": "cell_type_changed",
+              "type": "string"
+            },
+            "userId": {
+              "description": "\"local\" in the first version.",
+              "type": "string"
+            },
+            "wallTimeMs": {
+              "description": "Clock time in milliseconds; a label only, never used for order.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "workspaceId": {
+              "description": "\"local\" in the first version.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "payload",
+            "schemaVersion",
+            "eventId",
+            "explorationId",
+            "wallTimeMs",
+            "userId",
+            "workspaceId",
+            "originId"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "An event as a recorder sends it: any `BlaymEvent` without `tick` and `branchId`, which Blaym's service gives (plan D14). `eventId` stays: the recorder makes it and the service uses it to drop duplicates.",
+          "properties": {
+            "authorConfidence": {
+              "$ref": "#/definitions/AuthorConfidence"
+            },
+            "authorHint": {
+              "$ref": "#/definitions/AuthorHint"
+            },
+            "editor": {
+              "$ref": "#/definitions/Editor"
+            },
+            "eventId": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "explorationId": {
+              "description": "The notebook's history.",
+              "type": "string"
+            },
+            "links": {
+              "$ref": "#/definitions/EventLinks"
+            },
+            "originId": {
+              "description": "One recorder instance (for example one browser tab, one kernel listener, one chat reader). Never an editor: that is `editor`.",
+              "type": "string"
+            },
+            "payload": {
+              "$ref": "#/definitions/CellOutputsClearedPayload"
+            },
+            "schemaVersion": {
+              "const": 2,
+              "type": "number"
+            },
+            "type": {
+              "const": "cell_outputs_cleared",
               "type": "string"
             },
             "userId": {
@@ -4554,6 +5479,192 @@
       ],
       "type": "object"
     },
+    "RenameBranchOk": {
+      "additionalProperties": false,
+      "properties": {
+        "branchId": {
+          "type": "string"
+        },
+        "name": {
+          "description": "The name as stored (trimmed).",
+          "type": "string"
+        },
+        "status": {
+          "const": "ok",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "branchId",
+        "name"
+      ],
+      "type": "object"
+    },
+    "RenameBranchRefusalReason": {
+      "enum": [
+        "unknown_branch",
+        "invalid_name",
+        "unauthorized"
+      ],
+      "type": "string"
+    },
+    "RenameBranchRefused": {
+      "additionalProperties": false,
+      "properties": {
+        "detail": {
+          "description": "A short plain-language explanation.",
+          "type": "string"
+        },
+        "reason": {
+          "$ref": "#/definitions/RenameBranchRefusalReason"
+        },
+        "status": {
+          "const": "refused",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "reason",
+        "detail"
+      ],
+      "type": "object"
+    },
+    "RenameBranchRequest": {
+      "additionalProperties": false,
+      "description": "Give a branch a new name. History is not touched: the name is kept beside it, and the latest name wins.",
+      "properties": {
+        "branchId": {
+          "type": "string"
+        },
+        "explorationId": {
+          "type": "string"
+        },
+        "name": {
+          "description": "Trimmed, 1 to 80 characters.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "explorationId",
+        "branchId",
+        "name"
+      ],
+      "type": "object"
+    },
+    "RenameBranchResponse": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/RenameBranchOk"
+        },
+        {
+          "$ref": "#/definitions/RenameBranchRefused"
+        }
+      ]
+    },
+    "ResolveCellRevisionCodeDiffers": {
+      "additionalProperties": false,
+      "properties": {
+        "currentRevision": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "status": {
+          "const": "code_differs",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "currentRevision"
+      ],
+      "type": "object"
+    },
+    "ResolveCellRevisionOk": {
+      "additionalProperties": false,
+      "properties": {
+        "cellRevision": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "status": {
+          "const": "ok",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "cellRevision"
+      ],
+      "type": "object"
+    },
+    "ResolveCellRevisionRequest": {
+      "additionalProperties": false,
+      "description": "Ask which revision of a cell holds this code (a run's code is matched to the stored, secret-hidden revisions). `branchId` defaults to the active branch.",
+      "properties": {
+        "branchId": {
+          "type": "string"
+        },
+        "cellId": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "explorationId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "explorationId",
+        "cellId",
+        "code"
+      ],
+      "type": "object"
+    },
+    "ResolveCellRevisionResponse": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/ResolveCellRevisionOk"
+        },
+        {
+          "$ref": "#/definitions/ResolveCellRevisionUnknownCell"
+        },
+        {
+          "$ref": "#/definitions/ResolveCellRevisionCodeDiffers"
+        },
+        {
+          "$ref": "#/definitions/ResolveCellRevisionUnknownHistory"
+        }
+      ]
+    },
+    "ResolveCellRevisionUnknownCell": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "const": "unknown_cell",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "type": "object"
+    },
+    "ResolveCellRevisionUnknownHistory": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "const": "unknown_history",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "type": "object"
+    },
     "RestartReason": {
       "description": "`crash` only where the editor reports it; in Jupyter a crash looks like a restart and stays `unknown`.",
       "enum": [
@@ -4678,7 +5789,7 @@
           "type": "array"
         },
         "runId": {
-          "description": "For outputs that arrived with an inserted cell and no run, `pasted:<eventId>` (the `cell_inserted` event's id), made by the rebuilder, never by a recorder.",
+          "description": "For outputs that arrived with an inserted cell and no run, `pasted:<eventId>` (the `cell_inserted` event's id), made by the rebuilder, never by a recorder. For outputs that arrived in a `notebook_snapshot` (the editor's statement of the whole notebook), `snapshot:<eventId>` (the snapshot event's id), made by the recorder.",
           "type": "string"
         }
       },
@@ -4775,6 +5886,14 @@
           "minimum": 1,
           "type": "integer"
         },
+        "codeLink": {
+          "description": "How the run was linked to its code: `exact` when the code sent to the kernel was matched, `by_time` when the editor's code at the moment the run started was taken. Absent means `exact`.",
+          "enum": [
+            "exact",
+            "by_time"
+          ],
+          "type": "string"
+        },
         "runCount": {
           "minimum": 1,
           "type": "integer"
@@ -4801,6 +5920,14 @@
           "description": "The revision that was sent, even if the cell was edited during the run.",
           "minimum": 1,
           "type": "integer"
+        },
+        "codeLink": {
+          "description": "How the run was linked to its code: `exact` when the code sent to the kernel was matched, `by_time` when the editor's code at the moment the run started was taken. Absent means `exact`.",
+          "enum": [
+            "exact",
+            "by_time"
+          ],
+          "type": "string"
         },
         "endedTick": {
           "description": "Tick of the finish, or of the restart that left it unfinished.",
@@ -4848,6 +5975,202 @@
       ],
       "description": "`unfinished`: the run never reported a finish (for example a kernel restart)."
     },
+    "SearchHit": {
+      "additionalProperties": false,
+      "description": "A past moment where the query was found.",
+      "properties": {
+        "branchId": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/definitions/SearchHitKind"
+        },
+        "snippet": {
+          "description": "A short piece of the matching text.",
+          "type": "string"
+        },
+        "tick": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "branchId",
+        "tick",
+        "kind",
+        "snippet"
+      ],
+      "type": "object"
+    },
+    "SearchHitKind": {
+      "description": "What kind of thing a search hit is.",
+      "enum": [
+        "code",
+        "chat",
+        "output_text",
+        "table_columns",
+        "chart_text"
+      ],
+      "type": "string"
+    },
+    "SearchRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "explorationId": {
+          "type": "string"
+        },
+        "kinds": {
+          "items": {
+            "$ref": "#/definitions/SearchHitKind"
+          },
+          "type": "array"
+        },
+        "limit": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "query": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "explorationId",
+        "query"
+      ],
+      "type": "object"
+    },
+    "SearchResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "apiVersion": {
+          "$ref": "#/definitions/ApiVersion"
+        },
+        "hits": {
+          "items": {
+            "$ref": "#/definitions/SearchHit"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "apiVersion",
+        "hits"
+      ],
+      "type": "object"
+    },
+    "ServiceInfo": {
+      "additionalProperties": false,
+      "description": "What a service says about itself.",
+      "properties": {
+        "apiVersion": {
+          "$ref": "#/definitions/ApiVersion"
+        },
+        "schemaVersion": {
+          "const": 2,
+          "description": "The event schema version the service accepts.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "apiVersion",
+        "schemaVersion"
+      ],
+      "type": "object"
+    },
+    "SetActiveBranchOk": {
+      "additionalProperties": false,
+      "properties": {
+        "branchId": {
+          "type": "string"
+        },
+        "status": {
+          "const": "ok",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "branchId"
+      ],
+      "type": "object"
+    },
+    "SetActiveBranchRefusalReason": {
+      "enum": [
+        "unknown_branch",
+        "unauthorized"
+      ],
+      "type": "string"
+    },
+    "SetActiveBranchRefused": {
+      "additionalProperties": false,
+      "properties": {
+        "detail": {
+          "description": "A short plain-language explanation.",
+          "type": "string"
+        },
+        "reason": {
+          "$ref": "#/definitions/SetActiveBranchRefusalReason"
+        },
+        "status": {
+          "const": "refused",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "reason",
+        "detail"
+      ],
+      "type": "object"
+    },
+    "SetActiveBranchRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "branchId": {
+          "type": "string"
+        },
+        "explorationId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "explorationId",
+        "branchId"
+      ],
+      "type": "object"
+    },
+    "SetActiveBranchResponse": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/SetActiveBranchOk"
+        },
+        {
+          "$ref": "#/definitions/SetActiveBranchRefused"
+        }
+      ]
+    },
+    "StateAtRequest": {
+      "additionalProperties": false,
+      "description": "Ask for the rebuilt state at a position. The answer is a `RebuildResult`.",
+      "properties": {
+        "branchId": {
+          "type": "string"
+        },
+        "explorationId": {
+          "type": "string"
+        },
+        "tick": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "explorationId",
+        "branchId",
+        "tick"
+      ],
+      "type": "object"
+    },
     "StatePosition": {
       "additionalProperties": false,
       "properties": {
@@ -4878,10 +6201,216 @@
       ],
       "type": "object"
     },
+    "StoreLimits": {
+      "additionalProperties": false,
+      "description": "Size limits and intervals. Every field is optional; a missing field uses its default (in brackets).",
+      "properties": {
+        "blobGzipLevel": {
+          "description": "Blob compression, gzip level (6).",
+          "maximum": 9,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "chatMessageMaxBytes": {
+          "description": "Largest chat message kept (1048576).",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "indexedTextBytesPerItem": {
+          "description": "Text indexed per item (65536).",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "inlineOutputBytes": {
+          "description": "Output kept inline in the event, up to this size (16384).",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "maxStoredOutputBytes": {
+          "description": "Largest output stored in full (10485760).",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "snapshotInterval": {
+          "description": "Events between kept snapshots (200).",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "truncatedPreviewBytes": {
+          "description": "Preview kept of a truncated output (262144).",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
     "Tick": {
       "description": "A positive whole number: the running order of one event.",
       "minimum": 1,
       "type": "integer"
+    },
+    "TimelineIndexRequest": {
+      "additionalProperties": false,
+      "description": "Ask for the timeline index of a branch's line: one entry per event, in tick order, from `fromTick` to `toTick` (both inclusive; defaults: the start and the end). The answer is a `TimelineIndexResponse`.",
+      "properties": {
+        "branchId": {
+          "type": "string"
+        },
+        "explorationId": {
+          "type": "string"
+        },
+        "fromTick": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "limit": {
+          "description": "At most this many entries; the default and the maximum are 5,000.",
+          "maximum": 5000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "toTick": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "explorationId",
+        "branchId"
+      ],
+      "type": "object"
+    },
+    "TimelineIndexResponse": {
+      "additionalProperties": false,
+      "description": "The timeline index as parallel arrays (all the same length, entry i in each describes one event). `cellIds` and `runIds` are null where the event touches no cell or run; `confidences` is null where the event has none. When `truncated`, `nextTick` is the tick of the first entry left out. `cellIndexes` and `cellCounts` are optional (older answers lack them).",
+      "properties": {
+        "apiVersion": {
+          "$ref": "#/definitions/ApiVersion"
+        },
+        "authors": {
+          "items": {
+            "$ref": "#/definitions/AuthorHint"
+          },
+          "type": "array"
+        },
+        "cellCounts": {
+          "description": "How many cells the notebook had at each entry (after the change).",
+          "items": {
+            "$ref": "#/definitions/CellPosition"
+          },
+          "type": "array"
+        },
+        "cellIds": {
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "type": "array"
+        },
+        "cellIndexes": {
+          "description": "Where each entry's cell sits in the notebook's cell order (counting from 0): after the change for inserts, edits, moves and type changes, before it for deletes. Null where the entry has no cell.",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/CellPosition"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "confidences": {
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/AuthorConfidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "kinds": {
+          "items": {
+            "$ref": "#/definitions/TimelineKind"
+          },
+          "type": "array"
+        },
+        "nextTick": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "runIds": {
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "type": "array"
+        },
+        "ticks": {
+          "items": {
+            "$ref": "#/definitions/Tick"
+          },
+          "type": "array"
+        },
+        "timesMs": {
+          "description": "Clock time of each event (a label, not an order).",
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "apiVersion",
+        "ticks",
+        "timesMs",
+        "kinds",
+        "authors",
+        "confidences",
+        "cellIds",
+        "runIds",
+        "truncated"
+      ],
+      "type": "object"
+    },
+    "TimelineKind": {
+      "description": "What a timeline entry shows, one per stored event. `type` is a cell type change; `other` is everything the bar has no mark for (metadata, renames, cleared outputs).",
+      "enum": [
+        "edit",
+        "insert",
+        "delete",
+        "move",
+        "type",
+        "run_started",
+        "run_ok",
+        "run_error",
+        "run_interrupted",
+        "chart",
+        "table",
+        "text_output",
+        "chat_prompt",
+        "chat_reply",
+        "kernel_start",
+        "kernel_restart",
+        "outside",
+        "gap",
+        "branch_point",
+        "snapshot",
+        "other"
+      ],
+      "type": "string"
     }
   }
 }

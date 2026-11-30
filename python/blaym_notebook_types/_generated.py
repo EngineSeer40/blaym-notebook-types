@@ -1,5 +1,5 @@
 # GENERATED FILE - DO NOT EDIT.
-# Source schema: schema/blaym-jupyter-contracts.schema.json (blaym-jupyter-types).
+# Source schema: schema/blaym-jupyter-contracts.schema.json (blaym-notebook-types).
 # Regenerate with: npm run python:generate
 
 from __future__ import annotations
@@ -14,9 +14,19 @@ from pydantic import (
     Field,
     RootModel,
     StrictBool,
+    StrictFloat,
     StrictInt,
     StrictStr,
 )
+
+
+class ApiVersion(RootModel[Literal[1]]):
+    root: Annotated[
+        Literal[1],
+        Field(
+            description='The version of the service API itself (separate from `schemaVersion`).'
+        ),
+    ]
 
 
 class AuthorConfidence(StrEnum):
@@ -73,6 +83,23 @@ class CellMovedPayload(BaseModel):
     toIndex: Annotated[StrictInt, Field(ge=0)]
 
 
+class CellOutputsClearedPayload(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    cellId: StrictStr
+
+
+class CellPosition(RootModel[StrictInt]):
+    root: Annotated[
+        StrictInt,
+        Field(
+            description="A position in, or a count of, a notebook's cells: a whole number from 0.",
+            ge=0,
+        ),
+    ]
+
+
 class CellSourceChangedPayload(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -117,6 +144,42 @@ class ChatSenderKind(StrEnum):
     agent = 'agent'
 
 
+class ClaimRecorderGranted(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    status: Literal['granted']
+
+
+class CreateBranchRefusalReason(StrEnum):
+    unknown_moment = 'unknown_moment'
+    moment_not_rebuildable = 'moment_not_rebuildable'
+    unsettled_moment = 'unsettled_moment'
+    not_on_line = 'not_on_line'
+    unauthorized = 'unauthorized'
+
+
+class CreateBranchRefused(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    detail: Annotated[
+        StrictStr, Field(description='A short plain-language explanation.')
+    ]
+    reason: CreateBranchRefusalReason
+    status: Literal['refused']
+
+
+class CreateBranchRequest(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    explorationId: StrictStr
+    fromBranchId: StrictStr
+    fromTick: Annotated[StrictInt, Field(ge=1)]
+    name: StrictStr
+
+
 class Editor(StrEnum):
     jupyterlab = 'jupyterlab'
     notebook7 = 'notebook7'
@@ -134,11 +197,45 @@ class EventLinks(BaseModel):
     runId: StrictStr | None = None
 
 
+class EventsBetweenRequest(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    branchId: StrictStr
+    explorationId: StrictStr
+    fromTick: Annotated[StrictInt, Field(ge=1)]
+    maxEvents: Annotated[
+        StrictInt | None,
+        Field(
+            description='At most this many events; the default is 500 and the maximum 2,000.',
+            ge=1,
+            le=2000,
+        ),
+    ] = None
+    toTick: Annotated[StrictInt, Field(ge=1)]
+
+
+class EventsSinceRequest(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    afterTick: Annotated[
+        StrictInt,
+        Field(
+            description='Events with a higher tick are returned; 0 means from the start.',
+            ge=0,
+        ),
+    ]
+    branchId: StrictStr
+    explorationId: StrictStr
+
+
 class GapReason(StrEnum):
     no_client = 'no_client'
     kernel_restart = 'kernel_restart'
     server_unavailable = 'server_unavailable'
     source_closed = 'source_closed'
+    switched_off = 'switched_off'
     unknown = 'unknown'
 
 
@@ -161,6 +258,36 @@ class GapState(BaseModel):
     reason: GapReason
     source: GapSource
     startedTick: Annotated[StrictInt, Field(ge=1)]
+
+
+class GetBlobRequest(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    contentHash: StrictStr
+    explorationId: StrictStr
+
+
+class IngestAccepted(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    branchId: StrictStr
+    duplicate: StrictBool
+    eventId: StrictStr
+    status: Literal['accepted']
+    tick: Annotated[StrictInt, Field(ge=1)]
+
+
+class IngestRefusalReason(StrEnum):
+    unauthorized = 'unauthorized'
+    unsupported_schema_version = 'unsupported_schema_version'
+    unknown_branch = 'unknown_branch'
+    not_active_recorder = 'not_active_recorder'
+    invalid_event = 'invalid_event'
+    conflict = 'conflict'
+    missing_blob = 'missing_blob'
+    bad_first_event = 'bad_first_event'
 
 
 class InvalidEventReason(StrEnum):
@@ -204,6 +331,23 @@ class NotebookCopiedPayload(BaseModel):
     oldPath: StrictStr
 
 
+class NotebookFingerprint(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    cellIds: Annotated[
+        list[StrictStr] | None,
+        Field(
+            description="The notebook's own cell ids, when it has stable ones (nbformat 4.5 or newer)."
+        ),
+    ] = None
+    nbformat: Annotated[
+        StrictStr,
+        Field(description='nbformat version as `major.minor`, for example `4.5`.'),
+    ]
+    sourceHash: Annotated[StrictStr, Field(description='Hash of all cell sources.')]
+
+
 class NotebookMetadataChangedPayload(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -214,12 +358,108 @@ class NotebookMetadataChangedPayload(BaseModel):
     ]
 
 
+class NotebookNoticeCode(StrEnum):
+    moved = 'moved'
+    copied = 'copied'
+
+
+class NotebookRegistration(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    cellAliases: Annotated[
+        dict[str, StrictStr],
+        Field(
+            description="The editor's temporary cell id to Blaym's cell id, where they differ."
+        ),
+    ]
+    cellIdsStable: Annotated[
+        StrictBool,
+        Field(
+            description="True when the editor's cell ids are the notebook's own stable ids."
+        ),
+    ]
+    collaboration: Annotated[
+        StrictBool | None,
+        Field(
+            description='True when the editor reports collaboration mode (not supported yet).'
+        ),
+    ] = None
+    editor: Editor
+    fingerprint: NotebookFingerprint
+    instanceId: Annotated[
+        StrictStr,
+        Field(description='One recorder instance (for example one browser tab).'),
+    ]
+    path: StrictStr
+    setRecording: Annotated[
+        StrictBool | None,
+        Field(
+            description='Switch recording on or off for this notebook; absent leaves it as it is.'
+        ),
+    ] = None
+    takeover: Annotated[
+        StrictBool | None,
+        Field(
+            description='Ask to become the active recorder even if another instance holds it.'
+        ),
+    ] = None
+
+
+class NotebookRenameRequest(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    instanceId: Annotated[
+        StrictStr, Field(description='The recorder instance that saw the rename.')
+    ]
+    newPath: StrictStr
+    notebookId: StrictStr
+    oldPath: StrictStr
+
+
 class NotebookRenamedPayload(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
     )
     newPath: StrictStr
     oldPath: StrictStr
+
+
+class Phase(StrEnum):
+    started = 'started'
+    finished = 'finished'
+
+
+class NotebookSaveNotice(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    instanceId: StrictStr
+    notebookId: StrictStr
+    path: StrictStr
+    phase: Phase
+
+
+class NotebookStatusReason(StrEnum):
+    other_recorder_active = 'other_recorder_active'
+    collaboration_not_supported = 'collaboration_not_supported'
+
+
+class OpenGap(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    gapId: StrictStr
+    reason: GapReason
+    source: GapSource
+
+
+class OutlineRequest(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    explorationId: StrictStr
 
 
 class OutlineRunSpan(BaseModel):
@@ -263,6 +503,27 @@ class OutsideChangeMarker(BaseModel):
         extra='forbid',
     )
     tick: Annotated[StrictInt, Field(ge=1)]
+
+
+class PrepareOutputsRequest(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    explorationId: StrictStr
+    outputs: Annotated[
+        list[dict[str, Any]],
+        Field(description='Raw nbformat output objects.', max_length=200),
+    ]
+
+
+class PutBlobResponse(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    contentHash: StrictStr
+    originalBytes: Annotated[StrictInt, Field(ge=0)]
+    storedBytes: Annotated[StrictInt, Field(ge=0)]
+    truncated: StrictBool
 
 
 class RebuildInvalidEvent(BaseModel):
@@ -436,6 +697,38 @@ class RecorderEvent6(BaseModel):
             description='One recorder instance (for example one browser tab, one kernel listener, one chat reader). Never an editor: that is `editor`.'
         ),
     ]
+    payload: CellOutputsClearedPayload
+    schemaVersion: Literal[2]
+    type: Literal['cell_outputs_cleared']
+    userId: Annotated[StrictStr, Field(description='"local" in the first version.')]
+    wallTimeMs: Annotated[
+        StrictInt,
+        Field(
+            description='Clock time in milliseconds; a label only, never used for order.',
+            ge=0,
+        ),
+    ]
+    workspaceId: Annotated[
+        StrictStr, Field(description='"local" in the first version.')
+    ]
+
+
+class RecorderEvent7(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    authorConfidence: AuthorConfidence | None = None
+    authorHint: AuthorHint | None = None
+    editor: Editor | None = None
+    eventId: UUID
+    explorationId: Annotated[StrictStr, Field(description="The notebook's history.")]
+    links: EventLinks | None = None
+    originId: Annotated[
+        StrictStr,
+        Field(
+            description='One recorder instance (for example one browser tab, one kernel listener, one chat reader). Never an editor: that is `editor`.'
+        ),
+    ]
     payload: CellSourceChangedPayload
     schemaVersion: Literal[2]
     type: Literal['cell_source_changed']
@@ -452,7 +745,7 @@ class RecorderEvent6(BaseModel):
     ]
 
 
-class RecorderEvent7(BaseModel):
+class RecorderEvent8(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
     )
@@ -484,7 +777,7 @@ class RecorderEvent7(BaseModel):
     ]
 
 
-class RecorderEvent8(BaseModel):
+class RecorderEvent9(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
     )
@@ -516,7 +809,7 @@ class RecorderEvent8(BaseModel):
     ]
 
 
-class RecorderEvent13(BaseModel):
+class RecorderEvent14(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
     )
@@ -548,7 +841,7 @@ class RecorderEvent13(BaseModel):
     ]
 
 
-class RecorderEvent14(BaseModel):
+class RecorderEvent15(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
     )
@@ -580,7 +873,7 @@ class RecorderEvent14(BaseModel):
     ]
 
 
-class RecorderEvent16(BaseModel):
+class RecorderEvent17(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
     )
@@ -612,7 +905,7 @@ class RecorderEvent16(BaseModel):
     ]
 
 
-class RecorderEvent17(BaseModel):
+class RecorderEvent18(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
     )
@@ -644,7 +937,7 @@ class RecorderEvent17(BaseModel):
     ]
 
 
-class RecorderEvent20(BaseModel):
+class RecorderEvent21(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
     )
@@ -676,7 +969,7 @@ class RecorderEvent20(BaseModel):
     ]
 
 
-class RecorderEvent21(BaseModel):
+class RecorderEvent22(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
     )
@@ -724,6 +1017,85 @@ class RecordingGapStartedPayload(BaseModel):
     source: GapSource
 
 
+class RenameBranchOk(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    branchId: StrictStr
+    name: Annotated[StrictStr, Field(description='The name as stored (trimmed).')]
+    status: Literal['ok']
+
+
+class RenameBranchRefusalReason(StrEnum):
+    unknown_branch = 'unknown_branch'
+    invalid_name = 'invalid_name'
+    unauthorized = 'unauthorized'
+
+
+class RenameBranchRefused(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    detail: Annotated[
+        StrictStr, Field(description='A short plain-language explanation.')
+    ]
+    reason: RenameBranchRefusalReason
+    status: Literal['refused']
+
+
+class RenameBranchRequest(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    branchId: StrictStr
+    explorationId: StrictStr
+    name: Annotated[StrictStr, Field(description='Trimmed, 1 to 80 characters.')]
+
+
+class RenameBranchResponse(RootModel[RenameBranchOk | RenameBranchRefused]):
+    root: RenameBranchOk | RenameBranchRefused
+
+
+class ResolveCellRevisionCodeDiffers(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    currentRevision: Annotated[StrictInt, Field(ge=1)]
+    status: Literal['code_differs']
+
+
+class ResolveCellRevisionOk(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    cellRevision: Annotated[StrictInt, Field(ge=1)]
+    status: Literal['ok']
+
+
+class ResolveCellRevisionRequest(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    branchId: StrictStr | None = None
+    cellId: StrictStr
+    code: StrictStr
+    explorationId: StrictStr
+
+
+class ResolveCellRevisionUnknownCell(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    status: Literal['unknown_cell']
+
+
+class ResolveCellRevisionUnknownHistory(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    status: Literal['unknown_history']
+
+
 class RestartReason(StrEnum):
     requested = 'requested'
     crash = 'crash'
@@ -744,6 +1116,11 @@ class RunFinishedPayload(BaseModel):
     status: RunFinishStatus
 
 
+class CodeLink(StrEnum):
+    exact = 'exact'
+    by_time = 'by_time'
+
+
 class RunStartedPayload(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -755,6 +1132,12 @@ class RunStartedPayload(BaseModel):
             description='The revision of the code that was sent to the kernel.', ge=1
         ),
     ]
+    codeLink: Annotated[
+        CodeLink | None,
+        Field(
+            description="How the run was linked to its code: `exact` when the code sent to the kernel was matched, `by_time` when the editor's code at the moment the run started was taken. Absent means `exact`."
+        ),
+    ] = None
     runCount: Annotated[StrictInt, Field(ge=1)]
     runId: StrictStr
 
@@ -768,6 +1151,79 @@ class RunStatus(
             description='`unfinished`: the run never reported a finish (for example a kernel restart).'
         ),
     ]
+
+
+class SearchHitKind(StrEnum):
+    code = 'code'
+    chat = 'chat'
+    output_text = 'output_text'
+    table_columns = 'table_columns'
+    chart_text = 'chart_text'
+
+
+class SearchRequest(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    explorationId: StrictStr
+    kinds: list[SearchHitKind] | None = None
+    limit: Annotated[StrictInt | None, Field(ge=1)] = None
+    query: StrictStr
+
+
+class ServiceInfo(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    apiVersion: ApiVersion
+    schemaVersion: Annotated[
+        Literal[2], Field(description='The event schema version the service accepts.')
+    ]
+
+
+class SetActiveBranchOk(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    branchId: StrictStr
+    status: Literal['ok']
+
+
+class SetActiveBranchRefusalReason(StrEnum):
+    unknown_branch = 'unknown_branch'
+    unauthorized = 'unauthorized'
+
+
+class SetActiveBranchRefused(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    detail: Annotated[
+        StrictStr, Field(description='A short plain-language explanation.')
+    ]
+    reason: SetActiveBranchRefusalReason
+    status: Literal['refused']
+
+
+class SetActiveBranchRequest(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    branchId: StrictStr
+    explorationId: StrictStr
+
+
+class SetActiveBranchResponse(RootModel[SetActiveBranchOk | SetActiveBranchRefused]):
+    root: SetActiveBranchOk | SetActiveBranchRefused
+
+
+class StateAtRequest(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    branchId: StrictStr
+    explorationId: StrictStr
+    tick: Annotated[StrictInt, Field(ge=1)]
 
 
 class StatePosition(BaseModel):
@@ -798,6 +1254,42 @@ class StatePosition(BaseModel):
     ]
 
 
+class StoreLimits(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    blobGzipLevel: Annotated[
+        StrictInt | None,
+        Field(description='Blob compression, gzip level (6).', ge=1, le=9),
+    ] = None
+    chatMessageMaxBytes: Annotated[
+        StrictInt | None,
+        Field(description='Largest chat message kept (1048576).', ge=1),
+    ] = None
+    indexedTextBytesPerItem: Annotated[
+        StrictInt | None, Field(description='Text indexed per item (65536).', ge=1)
+    ] = None
+    inlineOutputBytes: Annotated[
+        StrictInt | None,
+        Field(
+            description='Output kept inline in the event, up to this size (16384).',
+            ge=0,
+        ),
+    ] = None
+    maxStoredOutputBytes: Annotated[
+        StrictInt | None,
+        Field(description='Largest output stored in full (10485760).', ge=1),
+    ] = None
+    snapshotInterval: Annotated[
+        StrictInt | None,
+        Field(description='Events between kept snapshots (200).', ge=1),
+    ] = None
+    truncatedPreviewBytes: Annotated[
+        StrictInt | None,
+        Field(description='Preview kept of a truncated output (262144).', ge=0),
+    ] = None
+
+
 class Tick(RootModel[StrictInt]):
     root: Annotated[
         StrictInt,
@@ -805,6 +1297,48 @@ class Tick(RootModel[StrictInt]):
             description='A positive whole number: the running order of one event.', ge=1
         ),
     ]
+
+
+class TimelineIndexRequest(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    branchId: StrictStr
+    explorationId: StrictStr
+    fromTick: Annotated[StrictInt | None, Field(ge=1)] = None
+    limit: Annotated[
+        StrictInt | None,
+        Field(
+            description='At most this many entries; the default and the maximum are 5,000.',
+            ge=1,
+            le=5000,
+        ),
+    ] = None
+    toTick: Annotated[StrictInt | None, Field(ge=1)] = None
+
+
+class TimelineKind(StrEnum):
+    edit = 'edit'
+    insert = 'insert'
+    delete = 'delete'
+    move = 'move'
+    type = 'type'
+    run_started = 'run_started'
+    run_ok = 'run_ok'
+    run_error = 'run_error'
+    run_interrupted = 'run_interrupted'
+    chart = 'chart'
+    table = 'table'
+    text_output = 'text_output'
+    chat_prompt = 'chat_prompt'
+    chat_reply = 'chat_reply'
+    kernel_start = 'kernel_start'
+    kernel_restart = 'kernel_restart'
+    outside = 'outside'
+    gap = 'gap'
+    branch_point = 'branch_point'
+    snapshot = 'snapshot'
+    other = 'other'
 
 
 class BlaymEventEnvelope(BaseModel):
@@ -1017,6 +1551,48 @@ class CellMoved(BaseModel):
     ]
 
 
+class CellOutputsCleared(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    authorConfidence: AuthorConfidence | None = None
+    authorHint: AuthorHint | None = None
+    branchId: Annotated[
+        StrictStr, Field(description="Made by Blaym's service, never by a browser.")
+    ]
+    editor: Editor | None = None
+    eventId: UUID
+    explorationId: Annotated[StrictStr, Field(description="The notebook's history.")]
+    links: EventLinks | None = None
+    originId: Annotated[
+        StrictStr,
+        Field(
+            description='One recorder instance (for example one browser tab, one kernel listener, one chat reader). Never an editor: that is `editor`.'
+        ),
+    ]
+    payload: CellOutputsClearedPayload
+    schemaVersion: Literal[2]
+    tick: Annotated[
+        StrictInt,
+        Field(
+            description='Dense running order for the whole history, from the writer.',
+            ge=1,
+        ),
+    ]
+    type: Literal['cell_outputs_cleared']
+    userId: Annotated[StrictStr, Field(description='"local" in the first version.')]
+    wallTimeMs: Annotated[
+        StrictInt,
+        Field(
+            description='Clock time in milliseconds; a label only, never used for order.',
+            ge=0,
+        ),
+    ]
+    workspaceId: Annotated[
+        StrictStr, Field(description='"local" in the first version.')
+    ]
+
+
 class CellSourceChanged(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -1184,6 +1760,35 @@ class ChatMessageUpdated(BaseModel):
     workspaceId: Annotated[
         StrictStr, Field(description='"local" in the first version.')
     ]
+
+
+class ClaimRecorderRefused(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    detail: Annotated[
+        StrictStr, Field(description='A short plain-language explanation.')
+    ]
+    holderEditor: Annotated[
+        Editor, Field(description='The editor that holds the lease now.')
+    ]
+    status: Literal['refused']
+
+
+class ClaimRecorderRequest(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    editor: Editor
+    explorationId: StrictStr
+    instanceId: Annotated[
+        StrictStr,
+        Field(description='One recorder instance (for example one browser tab).'),
+    ]
+
+
+class ClaimRecorderResponse(RootModel[ClaimRecorderGranted | ClaimRecorderRefused]):
+    root: ClaimRecorderGranted | ClaimRecorderRefused
 
 
 class EventBase(BaseModel):
@@ -1380,6 +1985,13 @@ class NotebookMetadataChanged(BaseModel):
     ]
 
 
+class NotebookNotice(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    code: NotebookNoticeCode
+
+
 class NotebookRenamed(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -1419,6 +2031,48 @@ class NotebookRenamed(BaseModel):
     ]
     workspaceId: Annotated[
         StrictStr, Field(description='"local" in the first version.')
+    ]
+
+
+class NotebookStatus(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    active: Annotated[
+        StrictBool,
+        Field(description='Whether the asking instance is the active recorder.'),
+    ]
+    apiVersion: ApiVersion
+    cellRevisions: Annotated[
+        dict[str, StrictFloat],
+        Field(description='The tip revision of every cell (never goes down).'),
+    ]
+    explorationId: StrictStr
+    holderInstanceId: StrictStr | None = None
+    needsRegister: Annotated[
+        StrictBool,
+        Field(
+            description='The server restarted: register again (and resend the aliases).'
+        ),
+    ]
+    needsResync: Annotated[
+        StrictBool,
+        Field(description='The recorder should send a fresh `notebook_snapshot`.'),
+    ]
+    notebookId: Annotated[
+        StrictStr,
+        Field(
+            description="Blaym's id of the notebook; also the history's `explorationId`."
+        ),
+    ]
+    notices: list[NotebookNotice]
+    openGaps: list[OpenGap]
+    reason: NotebookStatusReason | None = None
+    recording: Annotated[
+        StrictBool, Field(description='Whether recording is on for this notebook.')
+    ]
+    runsOpen: Annotated[
+        StrictInt, Field(description='Runs of this notebook still running.', ge=0)
     ]
 
 
@@ -1527,7 +2181,15 @@ class OutputsCleared(BaseModel):
     ]
 
 
-class RecorderEvent9(BaseModel):
+class PrepareOutputsResponse(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    apiVersion: ApiVersion
+    items: list[OutputItem]
+
+
+class RecorderEvent10(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
     )
@@ -1559,7 +2221,7 @@ class RecorderEvent9(BaseModel):
     ]
 
 
-class RecorderEvent10(BaseModel):
+class RecorderEvent11(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
     )
@@ -1591,7 +2253,7 @@ class RecorderEvent10(BaseModel):
     ]
 
 
-class RecorderEvent12(BaseModel):
+class RecorderEvent13(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
     )
@@ -1623,7 +2285,7 @@ class RecorderEvent12(BaseModel):
     ]
 
 
-class RecorderEvent15(BaseModel):
+class RecorderEvent16(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
     )
@@ -1655,7 +2317,7 @@ class RecorderEvent15(BaseModel):
     ]
 
 
-class RecorderEvent19(BaseModel):
+class RecorderEvent20(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
     )
@@ -1687,7 +2349,7 @@ class RecorderEvent19(BaseModel):
     ]
 
 
-class RecorderEvent22(BaseModel):
+class RecorderEvent23(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
     )
@@ -1719,7 +2381,7 @@ class RecorderEvent22(BaseModel):
     ]
 
 
-class RecorderEvent23(BaseModel):
+class RecorderEvent24(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
     )
@@ -1835,6 +2497,22 @@ class RecordingGapStarted(BaseModel):
     ]
 
 
+class ResolveCellRevisionResponse(
+    RootModel[
+        ResolveCellRevisionOk
+        | ResolveCellRevisionUnknownCell
+        | ResolveCellRevisionCodeDiffers
+        | ResolveCellRevisionUnknownHistory
+    ]
+):
+    root: (
+        ResolveCellRevisionOk
+        | ResolveCellRevisionUnknownCell
+        | ResolveCellRevisionCodeDiffers
+        | ResolveCellRevisionUnknownHistory
+    )
+
+
 class RunFinished(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -1891,7 +2569,7 @@ class RunOutputs(BaseModel):
     runId: Annotated[
         StrictStr,
         Field(
-            description="For outputs that arrived with an inserted cell and no run, `pasted:<eventId>` (the `cell_inserted` event's id), made by the rebuilder, never by a recorder."
+            description="For outputs that arrived with an inserted cell and no run, `pasted:<eventId>` (the `cell_inserted` event's id), made by the rebuilder, never by a recorder. For outputs that arrived in a `notebook_snapshot` (the editor's statement of the whole notebook), `snapshot:<eventId>` (the snapshot event's id), made by the recorder."
         ),
     ]
 
@@ -1950,6 +2628,12 @@ class RunState(BaseModel):
             ge=1,
         ),
     ]
+    codeLink: Annotated[
+        CodeLink | None,
+        Field(
+            description="How the run was linked to its code: `exact` when the code sent to the kernel was matched, `by_time` when the editor's code at the moment the run started was taken. Absent means `exact`."
+        ),
+    ] = None
     endedTick: Annotated[
         StrictInt | None,
         Field(
@@ -1961,6 +2645,57 @@ class RunState(BaseModel):
     runId: StrictStr
     startedTick: Annotated[StrictInt, Field(ge=1)]
     status: RunStatus
+
+
+class SearchHit(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    branchId: StrictStr
+    kind: SearchHitKind
+    snippet: Annotated[
+        StrictStr, Field(description='A short piece of the matching text.')
+    ]
+    tick: Annotated[StrictInt, Field(ge=1)]
+
+
+class SearchResponse(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    apiVersion: ApiVersion
+    hits: list[SearchHit]
+
+
+class TimelineIndexResponse(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    apiVersion: ApiVersion
+    authors: list[AuthorHint]
+    cellCounts: Annotated[
+        list[CellPosition] | None,
+        Field(
+            description='How many cells the notebook had at each entry (after the change).'
+        ),
+    ] = None
+    cellIds: list[StrictStr | None]
+    cellIndexes: Annotated[
+        list[CellPosition | None] | None,
+        Field(
+            description="Where each entry's cell sits in the notebook's cell order (counting from 0): after the change for inserts, edits, moves and type changes, before it for deletes. Null where the entry has no cell."
+        ),
+    ] = None
+    confidences: list[AuthorConfidence | None]
+    kinds: list[TimelineKind]
+    nextTick: Annotated[StrictInt | None, Field(ge=1)] = None
+    runIds: list[StrictStr | None]
+    ticks: list[Tick]
+    timesMs: Annotated[
+        list[StrictFloat],
+        Field(description='Clock time of each event (a label, not an order).'),
+    ]
+    truncated: StrictBool
 
 
 class CellInsertedPayload(BaseModel):
@@ -2021,6 +2756,18 @@ class ChatMessageAdded(BaseModel):
     workspaceId: Annotated[
         StrictStr, Field(description='"local" in the first version.')
     ]
+
+
+class CreateBranchOk(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    branch: OutlineBranch
+    status: Literal['ok']
+
+
+class CreateBranchResponse(RootModel[CreateBranchOk | CreateBranchRefused]):
+    root: CreateBranchOk | CreateBranchRefused
 
 
 class HistoryAdvanced(BaseModel):
@@ -2280,7 +3027,7 @@ class RecorderEvent2(BaseModel):
     ]
 
 
-class RecorderEvent11(BaseModel):
+class RecorderEvent12(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
     )
@@ -2312,7 +3059,7 @@ class RecorderEvent11(BaseModel):
     ]
 
 
-class RecorderEvent18(BaseModel):
+class RecorderEvent19(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
     )
@@ -2369,6 +3116,7 @@ class RecorderEvent(
         | RecorderEvent21
         | RecorderEvent22
         | RecorderEvent23
+        | RecorderEvent24
     ]
 ):
     root: (
@@ -2395,6 +3143,7 @@ class RecorderEvent(
         | RecorderEvent21
         | RecorderEvent22
         | RecorderEvent23
+        | RecorderEvent24
     )
 
 
@@ -2480,6 +3229,27 @@ class ChangedOutsideEditor(BaseModel):
     workspaceId: Annotated[
         StrictStr, Field(description='"local" in the first version.')
     ]
+
+
+class IngestRequest(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    editor: Annotated[
+        Editor,
+        Field(
+            description='The editor sending the events; the claimant of the one-recorder lease.'
+        ),
+    ]
+    events: list[RecorderEvent]
+    explorationId: StrictStr
+    instanceId: Annotated[
+        StrictStr,
+        Field(
+            description='The recorder instance sending the events (for example one browser tab).'
+        ),
+    ]
+    targetBranchId: StrictStr | None = None
 
 
 class NotebookSnapshot(BaseModel):
@@ -2581,6 +3351,7 @@ class BlaymEvent(
         | CellDeleted
         | CellMoved
         | CellTypeChanged
+        | CellOutputsCleared
         | CellSourceChanged
         | CellMetadataChanged
         | NotebookMetadataChanged
@@ -2607,6 +3378,7 @@ class BlaymEvent(
         | CellDeleted
         | CellMoved
         | CellTypeChanged
+        | CellOutputsCleared
         | CellSourceChanged
         | CellMetadataChanged
         | NotebookMetadataChanged
@@ -2627,6 +3399,25 @@ class BlaymEvent(
         | RecordingGapEnded,
         Field(description='Every event Blaym records, told apart by `type`.'),
     ]
+
+
+class EventsBetweenResponse(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    apiVersion: ApiVersion
+    events: list[BlaymEvent]
+    nextTick: Annotated[StrictInt | None, Field(ge=1)] = None
+    truncated: StrictBool
+
+
+class EventsSinceResponse(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    apiVersion: ApiVersion
+    events: list[BlaymEvent]
+    outline: HistoryOutline
 
 
 class RebuildConflict(BaseModel):
@@ -2664,3 +3455,28 @@ class RebuildResult(
         | RebuildLineageLoop
         | RebuildInvalidEvent
     )
+
+
+class IngestRefused(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    detail: Annotated[
+        StrictStr, Field(description='A short plain-language explanation.')
+    ]
+    eventId: StrictStr
+    reason: IngestRefusalReason
+    rebuild: RebuildResult | None = None
+    status: Literal['refused']
+
+
+class IngestOutcome(RootModel[IngestAccepted | IngestRefused]):
+    root: IngestAccepted | IngestRefused
+
+
+class IngestResponse(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    apiVersion: ApiVersion
+    outcomes: list[IngestOutcome]

@@ -46,12 +46,16 @@ export interface EventLinks {
 /** Which recorder could not see something (ADR 0005). */
 export type GapSource = 'browser' | 'kernel' | 'chat' | 'files' | 'service';
 
-/** Why a recorder could not see (ADR 0005). */
+/**
+ * Why a recorder could not see (ADR 0005). `switched_off`: the user turned
+ * recording off for the notebook (an edge, not an outage).
+ */
 export type GapReason =
   | 'no_client'
   | 'kernel_restart'
   | 'server_unavailable'
   | 'source_closed'
+  | 'switched_off'
   | 'unknown';
 
 /**
@@ -104,6 +108,9 @@ export interface RunOutputs {
   /**
    * For outputs that arrived with an inserted cell and no run, `pasted:<eventId>`
    * (the `cell_inserted` event's id), made by the rebuilder, never by a recorder.
+   * For outputs that arrived in a `notebook_snapshot` (the editor's statement of
+   * the whole notebook), `snapshot:<eventId>` (the snapshot event's id), made
+   * by the recorder.
    */
   runId: string;
   items: OutputItem[];
@@ -116,7 +123,8 @@ export interface RunOutputs {
 
 /**
  * A cell as it is in a snapshot and in the rebuilt state. `outputs` are grouped
- * by the run that produced them; the latest run is what Jupyter shows.
+ * by the run that produced them. A re-run replaces the cell's earlier finished
+ * groups; only groups of runs still in progress are kept beside the new one.
  * @additionalProperties false
  */
 export interface NotebookCell {
@@ -253,6 +261,16 @@ export interface CellTypeChangedPayload {
   cellType: CellType;
 }
 
+/**
+ * The user cleared a cell's output in the editor (a snapshot cannot say this). The cell loses
+ * its output groups, except those of runs that are still running.
+ *
+ * @additionalProperties false
+ */
+export interface CellOutputsClearedPayload {
+  cellId: string;
+}
+
 /** @additionalProperties false */
 export interface CellSourceChangedPayload {
   cellId: string;
@@ -294,6 +312,12 @@ export interface RunStartedPayload {
    * @minimum 1
    */
   runCount: number;
+  /**
+   * How the run was linked to its code: `exact` when the code sent to the kernel
+   * was matched, `by_time` when the editor's code at the moment the run started
+   * was taken. Absent means `exact`.
+   */
+  codeLink?: 'exact' | 'by_time';
 }
 
 /** @additionalProperties false */
@@ -452,6 +476,12 @@ export interface CellTypeChanged extends EventBase {
 }
 
 /** @additionalProperties false */
+export interface CellOutputsCleared extends EventBase {
+  type: 'cell_outputs_cleared';
+  payload: CellOutputsClearedPayload;
+}
+
+/** @additionalProperties false */
 export interface CellSourceChanged extends EventBase {
   type: 'cell_source_changed';
   payload: CellSourceChangedPayload;
@@ -572,6 +602,7 @@ export type BlaymEvent =
   | CellDeleted
   | CellMoved
   | CellTypeChanged
+  | CellOutputsCleared
   | CellSourceChanged
   | CellMetadataChanged
   | NotebookMetadataChanged
@@ -604,6 +635,7 @@ export type RecorderEvent =
   | FromRecorder<CellDeleted>
   | FromRecorder<CellMoved>
   | FromRecorder<CellTypeChanged>
+  | FromRecorder<CellOutputsCleared>
   | FromRecorder<CellSourceChanged>
   | FromRecorder<CellMetadataChanged>
   | FromRecorder<NotebookMetadataChanged>
@@ -665,6 +697,12 @@ export interface RunState {
    * @minimum 1
    */
   runCount: number;
+  /**
+   * How the run was linked to its code: `exact` when the code sent to the kernel
+   * was matched, `by_time` when the editor's code at the moment the run started
+   * was taken. Absent means `exact`.
+   */
+  codeLink?: 'exact' | 'by_time';
   status: RunStatus;
   /**
    * @asType integer
@@ -995,4 +1033,713 @@ export interface HistoryAdvanced {
    * Only runs listed in that branch's `runSpans` are meant.
    */
   runsEnded?: string[];
+}
+
+// ---------------------------------------------------------------------------
+// Service API (S4): requests and answers of Blaym's service. Plain data only;
+// the transport (in-process now, HTTP later) is not part of the contract.
+// ---------------------------------------------------------------------------
+
+/** The version of the service API itself (separate from `schemaVersion`). */
+export type ApiVersion = 1;
+
+/** Why the service refused one event. */
+export type IngestRefusalReason =
+  | 'unauthorized'
+  | 'unsupported_schema_version'
+  | 'unknown_branch'
+  | 'not_active_recorder'
+  | 'invalid_event'
+  | 'conflict'
+  | 'missing_blob'
+  | 'bad_first_event';
+
+/**
+ * Events from a recorder. They go to the active branch unless
+ * `targetBranchId` names another existing branch (a change made just before a
+ * branch switch and delivered just after).
+ * @additionalProperties false
+ */
+export interface IngestRequest {
+  explorationId: string;
+  targetBranchId?: string;
+  /** The editor sending the events; the claimant of the one-recorder lease. */
+  editor: Editor;
+  /** The recorder instance sending the events (for example one browser tab). */
+  instanceId: string;
+  events: RecorderEvent[];
+}
+
+/**
+ * The event is stored. `duplicate` is true when the same event (same id and
+ * content) was already stored; the existing record is returned.
+ * @additionalProperties false
+ */
+export interface IngestAccepted {
+  status: 'accepted';
+  eventId: string;
+  branchId: string;
+  /**
+   * @asType integer
+   * @minimum 1
+   */
+  tick: number;
+  duplicate: boolean;
+}
+
+/**
+ * The event is not stored. `rebuild` carries the rebuilder's own answer when
+ * the reason is `invalid_event`.
+ * @additionalProperties false
+ */
+export interface IngestRefused {
+  status: 'refused';
+  eventId: string;
+  reason: IngestRefusalReason;
+  /** A short plain-language explanation. */
+  detail: string;
+  rebuild?: RebuildResult;
+}
+
+export type IngestOutcome = IngestAccepted | IngestRefused;
+
+/**
+ * One outcome per event of the request, in the same order.
+ * @additionalProperties false
+ */
+export interface IngestResponse {
+  apiVersion: ApiVersion;
+  outcomes: IngestOutcome[];
+}
+
+/**
+ * Start a branch at a moment of an existing branch.
+ * @additionalProperties false
+ */
+export interface CreateBranchRequest {
+  explorationId: string;
+  fromBranchId: string;
+  /**
+   * @asType integer
+   * @minimum 1
+   */
+  fromTick: number;
+  name: string;
+}
+
+export type CreateBranchRefusalReason =
+  | 'unknown_moment'
+  | 'moment_not_rebuildable'
+  | 'unsettled_moment'
+  | 'not_on_line'
+  | 'unauthorized';
+
+/** @additionalProperties false */
+export interface CreateBranchOk {
+  status: 'ok';
+  branch: OutlineBranch;
+}
+
+/** @additionalProperties false */
+export interface CreateBranchRefused {
+  status: 'refused';
+  reason: CreateBranchRefusalReason;
+  /** A short plain-language explanation. */
+  detail: string;
+}
+
+export type CreateBranchResponse = CreateBranchOk | CreateBranchRefused;
+
+/** @additionalProperties false */
+export interface SetActiveBranchRequest {
+  explorationId: string;
+  branchId: string;
+}
+
+export type SetActiveBranchRefusalReason = 'unknown_branch' | 'unauthorized';
+
+/** @additionalProperties false */
+export interface SetActiveBranchOk {
+  status: 'ok';
+  branchId: string;
+}
+
+/** @additionalProperties false */
+export interface SetActiveBranchRefused {
+  status: 'refused';
+  reason: SetActiveBranchRefusalReason;
+  /** A short plain-language explanation. */
+  detail: string;
+}
+
+export type SetActiveBranchResponse = SetActiveBranchOk | SetActiveBranchRefused;
+
+/**
+ * Give a branch a new name. History is not touched: the name is kept beside it, and the latest
+ * name wins.
+ * @additionalProperties false
+ */
+export interface RenameBranchRequest {
+  explorationId: string;
+  branchId: string;
+  /** Trimmed, 1 to 80 characters. */
+  name: string;
+}
+
+export type RenameBranchRefusalReason = 'unknown_branch' | 'invalid_name' | 'unauthorized';
+
+/** @additionalProperties false */
+export interface RenameBranchOk {
+  status: 'ok';
+  branchId: string;
+  /** The name as stored (trimmed). */
+  name: string;
+}
+
+/** @additionalProperties false */
+export interface RenameBranchRefused {
+  status: 'refused';
+  reason: RenameBranchRefusalReason;
+  /** A short plain-language explanation. */
+  detail: string;
+}
+
+export type RenameBranchResponse = RenameBranchOk | RenameBranchRefused;
+
+/**
+ * Ask to be the one recorder of a history. Tabs of the same editor share it.
+ * @additionalProperties false
+ */
+export interface ClaimRecorderRequest {
+  explorationId: string;
+  editor: Editor;
+  /** One recorder instance (for example one browser tab). */
+  instanceId: string;
+}
+
+/** @additionalProperties false */
+export interface ClaimRecorderGranted {
+  status: 'granted';
+}
+
+/** @additionalProperties false */
+export interface ClaimRecorderRefused {
+  status: 'refused';
+  /** The editor that holds the lease now. */
+  holderEditor: Editor;
+  /** A short plain-language explanation. */
+  detail: string;
+}
+
+export type ClaimRecorderResponse = ClaimRecorderGranted | ClaimRecorderRefused;
+
+/**
+ * What storing a blob did. `contentHash` is the hash of what was stored
+ * (redacted and, if too big, shortened); `truncated` says it was shortened.
+ * @additionalProperties false
+ */
+export interface PutBlobResponse {
+  contentHash: string;
+  /**
+   * @asType integer
+   * @minimum 0
+   */
+  storedBytes: number;
+  /**
+   * @asType integer
+   * @minimum 0
+   */
+  originalBytes: number;
+  truncated: boolean;
+}
+
+/**
+ * Ask for the events after a tick on a branch's line (what a viewer missed).
+ * @additionalProperties false
+ */
+export interface EventsSinceRequest {
+  explorationId: string;
+  branchId: string;
+  /**
+   * Events with a higher tick are returned; 0 means from the start.
+   * @asType integer
+   * @minimum 0
+   */
+  afterTick: number;
+}
+
+/**
+ * The answer to the navigator's "what did I miss": the stored events after a
+ * tick on a branch's line, and the outline as it is now.
+ * @additionalProperties false
+ */
+export interface EventsSinceResponse {
+  apiVersion: ApiVersion;
+  events: BlaymEvent[];
+  outline: HistoryOutline;
+}
+
+/**
+ * What a timeline entry shows, one per stored event. `type` is a cell type
+ * change; `other` is everything the bar has no mark for (metadata, renames,
+ * cleared outputs).
+ */
+export type TimelineKind =
+  | 'edit'
+  | 'insert'
+  | 'delete'
+  | 'move'
+  | 'type'
+  | 'run_started'
+  | 'run_ok'
+  | 'run_error'
+  | 'run_interrupted'
+  | 'chart'
+  | 'table'
+  | 'text_output'
+  | 'chat_prompt'
+  | 'chat_reply'
+  | 'kernel_start'
+  | 'kernel_restart'
+  | 'outside'
+  | 'gap'
+  | 'branch_point'
+  | 'snapshot'
+  | 'other';
+
+/**
+ * Ask for the timeline index of a branch's line: one entry per event, in tick
+ * order, from `fromTick` to `toTick` (both inclusive; defaults: the start and
+ * the end). The answer is a `TimelineIndexResponse`.
+ * @additionalProperties false
+ */
+export interface TimelineIndexRequest {
+  explorationId: string;
+  branchId: string;
+  /**
+   * @asType integer
+   * @minimum 1
+   */
+  fromTick?: number;
+  /**
+   * @asType integer
+   * @minimum 1
+   */
+  toTick?: number;
+  /**
+   * At most this many entries; the default and the maximum are 5,000.
+   * @asType integer
+   * @minimum 1
+   * @maximum 5000
+   */
+  limit?: number;
+}
+
+/**
+ * A position in, or a count of, a notebook's cells: a whole number from 0.
+ * @asType integer
+ * @minimum 0
+ */
+export type CellPosition = number;
+
+/**
+ * The timeline index as parallel arrays (all the same length, entry i in each
+ * describes one event). `cellIds` and `runIds` are null where the event touches
+ * no cell or run; `confidences` is null where the event has none. When
+ * `truncated`, `nextTick` is the tick of the first entry left out.
+ * `cellIndexes` and `cellCounts` are optional (older answers lack them).
+ * @additionalProperties false
+ */
+export interface TimelineIndexResponse {
+  apiVersion: ApiVersion;
+  ticks: Tick[];
+  /** Clock time of each event (a label, not an order). */
+  timesMs: number[];
+  kinds: TimelineKind[];
+  authors: AuthorHint[];
+  confidences: (AuthorConfidence | null)[];
+  cellIds: (string | null)[];
+  runIds: (string | null)[];
+  /**
+   * Where each entry's cell sits in the notebook's cell order (counting from 0):
+   * after the change for inserts, edits, moves and type changes, before it for
+   * deletes. Null where the entry has no cell.
+   */
+  cellIndexes?: (CellPosition | null)[];
+  /** How many cells the notebook had at each entry (after the change). */
+  cellCounts?: CellPosition[];
+  truncated: boolean;
+  /**
+   * @asType integer
+   * @minimum 1
+   */
+  nextTick?: number;
+}
+
+/**
+ * Ask for the stored events on a branch's line from `fromTick` to `toTick`
+ * (both inclusive). The answer is an `EventsBetweenResponse`.
+ * @additionalProperties false
+ */
+export interface EventsBetweenRequest {
+  explorationId: string;
+  branchId: string;
+  /**
+   * @asType integer
+   * @minimum 1
+   */
+  fromTick: number;
+  /**
+   * @asType integer
+   * @minimum 1
+   */
+  toTick: number;
+  /**
+   * At most this many events; the default is 500 and the maximum 2,000.
+   * @asType integer
+   * @minimum 1
+   * @maximum 2000
+   */
+  maxEvents?: number;
+}
+
+/**
+ * The events between two moments, in tick order. When `truncated`, `nextTick`
+ * is the tick of the first event left out.
+ * @additionalProperties false
+ */
+export interface EventsBetweenResponse {
+  apiVersion: ApiVersion;
+  events: BlaymEvent[];
+  truncated: boolean;
+  /**
+   * @asType integer
+   * @minimum 1
+   */
+  nextTick?: number;
+}
+
+/** What kind of thing a search hit is. */
+export type SearchHitKind =
+  | 'code'
+  | 'chat'
+  | 'output_text'
+  | 'table_columns'
+  | 'chart_text';
+
+/** @additionalProperties false */
+export interface SearchRequest {
+  explorationId: string;
+  query: string;
+  kinds?: SearchHitKind[];
+  /**
+   * @asType integer
+   * @minimum 1
+   */
+  limit?: number;
+}
+
+/**
+ * A past moment where the query was found.
+ * @additionalProperties false
+ */
+export interface SearchHit {
+  branchId: string;
+  /**
+   * @asType integer
+   * @minimum 1
+   */
+  tick: number;
+  kind: SearchHitKind;
+  /** A short piece of the matching text. */
+  snippet: string;
+}
+
+/** @additionalProperties false */
+export interface SearchResponse {
+  apiVersion: ApiVersion;
+  hits: SearchHit[];
+}
+
+/**
+ * Size limits and intervals. Every field is optional; a missing field uses its
+ * default (in brackets).
+ * @additionalProperties false
+ */
+export interface StoreLimits {
+  /**
+   * Events between kept snapshots (200).
+   * @asType integer
+   * @minimum 1
+   */
+  snapshotInterval?: number;
+  /**
+   * Output kept inline in the event, up to this size (16384).
+   * @asType integer
+   * @minimum 0
+   */
+  inlineOutputBytes?: number;
+  /**
+   * Largest output stored in full (10485760).
+   * @asType integer
+   * @minimum 1
+   */
+  maxStoredOutputBytes?: number;
+  /**
+   * Preview kept of a truncated output (262144).
+   * @asType integer
+   * @minimum 0
+   */
+  truncatedPreviewBytes?: number;
+  /**
+   * Text indexed per item (65536).
+   * @asType integer
+   * @minimum 1
+   */
+  indexedTextBytesPerItem?: number;
+  /**
+   * Largest chat message kept (1048576).
+   * @asType integer
+   * @minimum 1
+   */
+  chatMessageMaxBytes?: number;
+  /**
+   * Blob compression, gzip level (6).
+   * @asType integer
+   * @minimum 1
+   * @maximum 9
+   */
+  blobGzipLevel?: number;
+}
+
+/**
+ * What a service says about itself.
+ * @additionalProperties false
+ */
+export interface ServiceInfo {
+  apiVersion: ApiVersion;
+  /** The event schema version the service accepts. */
+  schemaVersion: 2;
+}
+
+/**
+ * Ask for the rebuilt state at a position. The answer is a `RebuildResult`.
+ * @additionalProperties false
+ */
+export interface StateAtRequest {
+  explorationId: string;
+  branchId: string;
+  /**
+   * @asType integer
+   * @minimum 1
+   */
+  tick: number;
+}
+
+/**
+ * Ask for the shape of a history. The answer is a `HistoryOutline`.
+ * @additionalProperties false
+ */
+export interface OutlineRequest {
+  explorationId: string;
+}
+
+/**
+ * Ask for a stored blob's content. The answer is the bytes themselves, which
+ * are transport-level and not a contract.
+ * @additionalProperties false
+ */
+export interface GetBlobRequest {
+  explorationId: string;
+  contentHash: string;
+}
+
+// ---------------------------------------------------------------------------
+// Recording API (S5): cell revision lookup, output preparation and the
+// notebook registry. Plain data only, like the S4 API above.
+// ---------------------------------------------------------------------------
+
+/**
+ * Ask which revision of a cell holds this code (a run's code is matched to the
+ * stored, secret-hidden revisions). `branchId` defaults to the active branch.
+ * @additionalProperties false
+ */
+export interface ResolveCellRevisionRequest {
+  explorationId: string;
+  cellId: string;
+  code: string;
+  branchId?: string;
+}
+
+/** @additionalProperties false */
+export interface ResolveCellRevisionOk {
+  status: 'ok';
+  /**
+   * @asType integer
+   * @minimum 1
+   */
+  cellRevision: number;
+}
+
+/** @additionalProperties false */
+export interface ResolveCellRevisionUnknownCell {
+  status: 'unknown_cell';
+}
+
+/** @additionalProperties false */
+export interface ResolveCellRevisionCodeDiffers {
+  status: 'code_differs';
+  /**
+   * @asType integer
+   * @minimum 1
+   */
+  currentRevision: number;
+}
+
+/** @additionalProperties false */
+export interface ResolveCellRevisionUnknownHistory {
+  status: 'unknown_history';
+}
+
+export type ResolveCellRevisionResponse =
+  | ResolveCellRevisionOk
+  | ResolveCellRevisionUnknownCell
+  | ResolveCellRevisionCodeDiffers
+  | ResolveCellRevisionUnknownHistory;
+
+/**
+ * Raw nbformat output objects (from a snapshot or a paste) to be turned into
+ * output items by the service's one output builder.
+ * @additionalProperties false
+ */
+export interface PrepareOutputsRequest {
+  explorationId: string;
+  /**
+   * Raw nbformat output objects.
+   * @maxItems 200
+   */
+  outputs: Record<string, unknown>[];
+}
+
+/**
+ * One item per requested output, in the same order.
+ * @additionalProperties false
+ */
+export interface PrepareOutputsResponse {
+  apiVersion: ApiVersion;
+  items: OutputItem[];
+}
+
+/**
+ * What a recorder knows of a notebook's content, to tell a move or a copy from
+ * a new notebook.
+ * @additionalProperties false
+ */
+export interface NotebookFingerprint {
+  /** nbformat version as `major.minor`, for example `4.5`. */
+  nbformat: string;
+  /** The notebook's own cell ids, when it has stable ones (nbformat 4.5 or newer). */
+  cellIds?: string[];
+  /** Hash of all cell sources. */
+  sourceHash: string;
+}
+
+/**
+ * A recorder instance announces itself for a notebook (a path). Idempotent.
+ * @additionalProperties false
+ */
+export interface NotebookRegistration {
+  path: string;
+  editor: Editor;
+  /** One recorder instance (for example one browser tab). */
+  instanceId: string;
+  /** Switch recording on or off for this notebook; absent leaves it as it is. */
+  setRecording?: boolean;
+  /** True when the editor's cell ids are the notebook's own stable ids. */
+  cellIdsStable: boolean;
+  fingerprint: NotebookFingerprint;
+  /** The editor's temporary cell id to Blaym's cell id, where they differ. */
+  cellAliases: Record<string, string>;
+  /** True when the editor reports collaboration mode (not supported yet). */
+  collaboration?: boolean;
+  /** Ask to become the active recorder even if another instance holds it. */
+  takeover?: boolean;
+}
+
+/**
+ * A notebook file was renamed or moved in the editor.
+ * @additionalProperties false
+ */
+export interface NotebookRenameRequest {
+  notebookId: string;
+  /** The recorder instance that saw the rename. */
+  instanceId: string;
+  oldPath: string;
+  newPath: string;
+}
+
+/**
+ * The editor is about to save, or has saved, the notebook file, so the watcher
+ * can tell its own saves from outside writes.
+ * @additionalProperties false
+ */
+export interface NotebookSaveNotice {
+  notebookId: string;
+  instanceId: string;
+  path: string;
+  phase: 'started' | 'finished';
+}
+
+/** Why an instance is not the active recorder. */
+export type NotebookStatusReason =
+  | 'other_recorder_active'
+  | 'collaboration_not_supported';
+
+/**
+ * A gap still open, for the recorder that opened it to close.
+ * @additionalProperties false
+ */
+export interface OpenGap {
+  gapId: string;
+  source: GapSource;
+  reason: GapReason;
+}
+
+/** A quiet notice about how the notebook was identified. */
+export type NotebookNoticeCode = 'moved' | 'copied';
+
+/** @additionalProperties false */
+export interface NotebookNotice {
+  code: NotebookNoticeCode;
+}
+
+/**
+ * The answer to a registration and to the heartbeat.
+ * @additionalProperties false
+ */
+export interface NotebookStatus {
+  apiVersion: ApiVersion;
+  /** Blaym's id of the notebook; also the history's `explorationId`. */
+  notebookId: string;
+  explorationId: string;
+  /** Whether recording is on for this notebook. */
+  recording: boolean;
+  /** Whether the asking instance is the active recorder. */
+  active: boolean;
+  holderInstanceId?: string;
+  reason?: NotebookStatusReason;
+  /** The server restarted: register again (and resend the aliases). */
+  needsRegister: boolean;
+  /** The recorder should send a fresh `notebook_snapshot`. */
+  needsResync: boolean;
+  /**
+   * Runs of this notebook still running.
+   * @asType integer
+   * @minimum 0
+   */
+  runsOpen: number;
+  openGaps: OpenGap[];
+  /** The tip revision of every cell (never goes down). */
+  cellRevisions: Record<string, number>;
+  notices: NotebookNotice[];
 }

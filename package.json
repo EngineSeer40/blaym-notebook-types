@@ -1,6 +1,6 @@
 {
-  "name": "blaym-jupyter-types",
-  "version": "0.1.0",
+  "name": "blaym-notebook-types",
+  "version": "0.1.0-alpha.1",
   "description": "Shared Blaym Jupyter contracts and protocol types",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -12,15 +12,15 @@
     "build": "tsc && npm run schema && npm run python:generate",
     "typecheck": "tsc --noEmit",
     "clean": "rm -rf dist",
-    "schema": "ts-json-schema-generator --path src/contracts.ts --type '*' --tsconfig tsconfig.json -o schema/blaym-jupyter-contracts.schema.json && mkdir -p python/blaym_jupyter_types/schema && cp schema/blaym-jupyter-contracts.schema.json python/blaym_jupyter_types/schema/blaym-jupyter-contracts.schema.json",
-    "schema:check": "tmp=$(mktemp) && ts-json-schema-generator --path src/contracts.ts --type '*' --tsconfig tsconfig.json -o \"$tmp\" && diff -u schema/blaym-jupyter-contracts.schema.json \"$tmp\" && diff -u python/blaym_jupyter_types/schema/blaym-jupyter-contracts.schema.json \"$tmp\"; rc=$?; rm -f \"$tmp\"; exit $rc",
+    "schema": "ts-json-schema-generator --path src/contracts.ts --type '*' --tsconfig tsconfig.json -o schema/blaym-jupyter-contracts.schema.json && mkdir -p python/blaym_notebook_types/schema && cp schema/blaym-jupyter-contracts.schema.json python/blaym_notebook_types/schema/blaym-jupyter-contracts.schema.json",
+    "schema:check": "tmp=$(mktemp) && ts-json-schema-generator --path src/contracts.ts --type '*' --tsconfig tsconfig.json -o \"$tmp\" && diff -u schema/blaym-jupyter-contracts.schema.json \"$tmp\" && diff -u python/blaym_notebook_types/schema/blaym-jupyter-contracts.schema.json \"$tmp\"; rc=$?; rm -f \"$tmp\"; exit $rc",
     "test": "jest",
     "python:generate": "scripts/generate-python.sh",
     "python:check": "scripts/check-python.sh",
     "python:test": ".venv/bin/python -m pytest -q python/tests",
     "fixtures": "python3 scripts/make-fixtures.py"
   },
-  "license": "MIT",
+  "license": "Apache-2.0",
   "devDependencies": {
     "@types/jest": "^30.0.0",
     "jest": "^30.5.2",

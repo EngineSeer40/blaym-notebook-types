@@ -124,11 +124,30 @@
     }
   },
   {
-    "name": "event cell_type_changed",
+    "name": "event cell_outputs_cleared",
     "contract": "BlaymEvent",
     "value": {
       "schemaVersion": 2,
       "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0005",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 5,
+      "wallTimeMs": 1760000000005,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "cell_outputs_cleared",
+      "payload": {
+        "cellId": "cell-1"
+      }
+    }
+  },
+  {
+    "name": "event cell_type_changed",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0006",
       "explorationId": "exploration-1",
       "branchId": "branch-main",
       "tick": 5,
@@ -148,7 +167,7 @@
     "contract": "BlaymEvent",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0006",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0007",
       "explorationId": "exploration-1",
       "branchId": "branch-main",
       "tick": 6,
@@ -175,7 +194,7 @@
     "contract": "BlaymEvent",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0007",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0008",
       "explorationId": "exploration-1",
       "branchId": "branch-main",
       "tick": 7,
@@ -197,7 +216,7 @@
     "contract": "BlaymEvent",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0008",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0009",
       "explorationId": "exploration-1",
       "branchId": "branch-main",
       "tick": 8,
@@ -218,7 +237,7 @@
     "contract": "BlaymEvent",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0009",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a000a",
       "explorationId": "exploration-1",
       "branchId": "branch-main",
       "tick": 9,
@@ -243,7 +262,7 @@
     "contract": "BlaymEvent",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a000a",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a000b",
       "explorationId": "exploration-1",
       "branchId": "branch-main",
       "tick": 10,
@@ -263,7 +282,7 @@
     "contract": "BlaymEvent",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a000b",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a000c",
       "explorationId": "exploration-1",
       "branchId": "branch-main",
       "tick": 11,
@@ -295,7 +314,7 @@
     "contract": "BlaymEvent",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a000c",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a000d",
       "explorationId": "exploration-1",
       "branchId": "branch-main",
       "tick": 12,
@@ -327,7 +346,7 @@
     "contract": "BlaymEvent",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a000d",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a000e",
       "explorationId": "exploration-1",
       "branchId": "branch-main",
       "tick": 13,
@@ -348,7 +367,7 @@
     "contract": "BlaymEvent",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a000e",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a000f",
       "explorationId": "exploration-1",
       "branchId": "branch-main",
       "tick": 14,
@@ -369,7 +388,7 @@
     "contract": "BlaymEvent",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a000f",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0010",
       "explorationId": "exploration-1",
       "branchId": "branch-main",
       "tick": 15,
@@ -389,7 +408,7 @@
     "contract": "BlaymEvent",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0010",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0011",
       "explorationId": "exploration-1",
       "branchId": "branch-main",
       "tick": 16,
@@ -409,7 +428,7 @@
     "contract": "BlaymEvent",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0011",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0012",
       "explorationId": "exploration-1",
       "branchId": "branch-main",
       "tick": 17,
@@ -430,7 +449,7 @@
     "contract": "BlaymEvent",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0012",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0013",
       "explorationId": "exploration-1",
       "branchId": "branch-main",
       "tick": 18,
@@ -485,7 +504,7 @@
     "contract": "BlaymEvent",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0013",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0014",
       "explorationId": "exploration-1",
       "branchId": "branch-main",
       "tick": 19,
@@ -510,7 +529,7 @@
     "contract": "BlaymEvent",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0014",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0015",
       "explorationId": "exploration-1",
       "branchId": "branch-main",
       "tick": 20,
@@ -531,7 +550,7 @@
     "contract": "BlaymEvent",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0015",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0016",
       "explorationId": "exploration-1",
       "branchId": "branch-b",
       "tick": 21,
@@ -552,7 +571,7 @@
     "contract": "BlaymEvent",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0016",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0017",
       "explorationId": "exploration-1",
       "branchId": "branch-main",
       "tick": 22,
@@ -573,7 +592,7 @@
     "contract": "BlaymEvent",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0017",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0018",
       "explorationId": "exploration-1",
       "branchId": "branch-main",
       "tick": 23,
@@ -916,7 +935,7 @@
     "contract": "RebuildResult",
     "value": {
       "status": "invalid_revision",
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0006",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0007",
       "cellId": "cell-1",
       "expectedRevision": 3,
       "actualRevision": 5
@@ -927,7 +946,7 @@
     "contract": "RebuildInvalidRevision",
     "value": {
       "status": "invalid_revision",
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0006",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0007",
       "cellId": "cell-1",
       "expectedRevision": 3,
       "actualRevision": 5
@@ -1281,7 +1300,7 @@
     "contract": "BlaymEvent",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a000f",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0010",
       "explorationId": "exploration-1",
       "branchId": "branch-main",
       "tick": 15,
@@ -1301,7 +1320,7 @@
     "contract": "BlaymEvent",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a000f",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0010",
       "explorationId": "exploration-1",
       "branchId": "branch-main",
       "tick": 15,
@@ -1321,7 +1340,7 @@
     "contract": "BlaymEvent",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0013",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0014",
       "explorationId": "exploration-1",
       "branchId": "branch-main",
       "tick": 19,
@@ -1346,7 +1365,7 @@
     "contract": "BlaymEvent",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0016",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0017",
       "explorationId": "exploration-1",
       "branchId": "branch-main",
       "tick": 22,
@@ -1521,11 +1540,28 @@
     }
   },
   {
-    "name": "recorder event cell_type_changed",
+    "name": "recorder event cell_outputs_cleared",
     "contract": "RecorderEvent",
     "value": {
       "schemaVersion": 2,
       "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0005",
+      "explorationId": "exploration-1",
+      "wallTimeMs": 1760000000005,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "cell_outputs_cleared",
+      "payload": {
+        "cellId": "cell-1"
+      }
+    }
+  },
+  {
+    "name": "recorder event cell_type_changed",
+    "contract": "RecorderEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0006",
       "explorationId": "exploration-1",
       "wallTimeMs": 1760000000005,
       "userId": "local",
@@ -1543,7 +1579,7 @@
     "contract": "RecorderEvent",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0006",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0007",
       "explorationId": "exploration-1",
       "wallTimeMs": 1760000000006,
       "userId": "local",
@@ -1568,7 +1604,7 @@
     "contract": "RecorderEvent",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0007",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0008",
       "explorationId": "exploration-1",
       "wallTimeMs": 1760000000007,
       "userId": "local",
@@ -1588,7 +1624,7 @@
     "contract": "RecorderEvent",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0008",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0009",
       "explorationId": "exploration-1",
       "wallTimeMs": 1760000000008,
       "userId": "local",
@@ -1607,7 +1643,7 @@
     "contract": "RecorderEvent",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0009",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a000a",
       "explorationId": "exploration-1",
       "wallTimeMs": 1760000000009,
       "userId": "local",
@@ -1630,7 +1666,7 @@
     "contract": "RecorderEvent",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a000a",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a000b",
       "explorationId": "exploration-1",
       "wallTimeMs": 1760000000010,
       "userId": "local",
@@ -1648,7 +1684,7 @@
     "contract": "RecorderEvent",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a000b",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a000c",
       "explorationId": "exploration-1",
       "wallTimeMs": 1760000000011,
       "userId": "local",
@@ -1678,7 +1714,7 @@
     "contract": "RecorderEvent",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a000c",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a000d",
       "explorationId": "exploration-1",
       "wallTimeMs": 1760000000012,
       "userId": "local",
@@ -1708,7 +1744,7 @@
     "contract": "RecorderEvent",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a000d",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a000e",
       "explorationId": "exploration-1",
       "wallTimeMs": 1760000000013,
       "userId": "local",
@@ -1727,7 +1763,7 @@
     "contract": "RecorderEvent",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a000e",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a000f",
       "explorationId": "exploration-1",
       "wallTimeMs": 1760000000014,
       "userId": "local",
@@ -1746,7 +1782,7 @@
     "contract": "RecorderEvent",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a000f",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0010",
       "explorationId": "exploration-1",
       "wallTimeMs": 1760000000015,
       "userId": "local",
@@ -1764,7 +1800,7 @@
     "contract": "RecorderEvent",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0010",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0011",
       "explorationId": "exploration-1",
       "wallTimeMs": 1760000000016,
       "userId": "local",
@@ -1782,7 +1818,7 @@
     "contract": "RecorderEvent",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0011",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0012",
       "explorationId": "exploration-1",
       "wallTimeMs": 1760000000017,
       "userId": "local",
@@ -1801,7 +1837,7 @@
     "contract": "RecorderEvent",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0012",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0013",
       "explorationId": "exploration-1",
       "wallTimeMs": 1760000000018,
       "userId": "local",
@@ -1854,7 +1890,7 @@
     "contract": "RecorderEvent",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0013",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0014",
       "explorationId": "exploration-1",
       "wallTimeMs": 1760000000019,
       "userId": "local",
@@ -1877,7 +1913,7 @@
     "contract": "RecorderEvent",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0014",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0015",
       "explorationId": "exploration-1",
       "wallTimeMs": 1760000000020,
       "userId": "local",
@@ -1896,7 +1932,7 @@
     "contract": "RecorderEvent",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0015",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0016",
       "explorationId": "exploration-1",
       "wallTimeMs": 1760000000021,
       "userId": "local",
@@ -1915,7 +1951,7 @@
     "contract": "RecorderEvent",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0016",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0017",
       "explorationId": "exploration-1",
       "wallTimeMs": 1760000000022,
       "userId": "local",
@@ -1934,7 +1970,7 @@
     "contract": "RecorderEvent",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0017",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0018",
       "explorationId": "exploration-1",
       "wallTimeMs": 1760000000023,
       "userId": "local",
@@ -2319,7 +2355,7 @@
     "contract": "BlaymEventEnvelope",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0018",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0019",
       "explorationId": "exploration-1",
       "branchId": "branch-main",
       "tick": 1,
@@ -2464,6 +2500,2571 @@
         ],
         "runSpans": []
       }
+    }
+  },
+  {
+    "name": "ingest request",
+    "contract": "IngestRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "editor": "jupyterlab",
+      "instanceId": "tab-1",
+      "events": [
+        {
+          "schemaVersion": 2,
+          "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0001",
+          "explorationId": "exploration-1",
+          "wallTimeMs": 1760000000001,
+          "userId": "local",
+          "workspaceId": "local",
+          "originId": "origin-1",
+          "type": "notebook_snapshot",
+          "payload": {
+            "path": "analysis.ipynb",
+            "notebookMetadata": {},
+            "kernelName": "python3",
+            "language": "python",
+            "cells": [
+              {
+                "cellId": "cell-1",
+                "cellType": "code",
+                "code": "print('hello')",
+                "revision": 2,
+                "metadata": {
+                  "tags": [
+                    "demo"
+                  ]
+                },
+                "outputs": [
+                  {
+                    "runId": "run-1",
+                    "items": [
+                      {
+                        "outputType": "stream",
+                        "mimeTypes": [
+                          "text/plain"
+                        ],
+                        "contentHash": "sha256:ab12",
+                        "preview": "hello",
+                        "truncated": false,
+                        "sizeBytes": 5,
+                        "searchText": "hello"
+                      }
+                    ]
+                  }
+                ],
+                "runCount": 1
+              }
+            ]
+          },
+          "authorHint": "blaym"
+        },
+        {
+          "schemaVersion": 2,
+          "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+          "explorationId": "exploration-1",
+          "wallTimeMs": 1760000000003,
+          "userId": "local",
+          "workspaceId": "local",
+          "originId": "origin-1",
+          "type": "cell_deleted",
+          "payload": {
+            "cellId": "cell-2"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "ingest request with target branch",
+    "contract": "IngestRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "editor": "jupyterlab",
+      "instanceId": "tab-1",
+      "events": [
+        {
+          "schemaVersion": 2,
+          "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0001",
+          "explorationId": "exploration-1",
+          "wallTimeMs": 1760000000001,
+          "userId": "local",
+          "workspaceId": "local",
+          "originId": "origin-1",
+          "type": "notebook_snapshot",
+          "payload": {
+            "path": "analysis.ipynb",
+            "notebookMetadata": {},
+            "kernelName": "python3",
+            "language": "python",
+            "cells": [
+              {
+                "cellId": "cell-1",
+                "cellType": "code",
+                "code": "print('hello')",
+                "revision": 2,
+                "metadata": {
+                  "tags": [
+                    "demo"
+                  ]
+                },
+                "outputs": [
+                  {
+                    "runId": "run-1",
+                    "items": [
+                      {
+                        "outputType": "stream",
+                        "mimeTypes": [
+                          "text/plain"
+                        ],
+                        "contentHash": "sha256:ab12",
+                        "preview": "hello",
+                        "truncated": false,
+                        "sizeBytes": 5,
+                        "searchText": "hello"
+                      }
+                    ]
+                  }
+                ],
+                "runCount": 1
+              }
+            ]
+          },
+          "authorHint": "blaym"
+        },
+        {
+          "schemaVersion": 2,
+          "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+          "explorationId": "exploration-1",
+          "wallTimeMs": 1760000000003,
+          "userId": "local",
+          "workspaceId": "local",
+          "originId": "origin-1",
+          "type": "cell_deleted",
+          "payload": {
+            "cellId": "cell-2"
+          }
+        }
+      ],
+      "targetBranchId": "branch-b"
+    }
+  },
+  {
+    "name": "ingest request with no events",
+    "contract": "IngestRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "editor": "jupyterlab",
+      "instanceId": "tab-1",
+      "events": []
+    }
+  },
+  {
+    "name": "ingest accepted",
+    "contract": "IngestOutcome",
+    "value": {
+      "status": "accepted",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "branchId": "branch-main",
+      "tick": 3,
+      "duplicate": false
+    }
+  },
+  {
+    "name": "ingest accepted duplicate",
+    "contract": "IngestOutcome",
+    "value": {
+      "status": "accepted",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "branchId": "branch-main",
+      "tick": 3,
+      "duplicate": true
+    }
+  },
+  {
+    "name": "ingest refused",
+    "contract": "IngestOutcome",
+    "value": {
+      "status": "refused",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "reason": "not_active_recorder",
+      "detail": "Another editor is recording this notebook."
+    }
+  },
+  {
+    "name": "ingest refused invalid event with rebuild",
+    "contract": "IngestOutcome",
+    "value": {
+      "status": "refused",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "reason": "invalid_event",
+      "detail": "The run is not running.",
+      "rebuild": {
+        "status": "invalid_event",
+        "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+        "tick": 9,
+        "reason": "unknown_run",
+        "detail": "run_finished for a run that was never started"
+      }
+    }
+  },
+  {
+    "name": "ingest refusal reason: unauthorized",
+    "contract": "IngestOutcome",
+    "value": {
+      "status": "refused",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "reason": "unauthorized",
+      "detail": "Another editor is recording this notebook."
+    }
+  },
+  {
+    "name": "ingest refusal reason: unsupported_schema_version",
+    "contract": "IngestOutcome",
+    "value": {
+      "status": "refused",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "reason": "unsupported_schema_version",
+      "detail": "Another editor is recording this notebook."
+    }
+  },
+  {
+    "name": "ingest refusal reason: unknown_branch",
+    "contract": "IngestOutcome",
+    "value": {
+      "status": "refused",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "reason": "unknown_branch",
+      "detail": "Another editor is recording this notebook."
+    }
+  },
+  {
+    "name": "ingest refusal reason: not_active_recorder",
+    "contract": "IngestOutcome",
+    "value": {
+      "status": "refused",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "reason": "not_active_recorder",
+      "detail": "Another editor is recording this notebook."
+    }
+  },
+  {
+    "name": "ingest refusal reason: invalid_event",
+    "contract": "IngestOutcome",
+    "value": {
+      "status": "refused",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "reason": "invalid_event",
+      "detail": "Another editor is recording this notebook."
+    }
+  },
+  {
+    "name": "ingest refusal reason: conflict",
+    "contract": "IngestOutcome",
+    "value": {
+      "status": "refused",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "reason": "conflict",
+      "detail": "Another editor is recording this notebook."
+    }
+  },
+  {
+    "name": "ingest refusal reason: missing_blob",
+    "contract": "IngestOutcome",
+    "value": {
+      "status": "refused",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "reason": "missing_blob",
+      "detail": "Another editor is recording this notebook."
+    }
+  },
+  {
+    "name": "ingest refusal reason: bad_first_event",
+    "contract": "IngestOutcome",
+    "value": {
+      "status": "refused",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "reason": "bad_first_event",
+      "detail": "Another editor is recording this notebook."
+    }
+  },
+  {
+    "name": "ingest response",
+    "contract": "IngestResponse",
+    "value": {
+      "apiVersion": 1,
+      "outcomes": [
+        {
+          "status": "accepted",
+          "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+          "branchId": "branch-main",
+          "tick": 3,
+          "duplicate": false
+        },
+        {
+          "status": "accepted",
+          "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+          "branchId": "branch-main",
+          "tick": 3,
+          "duplicate": true
+        },
+        {
+          "status": "refused",
+          "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+          "reason": "not_active_recorder",
+          "detail": "Another editor is recording this notebook."
+        }
+      ]
+    }
+  },
+  {
+    "name": "create branch request",
+    "contract": "CreateBranchRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "fromBranchId": "branch-main",
+      "fromTick": 4,
+      "name": "try again"
+    }
+  },
+  {
+    "name": "create branch ok",
+    "contract": "CreateBranchResponse",
+    "value": {
+      "status": "ok",
+      "branch": {
+        "branchId": "branch-b",
+        "name": "try again",
+        "parentBranchId": "branch-main",
+        "parentTick": 4,
+        "ownTicks": [
+          6,
+          7,
+          9
+        ],
+        "runSpans": []
+      }
+    }
+  },
+  {
+    "name": "create branch refused: unknown_moment",
+    "contract": "CreateBranchResponse",
+    "value": {
+      "status": "refused",
+      "reason": "unknown_moment",
+      "detail": "A cell was still running at that moment."
+    }
+  },
+  {
+    "name": "create branch refused: moment_not_rebuildable",
+    "contract": "CreateBranchResponse",
+    "value": {
+      "status": "refused",
+      "reason": "moment_not_rebuildable",
+      "detail": "A cell was still running at that moment."
+    }
+  },
+  {
+    "name": "create branch refused: unsettled_moment",
+    "contract": "CreateBranchResponse",
+    "value": {
+      "status": "refused",
+      "reason": "unsettled_moment",
+      "detail": "A cell was still running at that moment."
+    }
+  },
+  {
+    "name": "create branch refused: not_on_line",
+    "contract": "CreateBranchResponse",
+    "value": {
+      "status": "refused",
+      "reason": "not_on_line",
+      "detail": "A cell was still running at that moment."
+    }
+  },
+  {
+    "name": "create branch refused: unauthorized",
+    "contract": "CreateBranchResponse",
+    "value": {
+      "status": "refused",
+      "reason": "unauthorized",
+      "detail": "A cell was still running at that moment."
+    }
+  },
+  {
+    "name": "set active branch request",
+    "contract": "SetActiveBranchRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "branchId": "branch-b"
+    }
+  },
+  {
+    "name": "set active branch ok",
+    "contract": "SetActiveBranchResponse",
+    "value": {
+      "status": "ok",
+      "branchId": "branch-b"
+    }
+  },
+  {
+    "name": "set active branch refused",
+    "contract": "SetActiveBranchResponse",
+    "value": {
+      "status": "refused",
+      "reason": "unknown_branch",
+      "detail": "No such branch."
+    }
+  },
+  {
+    "name": "set active branch refused unauthorized",
+    "contract": "SetActiveBranchResponse",
+    "value": {
+      "status": "refused",
+      "reason": "unauthorized",
+      "detail": "No such branch."
+    }
+  },
+  {
+    "name": "claim recorder request",
+    "contract": "ClaimRecorderRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "editor": "jupyterlab",
+      "instanceId": "tab-1"
+    }
+  },
+  {
+    "name": "claim recorder granted",
+    "contract": "ClaimRecorderResponse",
+    "value": {
+      "status": "granted"
+    }
+  },
+  {
+    "name": "claim recorder refused",
+    "contract": "ClaimRecorderResponse",
+    "value": {
+      "status": "refused",
+      "holderEditor": "vscode",
+      "detail": "VS Code is recording this notebook."
+    }
+  },
+  {
+    "name": "put blob response",
+    "contract": "PutBlobResponse",
+    "value": {
+      "contentHash": "sha256:ab12",
+      "storedBytes": 120,
+      "originalBytes": 400,
+      "truncated": false
+    }
+  },
+  {
+    "name": "put blob response truncated",
+    "contract": "PutBlobResponse",
+    "value": {
+      "contentHash": "sha256:ab12",
+      "storedBytes": 0,
+      "originalBytes": 0,
+      "truncated": true
+    }
+  },
+  {
+    "name": "events since request",
+    "contract": "EventsSinceRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "afterTick": 0
+    }
+  },
+  {
+    "name": "events since response",
+    "contract": "EventsSinceResponse",
+    "value": {
+      "apiVersion": 1,
+      "events": [
+        {
+          "schemaVersion": 2,
+          "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0001",
+          "explorationId": "exploration-1",
+          "branchId": "branch-main",
+          "tick": 1,
+          "wallTimeMs": 1760000000001,
+          "userId": "local",
+          "workspaceId": "local",
+          "originId": "origin-1",
+          "type": "notebook_snapshot",
+          "payload": {
+            "path": "analysis.ipynb",
+            "notebookMetadata": {},
+            "kernelName": "python3",
+            "language": "python",
+            "cells": [
+              {
+                "cellId": "cell-1",
+                "cellType": "code",
+                "code": "print('hello')",
+                "revision": 2,
+                "metadata": {
+                  "tags": [
+                    "demo"
+                  ]
+                },
+                "outputs": [
+                  {
+                    "runId": "run-1",
+                    "items": [
+                      {
+                        "outputType": "stream",
+                        "mimeTypes": [
+                          "text/plain"
+                        ],
+                        "contentHash": "sha256:ab12",
+                        "preview": "hello",
+                        "truncated": false,
+                        "sizeBytes": 5,
+                        "searchText": "hello"
+                      }
+                    ]
+                  }
+                ],
+                "runCount": 1
+              }
+            ]
+          },
+          "authorHint": "blaym"
+        },
+        {
+          "schemaVersion": 2,
+          "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0002",
+          "explorationId": "exploration-1",
+          "branchId": "branch-main",
+          "tick": 2,
+          "wallTimeMs": 1760000000002,
+          "userId": "local",
+          "workspaceId": "local",
+          "originId": "origin-1",
+          "type": "cell_inserted",
+          "payload": {
+            "cellId": "cell-2",
+            "index": 1,
+            "cellType": "markdown",
+            "code": "# Title",
+            "revision": 1,
+            "metadata": {}
+          },
+          "authorHint": "person",
+          "links": {
+            "cellId": "cell-2",
+            "cellRevision": 1
+          }
+        }
+      ],
+      "outline": {
+        "schemaVersion": 2,
+        "explorationId": "exploration-1",
+        "rootBranchId": "branch-main",
+        "highestTick": 9,
+        "branches": [
+          {
+            "branchId": "branch-main",
+            "name": "main",
+            "ownTicks": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              8
+            ],
+            "runSpans": [
+              {
+                "runId": "run-1",
+                "startedTick": 2,
+                "endedTick": 4
+              },
+              {
+                "runId": "run-2",
+                "startedTick": 5
+              }
+            ]
+          },
+          {
+            "branchId": "branch-b",
+            "name": "try again",
+            "parentBranchId": "branch-main",
+            "parentTick": 4,
+            "ownTicks": [
+              6,
+              7,
+              9
+            ],
+            "runSpans": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "events since response with no events",
+    "contract": "EventsSinceResponse",
+    "value": {
+      "apiVersion": 1,
+      "events": [],
+      "outline": {
+        "schemaVersion": 2,
+        "explorationId": "exploration-1",
+        "rootBranchId": "branch-main",
+        "highestTick": 9,
+        "branches": [
+          {
+            "branchId": "branch-main",
+            "name": "main",
+            "ownTicks": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              8
+            ],
+            "runSpans": [
+              {
+                "runId": "run-1",
+                "startedTick": 2,
+                "endedTick": 4
+              },
+              {
+                "runId": "run-2",
+                "startedTick": 5
+              }
+            ]
+          },
+          {
+            "branchId": "branch-b",
+            "name": "try again",
+            "parentBranchId": "branch-main",
+            "parentTick": 4,
+            "ownTicks": [
+              6,
+              7,
+              9
+            ],
+            "runSpans": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "timeline index request",
+    "contract": "TimelineIndexRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "branchId": "branch-main"
+    }
+  },
+  {
+    "name": "timeline index request with range and limit",
+    "contract": "TimelineIndexRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "fromTick": 2,
+      "toTick": 9,
+      "limit": 5000
+    }
+  },
+  {
+    "name": "timeline index response",
+    "contract": "TimelineIndexResponse",
+    "value": {
+      "apiVersion": 1,
+      "ticks": [
+        1,
+        2
+      ],
+      "timesMs": [
+        1760000000001,
+        1760000000002
+      ],
+      "kinds": [
+        "snapshot",
+        "run_ok"
+      ],
+      "authors": [
+        "unknown",
+        "ai"
+      ],
+      "confidences": [
+        null,
+        "guess"
+      ],
+      "cellIds": [
+        null,
+        "cell-1"
+      ],
+      "runIds": [
+        null,
+        "run-1"
+      ],
+      "truncated": false
+    }
+  },
+  {
+    "name": "timeline index response truncated",
+    "contract": "TimelineIndexResponse",
+    "value": {
+      "apiVersion": 1,
+      "ticks": [
+        1,
+        2
+      ],
+      "timesMs": [
+        1760000000001,
+        1760000000002
+      ],
+      "kinds": [
+        "snapshot",
+        "run_ok"
+      ],
+      "authors": [
+        "unknown",
+        "ai"
+      ],
+      "confidences": [
+        null,
+        "guess"
+      ],
+      "cellIds": [
+        null,
+        "cell-1"
+      ],
+      "runIds": [
+        null,
+        "run-1"
+      ],
+      "truncated": true,
+      "nextTick": 3
+    }
+  },
+  {
+    "name": "events between request",
+    "contract": "EventsBetweenRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "fromTick": 1,
+      "toTick": 2
+    }
+  },
+  {
+    "name": "events between request with maxEvents",
+    "contract": "EventsBetweenRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "fromTick": 1,
+      "toTick": 2,
+      "maxEvents": 2000
+    }
+  },
+  {
+    "name": "events between response",
+    "contract": "EventsBetweenResponse",
+    "value": {
+      "apiVersion": 1,
+      "events": [
+        {
+          "schemaVersion": 2,
+          "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0001",
+          "explorationId": "exploration-1",
+          "branchId": "branch-main",
+          "tick": 1,
+          "wallTimeMs": 1760000000001,
+          "userId": "local",
+          "workspaceId": "local",
+          "originId": "origin-1",
+          "type": "notebook_snapshot",
+          "payload": {
+            "path": "analysis.ipynb",
+            "notebookMetadata": {},
+            "kernelName": "python3",
+            "language": "python",
+            "cells": [
+              {
+                "cellId": "cell-1",
+                "cellType": "code",
+                "code": "print('hello')",
+                "revision": 2,
+                "metadata": {
+                  "tags": [
+                    "demo"
+                  ]
+                },
+                "outputs": [
+                  {
+                    "runId": "run-1",
+                    "items": [
+                      {
+                        "outputType": "stream",
+                        "mimeTypes": [
+                          "text/plain"
+                        ],
+                        "contentHash": "sha256:ab12",
+                        "preview": "hello",
+                        "truncated": false,
+                        "sizeBytes": 5,
+                        "searchText": "hello"
+                      }
+                    ]
+                  }
+                ],
+                "runCount": 1
+              }
+            ]
+          },
+          "authorHint": "blaym"
+        },
+        {
+          "schemaVersion": 2,
+          "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0002",
+          "explorationId": "exploration-1",
+          "branchId": "branch-main",
+          "tick": 2,
+          "wallTimeMs": 1760000000002,
+          "userId": "local",
+          "workspaceId": "local",
+          "originId": "origin-1",
+          "type": "cell_inserted",
+          "payload": {
+            "cellId": "cell-2",
+            "index": 1,
+            "cellType": "markdown",
+            "code": "# Title",
+            "revision": 1,
+            "metadata": {}
+          },
+          "authorHint": "person",
+          "links": {
+            "cellId": "cell-2",
+            "cellRevision": 1
+          }
+        }
+      ],
+      "truncated": false
+    }
+  },
+  {
+    "name": "events between response truncated",
+    "contract": "EventsBetweenResponse",
+    "value": {
+      "apiVersion": 1,
+      "events": [
+        {
+          "schemaVersion": 2,
+          "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0001",
+          "explorationId": "exploration-1",
+          "branchId": "branch-main",
+          "tick": 1,
+          "wallTimeMs": 1760000000001,
+          "userId": "local",
+          "workspaceId": "local",
+          "originId": "origin-1",
+          "type": "notebook_snapshot",
+          "payload": {
+            "path": "analysis.ipynb",
+            "notebookMetadata": {},
+            "kernelName": "python3",
+            "language": "python",
+            "cells": [
+              {
+                "cellId": "cell-1",
+                "cellType": "code",
+                "code": "print('hello')",
+                "revision": 2,
+                "metadata": {
+                  "tags": [
+                    "demo"
+                  ]
+                },
+                "outputs": [
+                  {
+                    "runId": "run-1",
+                    "items": [
+                      {
+                        "outputType": "stream",
+                        "mimeTypes": [
+                          "text/plain"
+                        ],
+                        "contentHash": "sha256:ab12",
+                        "preview": "hello",
+                        "truncated": false,
+                        "sizeBytes": 5,
+                        "searchText": "hello"
+                      }
+                    ]
+                  }
+                ],
+                "runCount": 1
+              }
+            ]
+          },
+          "authorHint": "blaym"
+        },
+        {
+          "schemaVersion": 2,
+          "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0002",
+          "explorationId": "exploration-1",
+          "branchId": "branch-main",
+          "tick": 2,
+          "wallTimeMs": 1760000000002,
+          "userId": "local",
+          "workspaceId": "local",
+          "originId": "origin-1",
+          "type": "cell_inserted",
+          "payload": {
+            "cellId": "cell-2",
+            "index": 1,
+            "cellType": "markdown",
+            "code": "# Title",
+            "revision": 1,
+            "metadata": {}
+          },
+          "authorHint": "person",
+          "links": {
+            "cellId": "cell-2",
+            "cellRevision": 1
+          }
+        }
+      ],
+      "truncated": true,
+      "nextTick": 3
+    }
+  },
+  {
+    "name": "search request",
+    "contract": "SearchRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "query": "residuals"
+    }
+  },
+  {
+    "name": "search request with kinds and limit",
+    "contract": "SearchRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "query": "residuals",
+      "kinds": [
+        "code",
+        "chat",
+        "output_text",
+        "table_columns",
+        "chart_text"
+      ],
+      "limit": 20
+    }
+  },
+  {
+    "name": "search hit",
+    "contract": "SearchHit",
+    "value": {
+      "branchId": "branch-main",
+      "tick": 5,
+      "kind": "code",
+      "snippet": "plot(residuals)"
+    }
+  },
+  {
+    "name": "search hit kind: chat",
+    "contract": "SearchHit",
+    "value": {
+      "branchId": "branch-main",
+      "tick": 5,
+      "kind": "chat",
+      "snippet": "plot(residuals)"
+    }
+  },
+  {
+    "name": "search hit kind: output_text",
+    "contract": "SearchHit",
+    "value": {
+      "branchId": "branch-main",
+      "tick": 5,
+      "kind": "output_text",
+      "snippet": "plot(residuals)"
+    }
+  },
+  {
+    "name": "search hit kind: table_columns",
+    "contract": "SearchHit",
+    "value": {
+      "branchId": "branch-main",
+      "tick": 5,
+      "kind": "table_columns",
+      "snippet": "plot(residuals)"
+    }
+  },
+  {
+    "name": "search hit kind: chart_text",
+    "contract": "SearchHit",
+    "value": {
+      "branchId": "branch-main",
+      "tick": 5,
+      "kind": "chart_text",
+      "snippet": "plot(residuals)"
+    }
+  },
+  {
+    "name": "search response",
+    "contract": "SearchResponse",
+    "value": {
+      "apiVersion": 1,
+      "hits": [
+        {
+          "branchId": "branch-main",
+          "tick": 5,
+          "kind": "code",
+          "snippet": "plot(residuals)"
+        }
+      ]
+    }
+  },
+  {
+    "name": "store limits",
+    "contract": "StoreLimits",
+    "value": {
+      "snapshotInterval": 200,
+      "inlineOutputBytes": 16384,
+      "maxStoredOutputBytes": 10485760,
+      "truncatedPreviewBytes": 262144,
+      "indexedTextBytesPerItem": 65536,
+      "chatMessageMaxBytes": 1048576,
+      "blobGzipLevel": 6
+    }
+  },
+  {
+    "name": "store limits empty",
+    "contract": "StoreLimits",
+    "value": {}
+  },
+  {
+    "name": "store limits partial",
+    "contract": "StoreLimits",
+    "value": {
+      "snapshotInterval": 50
+    }
+  },
+  {
+    "name": "service info",
+    "contract": "ServiceInfo",
+    "value": {
+      "apiVersion": 1,
+      "schemaVersion": 2
+    }
+  },
+  {
+    "name": "state at request",
+    "contract": "StateAtRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 4
+    }
+  },
+  {
+    "name": "outline request",
+    "contract": "OutlineRequest",
+    "value": {
+      "explorationId": "exploration-1"
+    }
+  },
+  {
+    "name": "get blob request",
+    "contract": "GetBlobRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "contentHash": "sha256:ab12"
+    }
+  },
+  {
+    "name": "store limits: gzip level 1 and 9 (bounds)",
+    "contract": "StoreLimits",
+    "value": {
+      "blobGzipLevel": 1
+    }
+  },
+  {
+    "name": "store limits: gzip level 9",
+    "contract": "StoreLimits",
+    "value": {
+      "blobGzipLevel": 9
+    }
+  },
+  {
+    "name": "store limits: zero inline and preview bytes",
+    "contract": "StoreLimits",
+    "value": {
+      "inlineOutputBytes": 0,
+      "truncatedPreviewBytes": 0
+    }
+  },
+  {
+    "name": "search request: limit 1 (bound)",
+    "contract": "SearchRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "query": "residuals",
+      "limit": 1
+    }
+  },
+  {
+    "name": "events since request: afterTick 0 (bound)",
+    "contract": "EventsSinceRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "afterTick": 0
+    }
+  },
+  {
+    "name": "ingest request: several event kinds",
+    "contract": "IngestRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "editor": "jupyterlab",
+      "instanceId": "tab-1",
+      "events": [
+        {
+          "schemaVersion": 2,
+          "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0001",
+          "explorationId": "exploration-1",
+          "wallTimeMs": 1760000000001,
+          "userId": "local",
+          "workspaceId": "local",
+          "originId": "origin-1",
+          "type": "notebook_snapshot",
+          "payload": {
+            "path": "analysis.ipynb",
+            "notebookMetadata": {},
+            "kernelName": "python3",
+            "language": "python",
+            "cells": [
+              {
+                "cellId": "cell-1",
+                "cellType": "code",
+                "code": "print('hello')",
+                "revision": 2,
+                "metadata": {
+                  "tags": [
+                    "demo"
+                  ]
+                },
+                "outputs": [
+                  {
+                    "runId": "run-1",
+                    "items": [
+                      {
+                        "outputType": "stream",
+                        "mimeTypes": [
+                          "text/plain"
+                        ],
+                        "contentHash": "sha256:ab12",
+                        "preview": "hello",
+                        "truncated": false,
+                        "sizeBytes": 5,
+                        "searchText": "hello"
+                      }
+                    ]
+                  }
+                ],
+                "runCount": 1
+              }
+            ]
+          },
+          "authorHint": "blaym"
+        },
+        {
+          "schemaVersion": 2,
+          "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+          "explorationId": "exploration-1",
+          "wallTimeMs": 1760000000003,
+          "userId": "local",
+          "workspaceId": "local",
+          "originId": "origin-1",
+          "type": "cell_deleted",
+          "payload": {
+            "cellId": "cell-2"
+          }
+        },
+        {
+          "schemaVersion": 2,
+          "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0001",
+          "explorationId": "exploration-1",
+          "wallTimeMs": 1760000000001,
+          "userId": "local",
+          "workspaceId": "local",
+          "originId": "origin-1",
+          "type": "notebook_snapshot",
+          "payload": {
+            "path": "analysis.ipynb",
+            "notebookMetadata": {},
+            "kernelName": "python3",
+            "language": "python",
+            "cells": [
+              {
+                "cellId": "cell-1",
+                "cellType": "code",
+                "code": "print('hello')",
+                "revision": 2,
+                "metadata": {
+                  "tags": [
+                    "demo"
+                  ]
+                },
+                "outputs": [
+                  {
+                    "runId": "run-1",
+                    "items": [
+                      {
+                        "outputType": "stream",
+                        "mimeTypes": [
+                          "text/plain"
+                        ],
+                        "contentHash": "sha256:ab12",
+                        "preview": "hello",
+                        "truncated": false,
+                        "sizeBytes": 5,
+                        "searchText": "hello"
+                      }
+                    ]
+                  }
+                ],
+                "runCount": 1
+              }
+            ]
+          },
+          "authorHint": "blaym"
+        }
+      ]
+    }
+  },
+  {
+    "name": "gap reason: switched_off",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0017",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 22,
+      "wallTimeMs": 1760000000022,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "recording_gap_started",
+      "payload": {
+        "gapId": "gap-1",
+        "source": "browser",
+        "reason": "switched_off"
+      }
+    }
+  },
+  {
+    "name": "run output group: snapshot runId",
+    "contract": "RunOutputs",
+    "value": {
+      "runId": "snapshot:evt-1",
+      "items": [
+        {
+          "outputType": "stream",
+          "mimeTypes": [
+            "text/plain"
+          ],
+          "contentHash": "sha256:ab12",
+          "preview": "hello",
+          "truncated": false,
+          "sizeBytes": 5,
+          "searchText": "hello"
+        }
+      ]
+    }
+  },
+  {
+    "name": "resolve cell revision request",
+    "contract": "ResolveCellRevisionRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "cellId": "cell-1",
+      "code": "x = 1"
+    }
+  },
+  {
+    "name": "resolve cell revision request with branch",
+    "contract": "ResolveCellRevisionRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "cellId": "cell-1",
+      "code": "x = 1",
+      "branchId": "branch-main"
+    }
+  },
+  {
+    "name": "resolve cell revision request: empty code",
+    "contract": "ResolveCellRevisionRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "cellId": "cell-1",
+      "code": ""
+    }
+  },
+  {
+    "name": "resolve cell revision ok",
+    "contract": "ResolveCellRevisionResponse",
+    "value": {
+      "status": "ok",
+      "cellRevision": 3
+    }
+  },
+  {
+    "name": "resolve cell revision unknown cell",
+    "contract": "ResolveCellRevisionResponse",
+    "value": {
+      "status": "unknown_cell"
+    }
+  },
+  {
+    "name": "resolve cell revision code differs",
+    "contract": "ResolveCellRevisionResponse",
+    "value": {
+      "status": "code_differs",
+      "currentRevision": 5
+    }
+  },
+  {
+    "name": "resolve cell revision unknown history",
+    "contract": "ResolveCellRevisionResponse",
+    "value": {
+      "status": "unknown_history"
+    }
+  },
+  {
+    "name": "prepare outputs request",
+    "contract": "PrepareOutputsRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        }
+      ]
+    }
+  },
+  {
+    "name": "prepare outputs request: no outputs",
+    "contract": "PrepareOutputsRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "outputs": []
+    }
+  },
+  {
+    "name": "prepare outputs request: 200 outputs (bound)",
+    "contract": "PrepareOutputsRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        }
+      ]
+    }
+  },
+  {
+    "name": "prepare outputs response",
+    "contract": "PrepareOutputsResponse",
+    "value": {
+      "apiVersion": 1,
+      "items": [
+        {
+          "outputType": "stream",
+          "mimeTypes": [
+            "text/plain"
+          ],
+          "contentHash": "sha256:ab12",
+          "preview": "hello",
+          "truncated": false,
+          "sizeBytes": 5,
+          "searchText": "hello"
+        }
+      ]
+    }
+  },
+  {
+    "name": "prepare outputs response: no items",
+    "contract": "PrepareOutputsResponse",
+    "value": {
+      "apiVersion": 1,
+      "items": []
+    }
+  },
+  {
+    "name": "prepare outputs response: two items",
+    "contract": "PrepareOutputsResponse",
+    "value": {
+      "apiVersion": 1,
+      "items": [
+        {
+          "outputType": "stream",
+          "mimeTypes": [
+            "text/plain"
+          ],
+          "contentHash": "sha256:ab12",
+          "preview": "hello",
+          "truncated": false,
+          "sizeBytes": 5,
+          "searchText": "hello"
+        },
+        {
+          "outputType": "stream",
+          "mimeTypes": [
+            "text/plain"
+          ],
+          "contentHash": "sha256:ab12",
+          "preview": "hello",
+          "truncated": false,
+          "sizeBytes": 5,
+          "searchText": "hello"
+        }
+      ]
+    }
+  },
+  {
+    "name": "notebook registration",
+    "contract": "NotebookRegistration",
+    "value": {
+      "path": "analysis.ipynb",
+      "editor": "jupyterlab",
+      "instanceId": "tab-1",
+      "cellIdsStable": true,
+      "fingerprint": {
+        "nbformat": "4.5",
+        "sourceHash": "sha256:ab12"
+      },
+      "cellAliases": {}
+    }
+  },
+  {
+    "name": "notebook registration: old notebook with aliases",
+    "contract": "NotebookRegistration",
+    "value": {
+      "path": "analysis.ipynb",
+      "editor": "jupyterlab",
+      "instanceId": "tab-1",
+      "cellIdsStable": false,
+      "fingerprint": {
+        "nbformat": "4.4",
+        "sourceHash": "sha256:cd34"
+      },
+      "cellAliases": {
+        "tmp-1": "cell-1"
+      }
+    }
+  },
+  {
+    "name": "notebook registration: all options",
+    "contract": "NotebookRegistration",
+    "value": {
+      "path": "analysis.ipynb",
+      "editor": "jupyterlab",
+      "instanceId": "tab-1",
+      "cellIdsStable": true,
+      "fingerprint": {
+        "nbformat": "4.5",
+        "cellIds": [
+          "cell-1",
+          "cell-2"
+        ],
+        "sourceHash": "sha256:ab12"
+      },
+      "cellAliases": {},
+      "setRecording": true,
+      "collaboration": false,
+      "takeover": true
+    }
+  },
+  {
+    "name": "notebook status",
+    "contract": "NotebookStatus",
+    "value": {
+      "apiVersion": 1,
+      "notebookId": "nb-1",
+      "explorationId": "nb-1",
+      "recording": true,
+      "active": true,
+      "needsRegister": false,
+      "needsResync": false,
+      "runsOpen": 0,
+      "openGaps": [],
+      "cellRevisions": {
+        "cell-1": 3
+      },
+      "notices": []
+    }
+  },
+  {
+    "name": "notebook status: other recorder active",
+    "contract": "NotebookStatus",
+    "value": {
+      "apiVersion": 1,
+      "notebookId": "nb-1",
+      "explorationId": "nb-1",
+      "recording": true,
+      "active": false,
+      "needsRegister": false,
+      "needsResync": false,
+      "runsOpen": 0,
+      "openGaps": [],
+      "cellRevisions": {
+        "cell-1": 3
+      },
+      "notices": [],
+      "holderInstanceId": "tab-2",
+      "reason": "other_recorder_active"
+    }
+  },
+  {
+    "name": "notebook status: open gaps, notices and resync",
+    "contract": "NotebookStatus",
+    "value": {
+      "apiVersion": 1,
+      "notebookId": "nb-1",
+      "explorationId": "nb-1",
+      "recording": true,
+      "active": true,
+      "needsRegister": false,
+      "needsResync": true,
+      "runsOpen": 2,
+      "openGaps": [
+        {
+          "gapId": "gap-1",
+          "source": "browser",
+          "reason": "switched_off"
+        }
+      ],
+      "cellRevisions": {
+        "cell-1": 3
+      },
+      "notices": [
+        {
+          "code": "moved"
+        },
+        {
+          "code": "copied"
+        }
+      ]
     }
   }
 ]
