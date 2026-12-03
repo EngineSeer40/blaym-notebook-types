@@ -1,6 +1,6 @@
 {
   "name": "blaym-notebook-types",
-  "version": "0.1.0-alpha.3",
+  "version": "0.1.0-alpha.4",
   "description": "Shared Blaym Jupyter contracts and protocol types",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

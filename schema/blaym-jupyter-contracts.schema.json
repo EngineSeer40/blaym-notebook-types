@@ -1740,6 +1740,15 @@
       ],
       "type": "object"
     },
+    "GoKernelState": {
+      "description": "State of the optional Go kernel wrapper on the host. `on`: installed, and it will wrap kernels this server starts. `off`: not installed (or not runnable). `linux_only`: this platform has no wrapper build (Linux x86_64 only).",
+      "enum": [
+        "on",
+        "off",
+        "linux_only"
+      ],
+      "type": "string"
+    },
     "HistoryAdvanced": {
       "additionalProperties": false,
       "description": "Sent when new history is stored. It only says what is new; the receiver asks for whatever it is missing.",
@@ -2902,6 +2911,74 @@
         "collaboration_not_supported"
       ],
       "type": "string"
+    },
+    "OpenDemoOpened": {
+      "additionalProperties": false,
+      "properties": {
+        "created": {
+          "description": "False when the demo was already in place and nothing was copied or written.",
+          "type": "boolean"
+        },
+        "notebookId": {
+          "type": "string"
+        },
+        "path": {
+          "description": "The demo notebook's path, relative to the Jupyter root.",
+          "type": "string"
+        },
+        "status": {
+          "const": "opened",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "path",
+        "notebookId",
+        "created"
+      ],
+      "type": "object"
+    },
+    "OpenDemoRefusalReason": {
+      "enum": [
+        "folder_not_empty",
+        "import_failed",
+        "not_supported_here"
+      ],
+      "type": "string"
+    },
+    "OpenDemoRefused": {
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "$ref": "#/definitions/OpenDemoRefusalReason",
+          "description": "`not_supported_here`: the editor cannot hold the demo files (for example VS Code for now)."
+        },
+        "status": {
+          "const": "refused",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "OpenDemoRequest": {
+      "additionalProperties": false,
+      "description": "Open the packaged demo. The service copies the packaged demo notebook and its CSV into `blaym-demo/` in the Jupyter root, writes the packaged history into the user's store as a new history, and links it to the copied notebook. Opening twice is safe: the second call finds the demo already there and answers `created: false` with the same path and notebook id.",
+      "type": "object"
+    },
+    "OpenDemoResponse": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/OpenDemoOpened"
+        },
+        {
+          "$ref": "#/definitions/OpenDemoRefused"
+        }
+      ]
     },
     "OpenGap": {
       "additionalProperties": false,
@@ -6065,10 +6142,18 @@
         "apiVersion": {
           "$ref": "#/definitions/ApiVersion"
         },
+        "goKernel": {
+          "$ref": "#/definitions/GoKernelState",
+          "description": "State of the optional Go kernel wrapper. Absent when the host does not say."
+        },
         "schemaVersion": {
           "const": 2,
           "description": "The event schema version the service accepts.",
           "type": "number"
+        },
+        "version": {
+          "description": "The editor package's version (PEP 440, for example `0.1.0a3`). Absent when the host does not say.",
+          "type": "string"
         }
       },
       "required": [
