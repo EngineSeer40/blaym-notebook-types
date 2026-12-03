@@ -268,6 +268,12 @@ class GetBlobRequest(BaseModel):
     explorationId: StrictStr
 
 
+class GoKernelState(StrEnum):
+    on = 'on'
+    off = 'off'
+    linux_only = 'linux_only'
+
+
 class IngestAccepted(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -444,6 +450,53 @@ class NotebookSaveNotice(BaseModel):
 class NotebookStatusReason(StrEnum):
     other_recorder_active = 'other_recorder_active'
     collaboration_not_supported = 'collaboration_not_supported'
+
+
+class OpenDemoOpened(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    created: Annotated[
+        StrictBool,
+        Field(
+            description='False when the demo was already in place and nothing was copied or written.'
+        ),
+    ]
+    notebookId: StrictStr
+    path: Annotated[
+        StrictStr,
+        Field(description="The demo notebook's path, relative to the Jupyter root."),
+    ]
+    status: Literal['opened']
+
+
+class OpenDemoRefusalReason(StrEnum):
+    folder_not_empty = 'folder_not_empty'
+    import_failed = 'import_failed'
+    not_supported_here = 'not_supported_here'
+
+
+class OpenDemoRefused(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    reason: Annotated[
+        OpenDemoRefusalReason,
+        Field(
+            description='`not_supported_here`: the editor cannot hold the demo files (for example VS Code for now).'
+        ),
+    ]
+    status: Literal['refused']
+
+
+class OpenDemoRequest(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+
+
+class OpenDemoResponse(RootModel[OpenDemoOpened | OpenDemoRefused]):
+    root: OpenDemoOpened | OpenDemoRefused
 
 
 class OpenGap(BaseModel):
@@ -1176,9 +1229,21 @@ class ServiceInfo(BaseModel):
         extra='forbid',
     )
     apiVersion: ApiVersion
+    goKernel: Annotated[
+        GoKernelState | None,
+        Field(
+            description='State of the optional Go kernel wrapper. Absent when the host does not say.'
+        ),
+    ] = None
     schemaVersion: Annotated[
         Literal[2], Field(description='The event schema version the service accepts.')
     ]
+    version: Annotated[
+        StrictStr | None,
+        Field(
+            description="The editor package's version (PEP 440, for example `0.1.0a3`). Absent when the host does not say."
+        ),
+    ] = None
 
 
 class SetActiveBranchOk(BaseModel):

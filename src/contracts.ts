@@ -1175,6 +1175,36 @@ export interface SetActiveBranchRefused {
 export type SetActiveBranchResponse = SetActiveBranchOk | SetActiveBranchRefused;
 
 /**
+ * Open the packaged demo. The service copies the packaged demo notebook and its CSV into
+ * `blaym-demo/` in the Jupyter root, writes the packaged history into the user's store as a new
+ * history, and links it to the copied notebook. Opening twice is safe: the second call finds the
+ * demo already there and answers `created: false` with the same path and notebook id.
+ * @additionalProperties false
+ */
+export interface OpenDemoRequest {}
+
+export type OpenDemoRefusalReason = 'folder_not_empty' | 'import_failed' | 'not_supported_here';
+
+/** @additionalProperties false */
+export interface OpenDemoOpened {
+  status: 'opened';
+  /** The demo notebook's path, relative to the Jupyter root. */
+  path: string;
+  notebookId: string;
+  /** False when the demo was already in place and nothing was copied or written. */
+  created: boolean;
+}
+
+/** @additionalProperties false */
+export interface OpenDemoRefused {
+  status: 'refused';
+  /** `not_supported_here`: the editor cannot hold the demo files (for example VS Code for now). */
+  reason: OpenDemoRefusalReason;
+}
+
+export type OpenDemoResponse = OpenDemoOpened | OpenDemoRefused;
+
+/**
  * Give a branch a new name. History is not touched: the name is kept beside it, and the latest
  * name wins.
  * @additionalProperties false
@@ -1513,6 +1543,14 @@ export interface StoreLimits {
 }
 
 /**
+ * State of the optional Go kernel wrapper on the host.
+ * `on`: installed, and it will wrap kernels this server starts.
+ * `off`: not installed (or not runnable).
+ * `linux_only`: this platform has no wrapper build (Linux x86_64 only).
+ */
+export type GoKernelState = 'on' | 'off' | 'linux_only';
+
+/**
  * What a service says about itself.
  * @additionalProperties false
  */
@@ -1520,6 +1558,10 @@ export interface ServiceInfo {
   apiVersion: ApiVersion;
   /** The event schema version the service accepts. */
   schemaVersion: 2;
+  /** The editor package's version (PEP 440, for example `0.1.0a3`). Absent when the host does not say. */
+  version?: string;
+  /** State of the optional Go kernel wrapper. Absent when the host does not say. */
+  goKernel?: GoKernelState;
 }
 
 /**
