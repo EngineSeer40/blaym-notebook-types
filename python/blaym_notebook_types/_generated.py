@@ -518,11 +518,9 @@ class NotebookMetadataChangedPayload(BaseModel):
     ]
 
 
-class NotebookNoticeCode(RootModel[Literal['copied']]):
-    root: Annotated[
-        Literal['copied'],
-        Field(description='A quiet notice about how the notebook was identified.'),
-    ]
+class NotebookNoticeCode(StrEnum):
+    moved = 'moved'
+    copied = 'copied'
 
 
 class NotebookRegistration(BaseModel):

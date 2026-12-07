@@ -1872,8 +1872,12 @@ export interface OpenGap {
   reason: GapReason;
 }
 
-/** A quiet notice about how the notebook was identified. */
-export type NotebookNoticeCode = 'copied';
+/**
+ * A quiet notice about how the notebook was identified. `moved`: the file is a notebook moved
+ * outside the editor whose old file is gone; its history continues. `copied`: the file is a copy
+ * of a notebook that still exists, and gets a new history.
+ */
+export type NotebookNoticeCode = 'moved' | 'copied';
 
 /** @additionalProperties false */
 export interface NotebookNotice {
