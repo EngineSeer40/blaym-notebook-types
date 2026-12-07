@@ -42,6 +42,59 @@ class AuthorHint(StrEnum):
     unknown = 'unknown'
 
 
+class BindHistoryBound(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    notebookId: Annotated[
+        StrictStr,
+        Field(
+            description='The history now holding this file; a new one for a duplicate.'
+        ),
+    ]
+    snapshotWritten: StrictBool
+    status: Literal['bound']
+
+
+class Reason(StrEnum):
+    held = 'held'
+    unknown_history = 'unknown_history'
+    not_active_recorder = 'not_active_recorder'
+    busy = 'busy'
+
+
+class BindHistoryRefused(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    reason: Annotated[
+        Reason,
+        Field(
+            description='`busy`: the source history has a run running or a gap open, so it cannot be copied now.'
+        ),
+    ]
+    status: Literal['refused']
+
+
+class Mode(StrEnum):
+    bind = 'bind'
+    duplicate = 'duplicate'
+
+
+class BindHistoryRequest(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    historyId: StrictStr
+    instanceId: StrictStr
+    mode: Mode
+    notebookId: StrictStr
+
+
+class BindHistoryResponse(RootModel[BindHistoryBound | BindHistoryRefused]):
+    root: BindHistoryBound | BindHistoryRefused
+
+
 class BranchPointCreatedPayload(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -230,12 +283,60 @@ class EventsSinceRequest(BaseModel):
     explorationId: StrictStr
 
 
+class ExportNotebookDone(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    notebookId: Annotated[
+        StrictStr | None,
+        Field(description='For a restore: the history the file is bound to.'),
+    ] = None
+    path: StrictStr
+    status: Literal['exported']
+
+
+class Reason1(StrEnum):
+    path_exists = 'path_exists'
+    held = 'held'
+    unknown_history = 'unknown_history'
+    not_supported_here = 'not_supported_here'
+
+
+class ExportNotebookRefused(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    reason: Reason1
+    status: Literal['refused']
+
+
+class Kind(StrEnum):
+    restore = 'restore'
+    copy = 'copy'
+
+
+class ExportNotebookRequest(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    branchId: StrictStr
+    explorationId: StrictStr
+    kind: Kind
+    path: Annotated[StrictStr, Field(description="Relative to the editor's root.")]
+    tick: StrictInt
+
+
+class ExportNotebookResponse(RootModel[ExportNotebookDone | ExportNotebookRefused]):
+    root: ExportNotebookDone | ExportNotebookRefused
+
+
 class GapReason(StrEnum):
     no_client = 'no_client'
     kernel_restart = 'kernel_restart'
     server_unavailable = 'server_unavailable'
     source_closed = 'source_closed'
     switched_off = 'switched_off'
+    rebound = 'rebound'
     unknown = 'unknown'
 
 
@@ -272,6 +373,36 @@ class GoKernelState(StrEnum):
     on = 'on'
     off = 'off'
     linux_only = 'linux_only'
+
+
+class HistoryCandidate(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    eventCount: Annotated[StrictInt, Field(ge=0)]
+    exists: Annotated[
+        StrictBool, Field(description='Whether a file exists at that path.')
+    ]
+    held: Annotated[
+        StrictBool,
+        Field(
+            description='Another existing file holds this history, so binding makes a duplicate.'
+        ),
+    ]
+    lastActiveMs: StrictFloat | None
+    lastPath: Annotated[
+        StrictStr | None,
+        Field(description='The last path the history was recorded at, if known.'),
+    ]
+    notebookId: StrictStr
+    sharedCells: Annotated[
+        StrictFloat,
+        Field(
+            description='The smaller of the two shares of cells in common, 0 to 1.',
+            ge=0.0,
+            le=1.0,
+        ),
+    ]
 
 
 class IngestAccepted(BaseModel):
@@ -326,6 +457,29 @@ class KernelStatus(StrEnum):
     running = 'running'
 
 
+class ListHistoryCandidatesRequest(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    includeAll: Annotated[
+        StrictBool | None,
+        Field(
+            description='Also histories sharing no cell with the file, for the search.'
+        ),
+    ] = None
+    notebookId: StrictStr
+
+
+class ListHistoryCandidatesResponse(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    apiVersion: ApiVersion
+    candidates: Annotated[
+        list[HistoryCandidate], Field(description='Ranked by `sharedCells`.')
+    ]
+
+
 class NotebookCopiedPayload(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -364,9 +518,11 @@ class NotebookMetadataChangedPayload(BaseModel):
     ]
 
 
-class NotebookNoticeCode(StrEnum):
-    moved = 'moved'
-    copied = 'copied'
+class NotebookNoticeCode(RootModel[Literal['copied']]):
+    root: Annotated[
+        Literal['copied'],
+        Field(description='A quiet notice about how the notebook was identified.'),
+    ]
 
 
 class NotebookRegistration(BaseModel):
@@ -1280,6 +1436,30 @@ class SetActiveBranchRequest(BaseModel):
 
 class SetActiveBranchResponse(RootModel[SetActiveBranchOk | SetActiveBranchRefused]):
     root: SetActiveBranchOk | SetActiveBranchRefused
+
+
+class StartFreshRefused(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    reason: Literal['not_active_recorder']
+    status: Literal['refused']
+
+
+class StartFreshRequest(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    instanceId: StrictStr
+    notebookId: StrictStr
+
+
+class StartFreshStarted(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    notebookId: StrictStr
+    status: Literal['started']
 
 
 class StateAtRequest(BaseModel):
@@ -2730,6 +2910,10 @@ class SearchResponse(BaseModel):
     )
     apiVersion: ApiVersion
     hits: list[SearchHit]
+
+
+class StartFreshResponse(RootModel[StartFreshStarted | StartFreshRefused]):
+    root: StartFreshStarted | StartFreshRefused
 
 
 class TimelineIndexResponse(BaseModel):
