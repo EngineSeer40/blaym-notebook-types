@@ -56,6 +56,8 @@ export type GapReason =
   | 'server_unavailable'
   | 'source_closed'
   | 'switched_off'
+  /** The file's state when it was bound to a history, written with a snapshot. */
+  | 'rebound'
   | 'unknown';
 
 /**
@@ -1002,6 +1004,8 @@ export interface HistoryOutline {
    */
   highestTick: number;
   branches: OutlineBranch[];
+  /** The branch recording goes to now. Absent from an older service: the viewer then starts on the root branch. */
+  activeBranchId?: string;
 }
 
 /**
@@ -1203,6 +1207,129 @@ export interface OpenDemoRefused {
 }
 
 export type OpenDemoResponse = OpenDemoOpened | OpenDemoRefused;
+
+/**
+ * List existing histories that could hold this notebook, ranked by shared cells. The asking
+ * notebook's own history is left out.
+ * @additionalProperties false
+ */
+export interface ListHistoryCandidatesRequest {
+  notebookId: string;
+  /** Also histories sharing no cell with the file, for the search. */
+  includeAll?: boolean;
+}
+
+/** @additionalProperties false */
+export interface HistoryCandidate {
+  notebookId: string;
+  /** The last path the history was recorded at, if known. */
+  lastPath: string | null;
+  /** Whether a file exists at that path. */
+  exists: boolean;
+  /** Another existing file holds this history, so binding makes a duplicate. */
+  held: boolean;
+  lastActiveMs: number | null;
+  /**
+   * @asType integer
+   * @minimum 0
+   */
+  eventCount: number;
+  /**
+   * The smaller of the two shares of cells in common, 0 to 1.
+   * @minimum 0
+   * @maximum 1
+   */
+  sharedCells: number;
+}
+
+/** @additionalProperties false */
+export interface ListHistoryCandidatesResponse {
+  apiVersion: ApiVersion;
+  /** Ranked by `sharedCells`. */
+  candidates: HistoryCandidate[];
+}
+
+/**
+ * Bind this file to an existing history (`bind`), or to a copy of it (`duplicate`).
+ * @additionalProperties false
+ */
+export interface BindHistoryRequest {
+  notebookId: string;
+  instanceId: string;
+  historyId: string;
+  mode: 'bind' | 'duplicate';
+}
+
+/** @additionalProperties false */
+export interface BindHistoryBound {
+  status: 'bound';
+  /** The history now holding this file; a new one for a duplicate. */
+  notebookId: string;
+  snapshotWritten: boolean;
+}
+
+/** @additionalProperties false */
+export interface BindHistoryRefused {
+  status: 'refused';
+  /** `busy`: the source history has a run running or a gap open, so it cannot be copied now. */
+  reason: 'held' | 'unknown_history' | 'not_active_recorder' | 'busy';
+}
+
+export type BindHistoryResponse = BindHistoryBound | BindHistoryRefused;
+
+/**
+ * Leave the old history and start a new one for this file.
+ * @additionalProperties false
+ */
+export interface StartFreshRequest {
+  notebookId: string;
+  instanceId: string;
+}
+
+/** @additionalProperties false */
+export interface StartFreshStarted {
+  status: 'started';
+  notebookId: string;
+}
+
+/** @additionalProperties false */
+export interface StartFreshRefused {
+  status: 'refused';
+  reason: 'not_active_recorder';
+}
+
+export type StartFreshResponse = StartFreshStarted | StartFreshRefused;
+
+/**
+ * Write the notebook as of a moment to a file: `restore` binds the file to the history, `copy`
+ * makes a plain file.
+ * @additionalProperties false
+ */
+export interface ExportNotebookRequest {
+  explorationId: string;
+  branchId: string;
+  /** @asType integer */
+  tick: number;
+  kind: 'restore' | 'copy';
+  /** Relative to the editor's root. */
+  path: string;
+}
+
+/** @additionalProperties false */
+export interface ExportNotebookDone {
+  status: 'exported';
+  path: string;
+  /** For a restore: the history the file is bound to. */
+  notebookId?: string;
+}
+
+/** @additionalProperties false */
+export interface ExportNotebookRefused {
+  status: 'refused';
+  reason: 'path_exists' | 'held' | 'unknown_history' | 'not_supported_here';
+}
+
+export type ExportNotebookResponse = ExportNotebookDone | ExportNotebookRefused;
 
 /**
  * Give a branch a new name. History is not touched: the name is kept beside it, and the latest
@@ -1747,7 +1874,11 @@ export interface OpenGap {
   reason: GapReason;
 }
 
-/** A quiet notice about how the notebook was identified. */
+/**
+ * A quiet notice about how the notebook was identified. `moved`: the file is a notebook moved
+ * outside the editor whose old file is gone; its history continues. `copied`: the file is a copy
+ * of a notebook that still exists, and gets a new history.
+ */
 export type NotebookNoticeCode = 'moved' | 'copied';
 
 /** @additionalProperties false */

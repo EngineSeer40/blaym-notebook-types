@@ -25,6 +25,91 @@
       ],
       "type": "string"
     },
+    "BindHistoryBound": {
+      "additionalProperties": false,
+      "properties": {
+        "notebookId": {
+          "description": "The history now holding this file; a new one for a duplicate.",
+          "type": "string"
+        },
+        "snapshotWritten": {
+          "type": "boolean"
+        },
+        "status": {
+          "const": "bound",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "notebookId",
+        "snapshotWritten"
+      ],
+      "type": "object"
+    },
+    "BindHistoryRefused": {
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "description": "`busy`: the source history has a run running or a gap open, so it cannot be copied now.",
+          "enum": [
+            "held",
+            "unknown_history",
+            "not_active_recorder",
+            "busy"
+          ],
+          "type": "string"
+        },
+        "status": {
+          "const": "refused",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "BindHistoryRequest": {
+      "additionalProperties": false,
+      "description": "Bind this file to an existing history (`bind`), or to a copy of it (`duplicate`).",
+      "properties": {
+        "historyId": {
+          "type": "string"
+        },
+        "instanceId": {
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "bind",
+            "duplicate"
+          ],
+          "type": "string"
+        },
+        "notebookId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "notebookId",
+        "instanceId",
+        "historyId",
+        "mode"
+      ],
+      "type": "object"
+    },
+    "BindHistoryResponse": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/BindHistoryBound"
+        },
+        {
+          "$ref": "#/definitions/BindHistoryRefused"
+        }
+      ]
+    },
     "BlaymEvent": {
       "anyOf": [
         {
@@ -1670,6 +1755,94 @@
       ],
       "type": "object"
     },
+    "ExportNotebookDone": {
+      "additionalProperties": false,
+      "properties": {
+        "notebookId": {
+          "description": "For a restore: the history the file is bound to.",
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "status": {
+          "const": "exported",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "path"
+      ],
+      "type": "object"
+    },
+    "ExportNotebookRefused": {
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "enum": [
+            "path_exists",
+            "held",
+            "unknown_history",
+            "not_supported_here"
+          ],
+          "type": "string"
+        },
+        "status": {
+          "const": "refused",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "ExportNotebookRequest": {
+      "additionalProperties": false,
+      "description": "Write the notebook as of a moment to a file: `restore` binds the file to the history, `copy` makes a plain file.",
+      "properties": {
+        "branchId": {
+          "type": "string"
+        },
+        "explorationId": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "restore",
+            "copy"
+          ],
+          "type": "string"
+        },
+        "path": {
+          "description": "Relative to the editor's root.",
+          "type": "string"
+        },
+        "tick": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "explorationId",
+        "branchId",
+        "tick",
+        "kind",
+        "path"
+      ],
+      "type": "object"
+    },
+    "ExportNotebookResponse": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/ExportNotebookDone"
+        },
+        {
+          "$ref": "#/definitions/ExportNotebookRefused"
+        }
+      ]
+    },
     "GapReason": {
       "description": "Why a recorder could not see (ADR 0005). `switched_off`: the user turned recording off for the notebook (an edge, not an outage).",
       "enum": [
@@ -1678,6 +1851,7 @@
         "server_unavailable",
         "source_closed",
         "switched_off",
+        "rebound",
         "unknown"
       ],
       "type": "string"
@@ -1788,10 +1962,63 @@
       ],
       "type": "object"
     },
+    "HistoryCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "eventCount": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "exists": {
+          "description": "Whether a file exists at that path.",
+          "type": "boolean"
+        },
+        "held": {
+          "description": "Another existing file holds this history, so binding makes a duplicate.",
+          "type": "boolean"
+        },
+        "lastActiveMs": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "lastPath": {
+          "description": "The last path the history was recorded at, if known.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "notebookId": {
+          "type": "string"
+        },
+        "sharedCells": {
+          "description": "The smaller of the two shares of cells in common, 0 to 1.",
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "notebookId",
+        "lastPath",
+        "exists",
+        "held",
+        "lastActiveMs",
+        "eventCount",
+        "sharedCells"
+      ],
+      "type": "object"
+    },
     "HistoryOutline": {
       "additionalProperties": false,
       "description": "The shape of a notebook's history: its branches, which tick belongs to which branch, and where runs started and finished. It is derived from the recorded events and can always be rebuilt from them. It holds no notebook content, so it is small enough to send whole.",
       "properties": {
+        "activeBranchId": {
+          "description": "The branch recording goes to now. Absent from an older service: the viewer then starts on the root branch.",
+          "type": "string"
+        },
         "branches": {
           "items": {
             "$ref": "#/definitions/OutlineBranch"
@@ -2222,6 +2449,43 @@
       ],
       "type": "string"
     },
+    "ListHistoryCandidatesRequest": {
+      "additionalProperties": false,
+      "description": "List existing histories that could hold this notebook, ranked by shared cells. The asking notebook's own history is left out.",
+      "properties": {
+        "includeAll": {
+          "description": "Also histories sharing no cell with the file, for the search.",
+          "type": "boolean"
+        },
+        "notebookId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "notebookId"
+      ],
+      "type": "object"
+    },
+    "ListHistoryCandidatesResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "apiVersion": {
+          "$ref": "#/definitions/ApiVersion"
+        },
+        "candidates": {
+          "description": "Ranked by `sharedCells`.",
+          "items": {
+            "$ref": "#/definitions/HistoryCandidate"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "apiVersion",
+        "candidates"
+      ],
+      "type": "object"
+    },
     "NotebookCell": {
       "additionalProperties": false,
       "description": "A cell as it is in a snapshot and in the rebuilt state. `outputs` are grouped by the run that produced them. A re-run replaces the cell's earlier finished groups; only groups of runs still in progress are kept beside the new one.",
@@ -2490,7 +2754,7 @@
       "type": "object"
     },
     "NotebookNoticeCode": {
-      "description": "A quiet notice about how the notebook was identified.",
+      "description": "A quiet notice about how the notebook was identified. `moved`: the file is a notebook moved outside the editor whose old file is gone; its history continues. `copied`: the file is a copy of a notebook that still exists, and gets a new history.",
       "enum": [
         "moved",
         "copied"
@@ -6233,6 +6497,68 @@
           "$ref": "#/definitions/SetActiveBranchRefused"
         }
       ]
+    },
+    "StartFreshRefused": {
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "const": "not_active_recorder",
+          "type": "string"
+        },
+        "status": {
+          "const": "refused",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "StartFreshRequest": {
+      "additionalProperties": false,
+      "description": "Leave the old history and start a new one for this file.",
+      "properties": {
+        "instanceId": {
+          "type": "string"
+        },
+        "notebookId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "notebookId",
+        "instanceId"
+      ],
+      "type": "object"
+    },
+    "StartFreshResponse": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/StartFreshStarted"
+        },
+        {
+          "$ref": "#/definitions/StartFreshRefused"
+        }
+      ]
+    },
+    "StartFreshStarted": {
+      "additionalProperties": false,
+      "properties": {
+        "notebookId": {
+          "type": "string"
+        },
+        "status": {
+          "const": "started",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "notebookId"
+      ],
+      "type": "object"
     },
     "StateAtRequest": {
       "additionalProperties": false,
