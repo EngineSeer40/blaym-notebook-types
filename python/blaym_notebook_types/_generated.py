@@ -3050,6 +3050,12 @@ class HistoryOutline(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
     )
+    activeBranchId: Annotated[
+        StrictStr | None,
+        Field(
+            description='The branch recording goes to now. Absent from an older service: the viewer then starts on the root branch.'
+        ),
+    ] = None
     branches: list[OutlineBranch]
     explorationId: StrictStr
     highestTick: Annotated[

@@ -1004,6 +1004,8 @@ export interface HistoryOutline {
    */
   highestTick: number;
   branches: OutlineBranch[];
+  /** The branch recording goes to now. Absent from an older service: the viewer then starts on the root branch. */
+  activeBranchId?: string;
 }
 
 /**

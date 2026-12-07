@@ -2015,6 +2015,10 @@
       "additionalProperties": false,
       "description": "The shape of a notebook's history: its branches, which tick belongs to which branch, and where runs started and finished. It is derived from the recorded events and can always be rebuilt from them. It holds no notebook content, so it is small enough to send whole.",
       "properties": {
+        "activeBranchId": {
+          "description": "The branch recording goes to now. Absent from an older service: the viewer then starts on the root branch.",
+          "type": "string"
+        },
         "branches": {
           "items": {
             "$ref": "#/definitions/OutlineBranch"
