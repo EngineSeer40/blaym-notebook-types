@@ -607,6 +607,28 @@
     }
   },
   {
+    "name": "event author_noted",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0019",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 24,
+      "wallTimeMs": 1760000000024,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "author_noted",
+      "payload": {
+        "action": "ran",
+        "cellId": "cell-1"
+      },
+      "authorHint": "ai",
+      "authorConfidence": "known"
+    }
+  },
+  {
     "name": "result ok",
     "contract": "RebuildResult",
     "value": {
@@ -1361,6 +1383,218 @@
     }
   },
   {
+    "name": "event chat_message_added with toolCalls and conversationId",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0014",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 19,
+      "wallTimeMs": 1760000000019,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "chat_message_added",
+      "payload": {
+        "chatSource": "jupyter-ai",
+        "messageId": "msg-1",
+        "sender": "persona-claude",
+        "senderKind": "agent",
+        "body": "Done.",
+        "chatTimeMs": 1760000000500,
+        "agentSessionId": "session-1",
+        "conversationId": "chats/analysis.chat",
+        "toolCalls": [
+          {
+            "toolCallId": "tc-1",
+            "title": "Edit cell",
+            "status": "completed",
+            "action": "edited",
+            "cellId": "cell-1",
+            "code": "print(1)",
+            "output": "1"
+          },
+          {
+            "toolCallId": "tc-2",
+            "title": "Look around",
+            "status": "in_progress",
+            "action": "other"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "event chat_message_updated with toolCalls",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0015",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 20,
+      "wallTimeMs": 1760000000020,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "chat_message_updated",
+      "payload": {
+        "chatSource": "jupyter-ai",
+        "messageId": "msg-1",
+        "body": "Done. More.",
+        "toolCalls": [
+          {
+            "toolCallId": "tc-1",
+            "title": "Edit cell",
+            "status": "completed",
+            "action": "edited",
+            "cellId": "cell-1",
+            "code": "print(1)",
+            "output": "1"
+          },
+          {
+            "toolCallId": "tc-2",
+            "title": "Look around",
+            "status": "in_progress",
+            "action": "other"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "state with chat toolCalls and conversationId",
+    "contract": "RebuiltState",
+    "value": {
+      "schemaVersion": 2,
+      "position": {
+        "branchId": "branch-main",
+        "tick": 20,
+        "lastEventTick": 20,
+        "branchCount": 20
+      },
+      "notebook": {
+        "path": "analysis.ipynb",
+        "metadata": {},
+        "cells": [
+          {
+            "cellId": "cell-1",
+            "cellType": "code",
+            "code": "print('hello')",
+            "revision": 2,
+            "metadata": {
+              "tags": [
+                "demo"
+              ]
+            },
+            "outputs": [
+              {
+                "runId": "run-1",
+                "items": [
+                  {
+                    "outputType": "stream",
+                    "mimeTypes": [
+                      "text/plain"
+                    ],
+                    "contentHash": "sha256:ab12",
+                    "preview": "hello",
+                    "truncated": false,
+                    "sizeBytes": 5,
+                    "searchText": "hello"
+                  }
+                ]
+              }
+            ],
+            "runCount": 1
+          }
+        ]
+      },
+      "runs": [
+        {
+          "runId": "run-1",
+          "cellId": "cell-1",
+          "cellRevision": 2,
+          "runCount": 1,
+          "status": "unfinished",
+          "startedTick": 5,
+          "endedTick": 9
+        }
+      ],
+      "chat": [
+        {
+          "chatSource": "jupyter-ai",
+          "messageId": "msg-1",
+          "sender": "persona-claude",
+          "senderKind": "agent",
+          "body": "Done.",
+          "chatTimeMs": 1760000000500,
+          "agentSessionId": "session-1",
+          "addedTick": 19,
+          "conversationId": "chats/analysis.chat",
+          "toolCalls": [
+            {
+              "toolCallId": "tc-1",
+              "title": "Edit cell",
+              "status": "completed",
+              "action": "edited",
+              "cellId": "cell-1",
+              "code": "print(1)",
+              "output": "1"
+            },
+            {
+              "toolCallId": "tc-2",
+              "title": "Look around",
+              "status": "in_progress",
+              "action": "other"
+            }
+          ]
+        }
+      ],
+      "kernel": {
+        "status": "running",
+        "kernelId": "kernel-1",
+        "kernelName": "python3",
+        "language": "python",
+        "lastRestart": {
+          "kernelId": "kernel-1",
+          "reason": "unknown",
+          "tick": 15
+        }
+      },
+      "gaps": [
+        {
+          "gapId": "gap-1",
+          "source": "browser",
+          "reason": "no_client",
+          "startedTick": 12,
+          "endedTick": 14
+        }
+      ],
+      "detachedOutputs": [
+        {
+          "runId": "run-1",
+          "items": [
+            {
+              "outputType": "stream",
+              "mimeTypes": [
+                "text/plain"
+              ],
+              "contentHash": "sha256:ab12",
+              "preview": "hello",
+              "truncated": false,
+              "sizeBytes": 5,
+              "searchText": "hello"
+            }
+          ]
+        }
+      ],
+      "lastOutsideChange": {
+        "tick": 18
+      }
+    }
+  },
+  {
     "name": "event recording_gap_started: reason source_closed",
     "contract": "BlaymEvent",
     "value": {
@@ -1983,6 +2217,26 @@
     }
   },
   {
+    "name": "recorder event author_noted",
+    "contract": "RecorderEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0019",
+      "explorationId": "exploration-1",
+      "wallTimeMs": 1760000000024,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "author_noted",
+      "payload": {
+        "action": "ran",
+        "cellId": "cell-1"
+      },
+      "authorHint": "ai",
+      "authorConfidence": "known"
+    }
+  },
+  {
     "name": "state with clearPending",
     "contract": "RebuiltState",
     "value": {
@@ -2355,7 +2609,7 @@
     "contract": "BlaymEventEnvelope",
     "value": {
       "schemaVersion": 2,
-      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0019",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a001a",
       "explorationId": "exploration-1",
       "branchId": "branch-main",
       "tick": 1,

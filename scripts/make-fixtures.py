@@ -173,6 +173,13 @@ EVENTS = {
         22,
     ),
     "recording_gap_ended": env("recording_gap_ended", {"gapId": "gap-1"}, 23),
+    "author_noted": env(
+        "author_noted",
+        {"action": "ran", "cellId": "cell-1"},
+        24,
+        authorHint="ai",
+        authorConfidence="known",
+    ),
 }
 
 STATE = {
@@ -294,6 +301,12 @@ for _t, _extra in (
 valid.append({"name": "event kernel_restarted: reason crash", "contract": "BlaymEvent", "value": {**EVENTS["kernel_restarted"], "payload": {"kernelId": "kernel-1", "reason": "crash"}}})
 valid.append({"name": "event kernel_restarted: reason requested", "contract": "BlaymEvent", "value": {**EVENTS["kernel_restarted"], "payload": {"kernelId": "kernel-1", "reason": "requested"}}})
 valid.append({"name": "event chat_message_added: another chatSource", "contract": "BlaymEvent", "value": {**EVENTS["chat_message_added"], "payload": {**EVENTS["chat_message_added"]["payload"], "chatSource": "vscode-copilot"}}})
+_TOOL_CALLS = [{"toolCallId": "tc-1", "title": "Edit cell", "status": "completed", "action": "edited", "cellId": "cell-1", "code": "print(1)", "output": "1"}, {"toolCallId": "tc-2", "title": "Look around", "status": "in_progress", "action": "other"}]
+valid.append({"name": "event chat_message_added with toolCalls and conversationId", "contract": "BlaymEvent", "value": {**EVENTS["chat_message_added"], "payload": {**EVENTS["chat_message_added"]["payload"], "conversationId": "chats/analysis.chat", "toolCalls": _TOOL_CALLS}}})
+valid.append({"name": "event chat_message_updated with toolCalls", "contract": "BlaymEvent", "value": {**EVENTS["chat_message_updated"], "payload": {**EVENTS["chat_message_updated"]["payload"], "toolCalls": _TOOL_CALLS}}})
+_chat_state = copy.deepcopy(STATE)
+_chat_state["chat"][0] = {**_chat_state["chat"][0], "conversationId": "chats/analysis.chat", "toolCalls": _TOOL_CALLS}
+valid.append({"name": "state with chat toolCalls and conversationId", "contract": "RebuiltState", "value": _chat_state})
 valid.append({"name": "event recording_gap_started: reason source_closed", "contract": "BlaymEvent", "value": {**EVENTS["recording_gap_started"], "payload": {"gapId": "gap-1", "source": "chat", "reason": "source_closed"}}})
 valid.append({"name": "event cell_inserted with outputs", "contract": "BlaymEvent", "value": {**EVENTS["cell_inserted"], "payload": {**EVENTS["cell_inserted"]["payload"], "outputs": [ITEM]}}})
 for t, v in EVENTS.items():
@@ -325,7 +338,7 @@ SKIP_INTO = {"metadata", "notebookMetadata"}  # free-form records
 
 def optional(ctype, path):
     p = path.replace("first.", "", 1) if path.startswith(("first.", "second.")) else path
-    if p in {"authorHint", "links"} and not (
+    if p in {"authorHint", "authorConfidence", "links"} and not (
         p == "authorHint" and ctype == "changed_outside_editor"
     ):
         return True
@@ -336,6 +349,7 @@ def optional(ctype, path):
     return (ctype, p) in {
         ("cell_inserted", "payload.metadata"),
         ("chat_message_added", "payload.agentSessionId"),
+        ("author_noted", "payload.cellId"),
     } or p.split(".")[-1] in {
         "searchText",
         "endedTick",

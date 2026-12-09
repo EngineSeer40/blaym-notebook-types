@@ -68,6 +68,13 @@ export type RestartReason = 'requested' | 'crash' | 'unknown';
 
 export type ChatSenderKind = 'person' | 'agent';
 
+/**
+ * What was done to a cell: `added` a cell, `edited` its code, `ran` it,
+ * `removed` it. An `author_noted` event never carries `edited` (edits are
+ * marked by content); chat tool calls may.
+ */
+export type CellAction = 'added' | 'edited' | 'ran' | 'removed';
+
 export type KernelStatus = 'unknown' | 'running';
 
 export type RunFinishStatus = 'ok' | 'error' | 'interrupted';
@@ -387,6 +394,30 @@ export interface NotebookCopiedPayload {
   newExplorationId: string;
 }
 
+/** The status at the last read; `in_progress` only when a call was left unfinished. */
+export type ChatToolCallStatus = 'in_progress' | 'completed' | 'failed';
+
+/**
+ * One tool call an agent made inside a chat message. Filled by the chat
+ * reader of each editor; no tool or product names. `code` and `output` go
+ * through secret hiding and the size limit like any chat text.
+ * @additionalProperties false
+ */
+export interface ChatToolCall {
+  /** Unique within its message. */
+  toolCallId: string;
+  title: string;
+  status: ChatToolCallStatus;
+  /** What the call did to the notebook; `other` for anything else. */
+  action: CellAction | 'other';
+  /** The cell (Blaym id), translated by the reader. */
+  cellId?: string;
+  /** The cell code the call wrote or ran. */
+  code?: string;
+  /** The call's result as text. */
+  output?: string;
+}
+
 /** @additionalProperties false */
 export interface ChatMessageAddedPayload {
   /** The chat reader, for example `jupyter-ai` or `vscode-copilot`. */
@@ -404,6 +435,13 @@ export interface ChatMessageAddedPayload {
    */
   chatTimeMs: number;
   agentSessionId?: string;
+  /**
+   * The conversation's own id in its `chatSource`, stable when its file is
+   * moved or renamed.
+   */
+  conversationId?: string;
+  /** The tool calls the message made. */
+  toolCalls?: ChatToolCall[];
 }
 
 /** @additionalProperties false */
@@ -412,6 +450,8 @@ export interface ChatMessageUpdatedPayload {
   messageId: string;
   /** The message's whole new body (a streamed reply growing). */
   body: string;
+  /** The message's whole current list, replacing the old one. */
+  toolCalls?: ChatToolCall[];
 }
 
 /**
@@ -441,6 +481,26 @@ export interface RecordingGapStartedPayload {
 /** @additionalProperties false */
 export interface RecordingGapEndedPayload {
   gapId: string;
+}
+
+/**
+ * Who did something to a cell, noted by the editor when it sees the action
+ * (usually the AI). The author is in the envelope (`authorHint`,
+ * `authorConfidence`). It changes no notebook state: Blaym's service pairs
+ * the note with its target (a run, an added cell, a removal) when it reads
+ * the history, and the note's author replaces the target's `unknown`.
+ * @additionalProperties false
+ */
+export interface AuthorNotedPayload {
+  action: CellAction;
+  /**
+   * The cell (Blaym id). For `ran`, the cell whose run was started; for
+   * `removed`, the cell removed. Absent for `added` when the editor cannot
+   * know the new cell's id.
+   */
+  cellId?: string;
+  /** For `added`: the new cell's content, used to find the added cell. */
+  code?: string;
 }
 
 // ---------------------------------------------------------------------------
@@ -579,6 +639,16 @@ export interface ChatMessageUpdated extends EventBase {
   payload: ChatMessageUpdatedPayload;
 }
 
+/**
+ * A note of who ran, added or removed a cell. Filled by the editor's recorder;
+ * the rebuilder and search ignore it.
+ * @additionalProperties false
+ */
+export interface AuthorNoted extends EventBase {
+  type: 'author_noted';
+  payload: AuthorNotedPayload;
+}
+
 /** @additionalProperties false */
 export interface BranchPointCreated extends EventBase {
   type: 'branch_point_created';
@@ -620,6 +690,7 @@ export type BlaymEvent =
   | ChangedOutsideEditor
   | ChatMessageAdded
   | ChatMessageUpdated
+  | AuthorNoted
   | BranchPointCreated
   | RecordingGapStarted
   | RecordingGapEnded;
@@ -653,6 +724,7 @@ export type RecorderEvent =
   | FromRecorder<ChangedOutsideEditor>
   | FromRecorder<ChatMessageAdded>
   | FromRecorder<ChatMessageUpdated>
+  | FromRecorder<AuthorNoted>
   | FromRecorder<BranchPointCreated>
   | FromRecorder<RecordingGapStarted>
   | FromRecorder<RecordingGapEnded>;
@@ -733,6 +805,10 @@ export interface ChatMessageState {
    */
   chatTimeMs: number;
   agentSessionId?: string;
+  /** See `ChatMessageAddedPayload.conversationId`. */
+  conversationId?: string;
+  /** The latest list of tool calls. */
+  toolCalls?: ChatToolCall[];
   /**
    * Tick of the event that added it.
    * @asType integer
@@ -1525,6 +1601,8 @@ export interface TimelineIndexResponse {
   cellIndexes?: (CellPosition | null)[];
   /** How many cells the notebook had at each entry (after the change). */
   cellCounts?: CellPosition[];
+  /** The chat turn each entry belongs to; null where none. Optional like `cellIndexes`. */
+  chatTurnIds?: (string | null)[];
   truncated: boolean;
   /**
    * @asType integer

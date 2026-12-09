@@ -25,6 +25,104 @@
       ],
       "type": "string"
     },
+    "AuthorNoted": {
+      "additionalProperties": false,
+      "description": "A note of who ran, added or removed a cell. Filled by the editor's recorder; the rebuilder and search ignore it.",
+      "properties": {
+        "authorConfidence": {
+          "$ref": "#/definitions/AuthorConfidence"
+        },
+        "authorHint": {
+          "$ref": "#/definitions/AuthorHint"
+        },
+        "branchId": {
+          "description": "Made by Blaym's service, never by a browser.",
+          "type": "string"
+        },
+        "editor": {
+          "$ref": "#/definitions/Editor"
+        },
+        "eventId": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "explorationId": {
+          "description": "The notebook's history.",
+          "type": "string"
+        },
+        "links": {
+          "$ref": "#/definitions/EventLinks"
+        },
+        "originId": {
+          "description": "One recorder instance (for example one browser tab, one kernel listener, one chat reader). Never an editor: that is `editor`.",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/definitions/AuthorNotedPayload"
+        },
+        "schemaVersion": {
+          "const": 2,
+          "type": "number"
+        },
+        "tick": {
+          "description": "Dense running order for the whole history, from the writer.",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "type": {
+          "const": "author_noted",
+          "type": "string"
+        },
+        "userId": {
+          "description": "\"local\" in the first version.",
+          "type": "string"
+        },
+        "wallTimeMs": {
+          "description": "Clock time in milliseconds; a label only, never used for order.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "workspaceId": {
+          "description": "\"local\" in the first version.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "branchId",
+        "eventId",
+        "explorationId",
+        "originId",
+        "payload",
+        "schemaVersion",
+        "tick",
+        "type",
+        "userId",
+        "wallTimeMs",
+        "workspaceId"
+      ],
+      "type": "object"
+    },
+    "AuthorNotedPayload": {
+      "additionalProperties": false,
+      "description": "Who did something to a cell, noted by the editor when it sees the action (usually the AI). The author is in the envelope (`authorHint`, `authorConfidence`). It changes no notebook state: Blaym's service pairs the note with its target (a run, an added cell, a removal) when it reads the history, and the note's author replaces the target's `unknown`.",
+      "properties": {
+        "action": {
+          "$ref": "#/definitions/CellAction"
+        },
+        "cellId": {
+          "description": "The cell (Blaym id). For `ran`, the cell whose run was started; for `removed`, the cell removed. Absent for `added` when the editor cannot know the new cell's id.",
+          "type": "string"
+        },
+        "code": {
+          "description": "For `added`: the new cell's content, used to find the added cell.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "type": "object"
+    },
     "BindHistoryBound": {
       "additionalProperties": false,
       "properties": {
@@ -174,6 +272,9 @@
         },
         {
           "$ref": "#/definitions/ChatMessageUpdated"
+        },
+        {
+          "$ref": "#/definitions/AuthorNoted"
         },
         {
           "$ref": "#/definitions/BranchPointCreated"
@@ -362,6 +463,16 @@
         "name"
       ],
       "type": "object"
+    },
+    "CellAction": {
+      "description": "What was done to a cell: `added` a cell, `edited` its code, `ran` it, `removed` it. An `author_noted` event never carries `edited` (edits are marked by content); chat tool calls may.",
+      "enum": [
+        "added",
+        "edited",
+        "ran",
+        "removed"
+      ],
+      "type": "string"
     },
     "CellDeleted": {
       "additionalProperties": false,
@@ -1227,6 +1338,10 @@
           "minimum": 0,
           "type": "integer"
         },
+        "conversationId": {
+          "description": "The conversation's own id in its `chatSource`, stable when its file is moved or renamed.",
+          "type": "string"
+        },
         "messageId": {
           "description": "The message's id in its source; unique within its `chatSource`.",
           "type": "string"
@@ -1237,6 +1352,13 @@
         },
         "senderKind": {
           "$ref": "#/definitions/ChatSenderKind"
+        },
+        "toolCalls": {
+          "description": "The tool calls the message made.",
+          "items": {
+            "$ref": "#/definitions/ChatToolCall"
+          },
+          "type": "array"
         }
       },
       "required": [
@@ -1271,6 +1393,10 @@
           "minimum": 0,
           "type": "integer"
         },
+        "conversationId": {
+          "description": "See `ChatMessageAddedPayload.conversationId`.",
+          "type": "string"
+        },
         "messageId": {
           "type": "string"
         },
@@ -1279,6 +1405,13 @@
         },
         "senderKind": {
           "$ref": "#/definitions/ChatSenderKind"
+        },
+        "toolCalls": {
+          "description": "The latest list of tool calls.",
+          "items": {
+            "$ref": "#/definitions/ChatToolCall"
+          },
+          "type": "array"
         }
       },
       "required": [
@@ -1380,6 +1513,13 @@
         },
         "messageId": {
           "type": "string"
+        },
+        "toolCalls": {
+          "description": "The message's whole current list, replacing the old one.",
+          "items": {
+            "$ref": "#/definitions/ChatToolCall"
+          },
+          "type": "array"
         }
       },
       "required": [
@@ -1393,6 +1533,62 @@
       "enum": [
         "person",
         "agent"
+      ],
+      "type": "string"
+    },
+    "ChatToolCall": {
+      "additionalProperties": false,
+      "description": "One tool call an agent made inside a chat message. Filled by the chat reader of each editor; no tool or product names. `code` and `output` go through secret hiding and the size limit like any chat text.",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/CellAction"
+            },
+            {
+              "const": "other",
+              "type": "string"
+            }
+          ],
+          "description": "What the call did to the notebook; `other` for anything else."
+        },
+        "cellId": {
+          "description": "The cell (Blaym id), translated by the reader.",
+          "type": "string"
+        },
+        "code": {
+          "description": "The cell code the call wrote or ran.",
+          "type": "string"
+        },
+        "output": {
+          "description": "The call's result as text.",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/definitions/ChatToolCallStatus"
+        },
+        "title": {
+          "type": "string"
+        },
+        "toolCallId": {
+          "description": "Unique within its message.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "toolCallId",
+        "title",
+        "status",
+        "action"
+      ],
+      "type": "object"
+    },
+    "ChatToolCallStatus": {
+      "description": "The status at the last read; `in_progress` only when a call was left unfinished.",
+      "enum": [
+        "in_progress",
+        "completed",
+        "failed"
       ],
       "type": "string"
     },
@@ -5465,6 +5661,72 @@
               "type": "string"
             },
             "payload": {
+              "$ref": "#/definitions/AuthorNotedPayload"
+            },
+            "schemaVersion": {
+              "const": 2,
+              "type": "number"
+            },
+            "type": {
+              "const": "author_noted",
+              "type": "string"
+            },
+            "userId": {
+              "description": "\"local\" in the first version.",
+              "type": "string"
+            },
+            "wallTimeMs": {
+              "description": "Clock time in milliseconds; a label only, never used for order.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "workspaceId": {
+              "description": "\"local\" in the first version.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "payload",
+            "schemaVersion",
+            "eventId",
+            "explorationId",
+            "wallTimeMs",
+            "userId",
+            "workspaceId",
+            "originId"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "An event as a recorder sends it: any `BlaymEvent` without `tick` and `branchId`, which Blaym's service gives (plan D14). `eventId` stays: the recorder makes it and the service uses it to drop duplicates.",
+          "properties": {
+            "authorConfidence": {
+              "$ref": "#/definitions/AuthorConfidence"
+            },
+            "authorHint": {
+              "$ref": "#/definitions/AuthorHint"
+            },
+            "editor": {
+              "$ref": "#/definitions/Editor"
+            },
+            "eventId": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "explorationId": {
+              "description": "The notebook's history.",
+              "type": "string"
+            },
+            "links": {
+              "$ref": "#/definitions/EventLinks"
+            },
+            "originId": {
+              "description": "One recorder instance (for example one browser tab, one kernel listener, one chat reader). Never an editor: that is `editor`.",
+              "type": "string"
+            },
+            "payload": {
               "$ref": "#/definitions/BranchPointCreatedPayload"
             },
             "schemaVersion": {
@@ -6730,6 +6992,16 @@
               {
                 "type": "null"
               }
+            ]
+          },
+          "type": "array"
+        },
+        "chatTurnIds": {
+          "description": "The chat turn each entry belongs to; null where none. Optional like `cellIndexes`.",
+          "items": {
+            "type": [
+              "string",
+              "null"
             ]
           },
           "type": "array"

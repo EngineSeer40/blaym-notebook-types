@@ -110,6 +110,13 @@ class BranchPointCreatedPayload(BaseModel):
     ]
 
 
+class CellAction(StrEnum):
+    added = 'added'
+    edited = 'edited'
+    ran = 'ran'
+    removed = 'removed'
+
+
 class CellDeletedPayload(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -180,21 +187,15 @@ class CellTypeChangedPayload(BaseModel):
     cellType: CellType
 
 
-class ChatMessageUpdatedPayload(BaseModel):
-    model_config = ConfigDict(
-        extra='forbid',
-    )
-    body: Annotated[
-        StrictStr,
-        Field(description="The message's whole new body (a streamed reply growing)."),
-    ]
-    chatSource: StrictStr
-    messageId: StrictStr
-
-
 class ChatSenderKind(StrEnum):
     person = 'person'
     agent = 'agent'
+
+
+class ChatToolCallStatus(StrEnum):
+    in_progress = 'in_progress'
+    completed = 'completed'
+    failed = 'failed'
 
 
 class ClaimRecorderGranted(BaseModel):
@@ -1144,39 +1145,7 @@ class RecorderEvent18(BaseModel):
     ]
 
 
-class RecorderEvent21(BaseModel):
-    model_config = ConfigDict(
-        extra='forbid',
-    )
-    authorConfidence: AuthorConfidence | None = None
-    authorHint: AuthorHint | None = None
-    editor: Editor | None = None
-    eventId: UUID
-    explorationId: Annotated[StrictStr, Field(description="The notebook's history.")]
-    links: EventLinks | None = None
-    originId: Annotated[
-        StrictStr,
-        Field(
-            description='One recorder instance (for example one browser tab, one kernel listener, one chat reader). Never an editor: that is `editor`.'
-        ),
-    ]
-    payload: ChatMessageUpdatedPayload
-    schemaVersion: Literal[2]
-    type: Literal['chat_message_updated']
-    userId: Annotated[StrictStr, Field(description='"local" in the first version.')]
-    wallTimeMs: Annotated[
-        StrictInt,
-        Field(
-            description='Clock time in milliseconds; a label only, never used for order.',
-            ge=0,
-        ),
-    ]
-    workspaceId: Annotated[
-        StrictStr, Field(description='"local" in the first version.')
-    ]
-
-
-class RecorderEvent22(BaseModel):
+class RecorderEvent23(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
     )
@@ -1584,6 +1553,25 @@ class TimelineKind(StrEnum):
     other = 'other'
 
 
+class AuthorNotedPayload(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    action: CellAction
+    cellId: Annotated[
+        StrictStr | None,
+        Field(
+            description="The cell (Blaym id). For `ran`, the cell whose run was started; for `removed`, the cell removed. Absent for `added` when the editor cannot know the new cell's id."
+        ),
+    ] = None
+    code: Annotated[
+        StrictStr | None,
+        Field(
+            description="For `added`: the new cell's content, used to find the added cell."
+        ),
+    ] = None
+
+
 class BlaymEventEnvelope(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -1920,89 +1908,29 @@ class CellTypeChanged(BaseModel):
     ]
 
 
-class ChatMessageAddedPayload(BaseModel):
+class ChatToolCall(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
     )
-    agentSessionId: StrictStr | None = None
-    body: StrictStr
-    chatSource: Annotated[
-        StrictStr,
+    action: Annotated[
+        CellAction | Literal['other'],
         Field(
-            description='The chat reader, for example `jupyter-ai` or `vscode-copilot`.'
+            description='What the call did to the notebook; `other` for anything else.'
         ),
     ]
-    chatTimeMs: Annotated[
-        StrictInt, Field(description='Time from the chat, in milliseconds.', ge=0)
-    ]
-    messageId: Annotated[
-        StrictStr,
-        Field(
-            description="The message's id in its source; unique within its `chatSource`."
-        ),
-    ]
-    sender: Annotated[
-        StrictStr, Field(description="The person's id, or the agent persona id.")
-    ]
-    senderKind: ChatSenderKind
-
-
-class ChatMessageState(BaseModel):
-    model_config = ConfigDict(
-        extra='forbid',
-    )
-    addedTick: Annotated[
-        StrictInt, Field(description='Tick of the event that added it.', ge=1)
-    ]
-    agentSessionId: StrictStr | None = None
-    body: Annotated[StrictStr, Field(description='The latest body.')]
-    chatSource: StrictStr
-    chatTimeMs: Annotated[StrictInt, Field(ge=0)]
-    messageId: StrictStr
-    sender: StrictStr
-    senderKind: ChatSenderKind
-
-
-class ChatMessageUpdated(BaseModel):
-    model_config = ConfigDict(
-        extra='forbid',
-    )
-    authorConfidence: AuthorConfidence | None = None
-    authorHint: AuthorHint | None = None
-    branchId: Annotated[
-        StrictStr, Field(description="Made by Blaym's service, never by a browser.")
-    ]
-    editor: Editor | None = None
-    eventId: UUID
-    explorationId: Annotated[StrictStr, Field(description="The notebook's history.")]
-    links: EventLinks | None = None
-    originId: Annotated[
-        StrictStr,
-        Field(
-            description='One recorder instance (for example one browser tab, one kernel listener, one chat reader). Never an editor: that is `editor`.'
-        ),
-    ]
-    payload: ChatMessageUpdatedPayload
-    schemaVersion: Literal[2]
-    tick: Annotated[
-        StrictInt,
-        Field(
-            description='Dense running order for the whole history, from the writer.',
-            ge=1,
-        ),
-    ]
-    type: Literal['chat_message_updated']
-    userId: Annotated[StrictStr, Field(description='"local" in the first version.')]
-    wallTimeMs: Annotated[
-        StrictInt,
-        Field(
-            description='Clock time in milliseconds; a label only, never used for order.',
-            ge=0,
-        ),
-    ]
-    workspaceId: Annotated[
-        StrictStr, Field(description='"local" in the first version.')
-    ]
+    cellId: Annotated[
+        StrictStr | None,
+        Field(description='The cell (Blaym id), translated by the reader.'),
+    ] = None
+    code: Annotated[
+        StrictStr | None, Field(description='The cell code the call wrote or ran.')
+    ] = None
+    output: Annotated[
+        StrictStr | None, Field(description="The call's result as text.")
+    ] = None
+    status: ChatToolCallStatus
+    title: StrictStr
+    toolCallId: Annotated[StrictStr, Field(description='Unique within its message.')]
 
 
 class ClaimRecorderRefused(BaseModel):
@@ -2560,7 +2488,7 @@ class RecorderEvent16(BaseModel):
     ]
 
 
-class RecorderEvent20(BaseModel):
+class RecorderEvent22(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
     )
@@ -2576,9 +2504,9 @@ class RecorderEvent20(BaseModel):
             description='One recorder instance (for example one browser tab, one kernel listener, one chat reader). Never an editor: that is `editor`.'
         ),
     ]
-    payload: ChatMessageAddedPayload
+    payload: AuthorNotedPayload
     schemaVersion: Literal[2]
-    type: Literal['chat_message_added']
+    type: Literal['author_noted']
     userId: Annotated[StrictStr, Field(description='"local" in the first version.')]
     wallTimeMs: Annotated[
         StrictInt,
@@ -2592,7 +2520,7 @@ class RecorderEvent20(BaseModel):
     ]
 
 
-class RecorderEvent23(BaseModel):
+class RecorderEvent24(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
     )
@@ -2624,7 +2552,7 @@ class RecorderEvent23(BaseModel):
     ]
 
 
-class RecorderEvent24(BaseModel):
+class RecorderEvent25(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
     )
@@ -2933,6 +2861,12 @@ class TimelineIndexResponse(BaseModel):
             description="Where each entry's cell sits in the notebook's cell order (counting from 0): after the change for inserts, edits, moves and type changes, before it for deletes. Null where the entry has no cell."
         ),
     ] = None
+    chatTurnIds: Annotated[
+        list[StrictStr | None] | None,
+        Field(
+            description='The chat turn each entry belongs to; null where none. Optional like `cellIndexes`.'
+        ),
+    ] = None
     confidences: list[AuthorConfidence | None]
     kinds: list[TimelineKind]
     nextTick: Annotated[StrictInt | None, Field(ge=1)] = None
@@ -2943,6 +2877,48 @@ class TimelineIndexResponse(BaseModel):
         Field(description='Clock time of each event (a label, not an order).'),
     ]
     truncated: StrictBool
+
+
+class AuthorNoted(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    authorConfidence: AuthorConfidence | None = None
+    authorHint: AuthorHint | None = None
+    branchId: Annotated[
+        StrictStr, Field(description="Made by Blaym's service, never by a browser.")
+    ]
+    editor: Editor | None = None
+    eventId: UUID
+    explorationId: Annotated[StrictStr, Field(description="The notebook's history.")]
+    links: EventLinks | None = None
+    originId: Annotated[
+        StrictStr,
+        Field(
+            description='One recorder instance (for example one browser tab, one kernel listener, one chat reader). Never an editor: that is `editor`.'
+        ),
+    ]
+    payload: AuthorNotedPayload
+    schemaVersion: Literal[2]
+    tick: Annotated[
+        StrictInt,
+        Field(
+            description='Dense running order for the whole history, from the writer.',
+            ge=1,
+        ),
+    ]
+    type: Literal['author_noted']
+    userId: Annotated[StrictStr, Field(description='"local" in the first version.')]
+    wallTimeMs: Annotated[
+        StrictInt,
+        Field(
+            description='Clock time in milliseconds; a label only, never used for order.',
+            ge=0,
+        ),
+    ]
+    workspaceId: Annotated[
+        StrictStr, Field(description='"local" in the first version.')
+    ]
 
 
 class CellInsertedPayload(BaseModel):
@@ -2963,46 +2939,79 @@ class CellInsertedPayload(BaseModel):
     revision: Annotated[StrictInt, Field(description='Always 1 for a new cell.', ge=1)]
 
 
-class ChatMessageAdded(BaseModel):
+class ChatMessageAddedPayload(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
     )
-    authorConfidence: AuthorConfidence | None = None
-    authorHint: AuthorHint | None = None
-    branchId: Annotated[
-        StrictStr, Field(description="Made by Blaym's service, never by a browser.")
-    ]
-    editor: Editor | None = None
-    eventId: UUID
-    explorationId: Annotated[StrictStr, Field(description="The notebook's history.")]
-    links: EventLinks | None = None
-    originId: Annotated[
+    agentSessionId: StrictStr | None = None
+    body: StrictStr
+    chatSource: Annotated[
         StrictStr,
         Field(
-            description='One recorder instance (for example one browser tab, one kernel listener, one chat reader). Never an editor: that is `editor`.'
+            description='The chat reader, for example `jupyter-ai` or `vscode-copilot`.'
         ),
     ]
-    payload: ChatMessageAddedPayload
-    schemaVersion: Literal[2]
-    tick: Annotated[
-        StrictInt,
+    chatTimeMs: Annotated[
+        StrictInt, Field(description='Time from the chat, in milliseconds.', ge=0)
+    ]
+    conversationId: Annotated[
+        StrictStr | None,
         Field(
-            description='Dense running order for the whole history, from the writer.',
-            ge=1,
+            description="The conversation's own id in its `chatSource`, stable when its file is moved or renamed."
         ),
-    ]
-    type: Literal['chat_message_added']
-    userId: Annotated[StrictStr, Field(description='"local" in the first version.')]
-    wallTimeMs: Annotated[
-        StrictInt,
+    ] = None
+    messageId: Annotated[
+        StrictStr,
         Field(
-            description='Clock time in milliseconds; a label only, never used for order.',
-            ge=0,
+            description="The message's id in its source; unique within its `chatSource`."
         ),
     ]
-    workspaceId: Annotated[
-        StrictStr, Field(description='"local" in the first version.')
+    sender: Annotated[
+        StrictStr, Field(description="The person's id, or the agent persona id.")
     ]
+    senderKind: ChatSenderKind
+    toolCalls: Annotated[
+        list[ChatToolCall] | None, Field(description='The tool calls the message made.')
+    ] = None
+
+
+class ChatMessageState(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    addedTick: Annotated[
+        StrictInt, Field(description='Tick of the event that added it.', ge=1)
+    ]
+    agentSessionId: StrictStr | None = None
+    body: Annotated[StrictStr, Field(description='The latest body.')]
+    chatSource: StrictStr
+    chatTimeMs: Annotated[StrictInt, Field(ge=0)]
+    conversationId: Annotated[
+        StrictStr | None,
+        Field(description='See `ChatMessageAddedPayload.conversationId`.'),
+    ] = None
+    messageId: StrictStr
+    sender: StrictStr
+    senderKind: ChatSenderKind
+    toolCalls: Annotated[
+        list[ChatToolCall] | None, Field(description='The latest list of tool calls.')
+    ] = None
+
+
+class ChatMessageUpdatedPayload(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    body: Annotated[
+        StrictStr,
+        Field(description="The message's whole new body (a streamed reply growing)."),
+    ]
+    chatSource: StrictStr
+    messageId: StrictStr
+    toolCalls: Annotated[
+        list[ChatToolCall] | None,
+        Field(description="The message's whole current list, replacing the old one."),
+    ] = None
 
 
 class CreateBranchOk(BaseModel):
@@ -3344,6 +3353,70 @@ class RecorderEvent19(BaseModel):
     ]
 
 
+class RecorderEvent20(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    authorConfidence: AuthorConfidence | None = None
+    authorHint: AuthorHint | None = None
+    editor: Editor | None = None
+    eventId: UUID
+    explorationId: Annotated[StrictStr, Field(description="The notebook's history.")]
+    links: EventLinks | None = None
+    originId: Annotated[
+        StrictStr,
+        Field(
+            description='One recorder instance (for example one browser tab, one kernel listener, one chat reader). Never an editor: that is `editor`.'
+        ),
+    ]
+    payload: ChatMessageAddedPayload
+    schemaVersion: Literal[2]
+    type: Literal['chat_message_added']
+    userId: Annotated[StrictStr, Field(description='"local" in the first version.')]
+    wallTimeMs: Annotated[
+        StrictInt,
+        Field(
+            description='Clock time in milliseconds; a label only, never used for order.',
+            ge=0,
+        ),
+    ]
+    workspaceId: Annotated[
+        StrictStr, Field(description='"local" in the first version.')
+    ]
+
+
+class RecorderEvent21(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    authorConfidence: AuthorConfidence | None = None
+    authorHint: AuthorHint | None = None
+    editor: Editor | None = None
+    eventId: UUID
+    explorationId: Annotated[StrictStr, Field(description="The notebook's history.")]
+    links: EventLinks | None = None
+    originId: Annotated[
+        StrictStr,
+        Field(
+            description='One recorder instance (for example one browser tab, one kernel listener, one chat reader). Never an editor: that is `editor`.'
+        ),
+    ]
+    payload: ChatMessageUpdatedPayload
+    schemaVersion: Literal[2]
+    type: Literal['chat_message_updated']
+    userId: Annotated[StrictStr, Field(description='"local" in the first version.')]
+    wallTimeMs: Annotated[
+        StrictInt,
+        Field(
+            description='Clock time in milliseconds; a label only, never used for order.',
+            ge=0,
+        ),
+    ]
+    workspaceId: Annotated[
+        StrictStr, Field(description='"local" in the first version.')
+    ]
+
+
 class RecorderEvent(
     RootModel[
         RecorderEvent1
@@ -3370,6 +3443,7 @@ class RecorderEvent(
         | RecorderEvent22
         | RecorderEvent23
         | RecorderEvent24
+        | RecorderEvent25
     ]
 ):
     root: (
@@ -3397,6 +3471,7 @@ class RecorderEvent(
         | RecorderEvent22
         | RecorderEvent23
         | RecorderEvent24
+        | RecorderEvent25
     )
 
 
@@ -3471,6 +3546,90 @@ class ChangedOutsideEditor(BaseModel):
         ),
     ]
     type: Literal['changed_outside_editor']
+    userId: Annotated[StrictStr, Field(description='"local" in the first version.')]
+    wallTimeMs: Annotated[
+        StrictInt,
+        Field(
+            description='Clock time in milliseconds; a label only, never used for order.',
+            ge=0,
+        ),
+    ]
+    workspaceId: Annotated[
+        StrictStr, Field(description='"local" in the first version.')
+    ]
+
+
+class ChatMessageAdded(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    authorConfidence: AuthorConfidence | None = None
+    authorHint: AuthorHint | None = None
+    branchId: Annotated[
+        StrictStr, Field(description="Made by Blaym's service, never by a browser.")
+    ]
+    editor: Editor | None = None
+    eventId: UUID
+    explorationId: Annotated[StrictStr, Field(description="The notebook's history.")]
+    links: EventLinks | None = None
+    originId: Annotated[
+        StrictStr,
+        Field(
+            description='One recorder instance (for example one browser tab, one kernel listener, one chat reader). Never an editor: that is `editor`.'
+        ),
+    ]
+    payload: ChatMessageAddedPayload
+    schemaVersion: Literal[2]
+    tick: Annotated[
+        StrictInt,
+        Field(
+            description='Dense running order for the whole history, from the writer.',
+            ge=1,
+        ),
+    ]
+    type: Literal['chat_message_added']
+    userId: Annotated[StrictStr, Field(description='"local" in the first version.')]
+    wallTimeMs: Annotated[
+        StrictInt,
+        Field(
+            description='Clock time in milliseconds; a label only, never used for order.',
+            ge=0,
+        ),
+    ]
+    workspaceId: Annotated[
+        StrictStr, Field(description='"local" in the first version.')
+    ]
+
+
+class ChatMessageUpdated(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    authorConfidence: AuthorConfidence | None = None
+    authorHint: AuthorHint | None = None
+    branchId: Annotated[
+        StrictStr, Field(description="Made by Blaym's service, never by a browser.")
+    ]
+    editor: Editor | None = None
+    eventId: UUID
+    explorationId: Annotated[StrictStr, Field(description="The notebook's history.")]
+    links: EventLinks | None = None
+    originId: Annotated[
+        StrictStr,
+        Field(
+            description='One recorder instance (for example one browser tab, one kernel listener, one chat reader). Never an editor: that is `editor`.'
+        ),
+    ]
+    payload: ChatMessageUpdatedPayload
+    schemaVersion: Literal[2]
+    tick: Annotated[
+        StrictInt,
+        Field(
+            description='Dense running order for the whole history, from the writer.',
+            ge=1,
+        ),
+    ]
+    type: Literal['chat_message_updated']
     userId: Annotated[StrictStr, Field(description='"local" in the first version.')]
     wallTimeMs: Annotated[
         StrictInt,
@@ -3620,6 +3779,7 @@ class BlaymEvent(
         | ChangedOutsideEditor
         | ChatMessageAdded
         | ChatMessageUpdated
+        | AuthorNoted
         | BranchPointCreated
         | RecordingGapStarted
         | RecordingGapEnded
@@ -3647,6 +3807,7 @@ class BlaymEvent(
         | ChangedOutsideEditor
         | ChatMessageAdded
         | ChatMessageUpdated
+        | AuthorNoted
         | BranchPointCreated
         | RecordingGapStarted
         | RecordingGapEnded,
