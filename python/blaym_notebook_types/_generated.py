@@ -1567,7 +1567,7 @@ class AuthorNotedPayload(BaseModel):
     code: Annotated[
         StrictStr | None,
         Field(
-            description="For `added`: the new cell's content, used to find the added cell."
+            description="For `added`: the new cell's content, used to find the added cell only when `cellId` is absent."
         ),
     ] = None
 

@@ -499,7 +499,7 @@ export interface AuthorNotedPayload {
    * know the new cell's id.
    */
   cellId?: string;
-  /** For `added`: the new cell's content, used to find the added cell. */
+  /** For `added`: the new cell's content, used to find the added cell only when `cellId` is absent. */
   code?: string;
 }
 
