@@ -1603,6 +1603,13 @@ export interface TimelineIndexResponse {
   cellCounts?: CellPosition[];
   /** The chat turn each entry belongs to; null where none. Optional like `cellIndexes`. */
   chatTurnIds?: (string | null)[];
+  /**
+   * Per entry: on a run's finishing entry, whether the run's outputs differ (by
+   * content hash, in order) from the cell's outputs just before the run. Null on
+   * other entries and when unknown (a run still going). Computed by the service
+   * on read, not stored. Optional like `cellIndexes`.
+   */
+  outputsChanged?: (boolean | null)[];
   truncated: boolean;
   /**
    * @asType integer
