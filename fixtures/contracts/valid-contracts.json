@@ -1,0 +1,5324 @@
+[
+  {
+    "name": "event notebook_snapshot",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0001",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 1,
+      "wallTimeMs": 1760000000001,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "notebook_snapshot",
+      "payload": {
+        "path": "analysis.ipynb",
+        "notebookMetadata": {},
+        "kernelName": "python3",
+        "language": "python",
+        "cells": [
+          {
+            "cellId": "cell-1",
+            "cellType": "code",
+            "code": "print('hello')",
+            "revision": 2,
+            "metadata": {
+              "tags": [
+                "demo"
+              ]
+            },
+            "outputs": [
+              {
+                "runId": "run-1",
+                "items": [
+                  {
+                    "outputType": "stream",
+                    "mimeTypes": [
+                      "text/plain"
+                    ],
+                    "contentHash": "sha256:ab12",
+                    "preview": "hello",
+                    "truncated": false,
+                    "sizeBytes": 5,
+                    "searchText": "hello"
+                  }
+                ]
+              }
+            ],
+            "runCount": 1
+          }
+        ]
+      },
+      "authorHint": "blaym"
+    }
+  },
+  {
+    "name": "event cell_inserted",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0002",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 2,
+      "wallTimeMs": 1760000000002,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "cell_inserted",
+      "payload": {
+        "cellId": "cell-2",
+        "index": 1,
+        "cellType": "markdown",
+        "code": "# Title",
+        "revision": 1,
+        "metadata": {}
+      },
+      "authorHint": "person",
+      "links": {
+        "cellId": "cell-2",
+        "cellRevision": 1
+      }
+    }
+  },
+  {
+    "name": "event cell_deleted",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 3,
+      "wallTimeMs": 1760000000003,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "cell_deleted",
+      "payload": {
+        "cellId": "cell-2"
+      }
+    }
+  },
+  {
+    "name": "event cell_moved",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0004",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 4,
+      "wallTimeMs": 1760000000004,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "cell_moved",
+      "payload": {
+        "cellId": "cell-2",
+        "fromIndex": 1,
+        "toIndex": 0
+      }
+    }
+  },
+  {
+    "name": "event cell_outputs_cleared",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0005",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 5,
+      "wallTimeMs": 1760000000005,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "cell_outputs_cleared",
+      "payload": {
+        "cellId": "cell-1"
+      }
+    }
+  },
+  {
+    "name": "event cell_type_changed",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0006",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 5,
+      "wallTimeMs": 1760000000005,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "cell_type_changed",
+      "payload": {
+        "cellId": "cell-2",
+        "cellType": "raw"
+      }
+    }
+  },
+  {
+    "name": "event cell_source_changed",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0007",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 6,
+      "wallTimeMs": 1760000000006,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "cell_source_changed",
+      "payload": {
+        "cellId": "cell-1",
+        "revision": 3,
+        "code": "print('hi')"
+      },
+      "authorHint": "ai",
+      "links": {
+        "chatTurnId": "turn-1",
+        "cellId": "cell-1",
+        "cellRevision": 3
+      }
+    }
+  },
+  {
+    "name": "event cell_metadata_changed",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0008",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 7,
+      "wallTimeMs": 1760000000007,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "cell_metadata_changed",
+      "payload": {
+        "cellId": "cell-1",
+        "metadata": {
+          "tags": []
+        }
+      }
+    }
+  },
+  {
+    "name": "event notebook_metadata_changed",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0009",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 8,
+      "wallTimeMs": 1760000000008,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "notebook_metadata_changed",
+      "payload": {
+        "metadata": {
+          "title": "x"
+        }
+      }
+    }
+  },
+  {
+    "name": "event run_started",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a000a",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 9,
+      "wallTimeMs": 1760000000009,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "run_started",
+      "payload": {
+        "runId": "run-2",
+        "cellId": "cell-1",
+        "cellRevision": 3,
+        "runCount": 2
+      },
+      "links": {
+        "runId": "run-2"
+      }
+    }
+  },
+  {
+    "name": "event run_finished",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a000b",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 10,
+      "wallTimeMs": 1760000000010,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "run_finished",
+      "payload": {
+        "runId": "run-2",
+        "status": "ok"
+      }
+    }
+  },
+  {
+    "name": "event output_added",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a000c",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 11,
+      "wallTimeMs": 1760000000011,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "output_added",
+      "payload": {
+        "runId": "run-2",
+        "cellId": "cell-1",
+        "outputIndex": 0,
+        "item": {
+          "outputType": "stream",
+          "mimeTypes": [
+            "text/plain"
+          ],
+          "contentHash": "sha256:ab12",
+          "preview": "hello",
+          "truncated": false,
+          "sizeBytes": 5,
+          "searchText": "hello"
+        }
+      }
+    }
+  },
+  {
+    "name": "event output_replaced",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a000d",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 12,
+      "wallTimeMs": 1760000000012,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "output_replaced",
+      "payload": {
+        "runId": "run-2",
+        "cellId": "cell-1",
+        "outputIndex": 0,
+        "item": {
+          "outputType": "stream",
+          "mimeTypes": [
+            "text/plain"
+          ],
+          "contentHash": "sha256:ab12",
+          "preview": "hello",
+          "truncated": false,
+          "sizeBytes": 5,
+          "searchText": "hello"
+        }
+      }
+    }
+  },
+  {
+    "name": "event outputs_cleared",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a000e",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 13,
+      "wallTimeMs": 1760000000013,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "outputs_cleared",
+      "payload": {
+        "runId": "run-2",
+        "cellId": "cell-1",
+        "wait": true
+      }
+    }
+  },
+  {
+    "name": "event kernel_started",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a000f",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 14,
+      "wallTimeMs": 1760000000014,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "kernel_started",
+      "payload": {
+        "kernelId": "kernel-1",
+        "kernelName": "python3",
+        "language": "python"
+      }
+    }
+  },
+  {
+    "name": "event kernel_restarted",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0010",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 15,
+      "wallTimeMs": 1760000000015,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "kernel_restarted",
+      "payload": {
+        "kernelId": "kernel-1",
+        "reason": "unknown"
+      }
+    }
+  },
+  {
+    "name": "event notebook_renamed",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0011",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 16,
+      "wallTimeMs": 1760000000016,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "notebook_renamed",
+      "payload": {
+        "oldPath": "analysis.ipynb",
+        "newPath": "analysis2.ipynb"
+      }
+    }
+  },
+  {
+    "name": "event notebook_copied",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0012",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 17,
+      "wallTimeMs": 1760000000017,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "notebook_copied",
+      "payload": {
+        "oldPath": "analysis.ipynb",
+        "newPath": "copy.ipynb",
+        "newExplorationId": "exploration-2"
+      }
+    }
+  },
+  {
+    "name": "event changed_outside_editor",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0013",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 18,
+      "wallTimeMs": 1760000000018,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "changed_outside_editor",
+      "payload": {
+        "path": "analysis.ipynb",
+        "notebookMetadata": {},
+        "kernelName": "python3",
+        "language": "python",
+        "cells": [
+          {
+            "cellId": "cell-1",
+            "cellType": "code",
+            "code": "print('hello')",
+            "revision": 2,
+            "metadata": {
+              "tags": [
+                "demo"
+              ]
+            },
+            "outputs": [
+              {
+                "runId": "run-1",
+                "items": [
+                  {
+                    "outputType": "stream",
+                    "mimeTypes": [
+                      "text/plain"
+                    ],
+                    "contentHash": "sha256:ab12",
+                    "preview": "hello",
+                    "truncated": false,
+                    "sizeBytes": 5,
+                    "searchText": "hello"
+                  }
+                ]
+              }
+            ],
+            "runCount": 1
+          }
+        ]
+      },
+      "authorHint": "outside"
+    }
+  },
+  {
+    "name": "event chat_message_added",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0014",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 19,
+      "wallTimeMs": 1760000000019,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "chat_message_added",
+      "payload": {
+        "chatSource": "jupyter-ai",
+        "messageId": "msg-1",
+        "sender": "persona-claude",
+        "senderKind": "agent",
+        "body": "Done.",
+        "chatTimeMs": 1760000000500,
+        "agentSessionId": "session-1"
+      }
+    }
+  },
+  {
+    "name": "event chat_message_updated",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0015",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 20,
+      "wallTimeMs": 1760000000020,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "chat_message_updated",
+      "payload": {
+        "chatSource": "jupyter-ai",
+        "messageId": "msg-1",
+        "body": "Done. More."
+      }
+    }
+  },
+  {
+    "name": "event branch_point_created",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0016",
+      "explorationId": "exploration-1",
+      "branchId": "branch-b",
+      "tick": 21,
+      "wallTimeMs": 1760000000021,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "branch_point_created",
+      "payload": {
+        "parentBranchId": "branch-main",
+        "parentTick": 6,
+        "name": "try b"
+      }
+    }
+  },
+  {
+    "name": "event recording_gap_started",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0017",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 22,
+      "wallTimeMs": 1760000000022,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "recording_gap_started",
+      "payload": {
+        "gapId": "gap-1",
+        "source": "browser",
+        "reason": "no_client"
+      }
+    }
+  },
+  {
+    "name": "event recording_gap_ended",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0018",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 23,
+      "wallTimeMs": 1760000000023,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "recording_gap_ended",
+      "payload": {
+        "gapId": "gap-1"
+      }
+    }
+  },
+  {
+    "name": "event author_noted",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0019",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 24,
+      "wallTimeMs": 1760000000024,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "author_noted",
+      "payload": {
+        "action": "ran",
+        "cellId": "cell-1"
+      },
+      "authorHint": "ai",
+      "authorConfidence": "known"
+    }
+  },
+  {
+    "name": "result ok",
+    "contract": "RebuildResult",
+    "value": {
+      "status": "ok",
+      "state": {
+        "schemaVersion": 2,
+        "position": {
+          "branchId": "branch-main",
+          "tick": 20,
+          "lastEventTick": 20,
+          "branchCount": 20
+        },
+        "notebook": {
+          "path": "analysis.ipynb",
+          "metadata": {},
+          "cells": [
+            {
+              "cellId": "cell-1",
+              "cellType": "code",
+              "code": "print('hello')",
+              "revision": 2,
+              "metadata": {
+                "tags": [
+                  "demo"
+                ]
+              },
+              "outputs": [
+                {
+                  "runId": "run-1",
+                  "items": [
+                    {
+                      "outputType": "stream",
+                      "mimeTypes": [
+                        "text/plain"
+                      ],
+                      "contentHash": "sha256:ab12",
+                      "preview": "hello",
+                      "truncated": false,
+                      "sizeBytes": 5,
+                      "searchText": "hello"
+                    }
+                  ]
+                }
+              ],
+              "runCount": 1
+            }
+          ]
+        },
+        "runs": [
+          {
+            "runId": "run-1",
+            "cellId": "cell-1",
+            "cellRevision": 2,
+            "runCount": 1,
+            "status": "unfinished",
+            "startedTick": 5,
+            "endedTick": 9
+          }
+        ],
+        "chat": [
+          {
+            "chatSource": "jupyter-ai",
+            "messageId": "msg-1",
+            "sender": "persona-claude",
+            "senderKind": "agent",
+            "body": "Done.",
+            "chatTimeMs": 1760000000500,
+            "agentSessionId": "session-1",
+            "addedTick": 19
+          }
+        ],
+        "kernel": {
+          "status": "running",
+          "kernelId": "kernel-1",
+          "kernelName": "python3",
+          "language": "python",
+          "lastRestart": {
+            "kernelId": "kernel-1",
+            "reason": "unknown",
+            "tick": 15
+          }
+        },
+        "gaps": [
+          {
+            "gapId": "gap-1",
+            "source": "browser",
+            "reason": "no_client",
+            "startedTick": 12,
+            "endedTick": 14
+          }
+        ],
+        "detachedOutputs": [
+          {
+            "runId": "run-1",
+            "items": [
+              {
+                "outputType": "stream",
+                "mimeTypes": [
+                  "text/plain"
+                ],
+                "contentHash": "sha256:ab12",
+                "preview": "hello",
+                "truncated": false,
+                "sizeBytes": 5,
+                "searchText": "hello"
+              }
+            ]
+          }
+        ],
+        "lastOutsideChange": {
+          "tick": 18
+        }
+      }
+    }
+  },
+  {
+    "name": "result type ok",
+    "contract": "RebuildOk",
+    "value": {
+      "status": "ok",
+      "state": {
+        "schemaVersion": 2,
+        "position": {
+          "branchId": "branch-main",
+          "tick": 20,
+          "lastEventTick": 20,
+          "branchCount": 20
+        },
+        "notebook": {
+          "path": "analysis.ipynb",
+          "metadata": {},
+          "cells": [
+            {
+              "cellId": "cell-1",
+              "cellType": "code",
+              "code": "print('hello')",
+              "revision": 2,
+              "metadata": {
+                "tags": [
+                  "demo"
+                ]
+              },
+              "outputs": [
+                {
+                  "runId": "run-1",
+                  "items": [
+                    {
+                      "outputType": "stream",
+                      "mimeTypes": [
+                        "text/plain"
+                      ],
+                      "contentHash": "sha256:ab12",
+                      "preview": "hello",
+                      "truncated": false,
+                      "sizeBytes": 5,
+                      "searchText": "hello"
+                    }
+                  ]
+                }
+              ],
+              "runCount": 1
+            }
+          ]
+        },
+        "runs": [
+          {
+            "runId": "run-1",
+            "cellId": "cell-1",
+            "cellRevision": 2,
+            "runCount": 1,
+            "status": "unfinished",
+            "startedTick": 5,
+            "endedTick": 9
+          }
+        ],
+        "chat": [
+          {
+            "chatSource": "jupyter-ai",
+            "messageId": "msg-1",
+            "sender": "persona-claude",
+            "senderKind": "agent",
+            "body": "Done.",
+            "chatTimeMs": 1760000000500,
+            "agentSessionId": "session-1",
+            "addedTick": 19
+          }
+        ],
+        "kernel": {
+          "status": "running",
+          "kernelId": "kernel-1",
+          "kernelName": "python3",
+          "language": "python",
+          "lastRestart": {
+            "kernelId": "kernel-1",
+            "reason": "unknown",
+            "tick": 15
+          }
+        },
+        "gaps": [
+          {
+            "gapId": "gap-1",
+            "source": "browser",
+            "reason": "no_client",
+            "startedTick": 12,
+            "endedTick": 14
+          }
+        ],
+        "detachedOutputs": [
+          {
+            "runId": "run-1",
+            "items": [
+              {
+                "outputType": "stream",
+                "mimeTypes": [
+                  "text/plain"
+                ],
+                "contentHash": "sha256:ab12",
+                "preview": "hello",
+                "truncated": false,
+                "sizeBytes": 5,
+                "searchText": "hello"
+              }
+            ]
+          }
+        ],
+        "lastOutsideChange": {
+          "tick": 18
+        }
+      }
+    }
+  },
+  {
+    "name": "result missing_events",
+    "contract": "RebuildResult",
+    "value": {
+      "status": "missing_events",
+      "firstMissingTick": 7
+    }
+  },
+  {
+    "name": "result type missing_events",
+    "contract": "RebuildMissingEvents",
+    "value": {
+      "status": "missing_events",
+      "firstMissingTick": 7
+    }
+  },
+  {
+    "name": "result conflict",
+    "contract": "RebuildResult",
+    "value": {
+      "status": "conflict",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "first": {
+        "schemaVersion": 2,
+        "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+        "explorationId": "exploration-1",
+        "branchId": "branch-main",
+        "tick": 3,
+        "wallTimeMs": 1760000000003,
+        "userId": "local",
+        "workspaceId": "local",
+        "originId": "origin-1",
+        "type": "cell_deleted",
+        "payload": {
+          "cellId": "cell-2"
+        }
+      },
+      "second": {
+        "schemaVersion": 2,
+        "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+        "explorationId": "exploration-1",
+        "branchId": "branch-main",
+        "tick": 3,
+        "wallTimeMs": 1760000000003,
+        "userId": "local",
+        "workspaceId": "local",
+        "originId": "origin-1",
+        "type": "cell_deleted",
+        "payload": {
+          "cellId": "cell-9"
+        }
+      }
+    }
+  },
+  {
+    "name": "result type conflict",
+    "contract": "RebuildConflict",
+    "value": {
+      "status": "conflict",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "first": {
+        "schemaVersion": 2,
+        "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+        "explorationId": "exploration-1",
+        "branchId": "branch-main",
+        "tick": 3,
+        "wallTimeMs": 1760000000003,
+        "userId": "local",
+        "workspaceId": "local",
+        "originId": "origin-1",
+        "type": "cell_deleted",
+        "payload": {
+          "cellId": "cell-2"
+        }
+      },
+      "second": {
+        "schemaVersion": 2,
+        "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+        "explorationId": "exploration-1",
+        "branchId": "branch-main",
+        "tick": 3,
+        "wallTimeMs": 1760000000003,
+        "userId": "local",
+        "workspaceId": "local",
+        "originId": "origin-1",
+        "type": "cell_deleted",
+        "payload": {
+          "cellId": "cell-9"
+        }
+      }
+    }
+  },
+  {
+    "name": "result invalid_revision",
+    "contract": "RebuildResult",
+    "value": {
+      "status": "invalid_revision",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0007",
+      "cellId": "cell-1",
+      "expectedRevision": 3,
+      "actualRevision": 5
+    }
+  },
+  {
+    "name": "result type invalid_revision",
+    "contract": "RebuildInvalidRevision",
+    "value": {
+      "status": "invalid_revision",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0007",
+      "cellId": "cell-1",
+      "expectedRevision": 3,
+      "actualRevision": 5
+    }
+  },
+  {
+    "name": "result unknown_cell",
+    "contract": "RebuildResult",
+    "value": {
+      "status": "unknown_cell",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "cellId": "cell-9"
+    }
+  },
+  {
+    "name": "result type unknown_cell",
+    "contract": "RebuildUnknownCell",
+    "value": {
+      "status": "unknown_cell",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "cellId": "cell-9"
+    }
+  },
+  {
+    "name": "result unknown_branch",
+    "contract": "RebuildResult",
+    "value": {
+      "status": "unknown_branch",
+      "branchId": "branch-x"
+    }
+  },
+  {
+    "name": "result type unknown_branch",
+    "contract": "RebuildUnknownBranch",
+    "value": {
+      "status": "unknown_branch",
+      "branchId": "branch-x"
+    }
+  },
+  {
+    "name": "result lineage_loop",
+    "contract": "RebuildResult",
+    "value": {
+      "status": "lineage_loop",
+      "branchIds": [
+        "a",
+        "b"
+      ]
+    }
+  },
+  {
+    "name": "result type lineage_loop",
+    "contract": "RebuildLineageLoop",
+    "value": {
+      "status": "lineage_loop",
+      "branchIds": [
+        "a",
+        "b"
+      ]
+    }
+  },
+  {
+    "name": "result invalid_event",
+    "contract": "RebuildResult",
+    "value": {
+      "status": "invalid_event",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "tick": 9,
+      "reason": "unknown_run",
+      "detail": "run_finished for a run that was never started"
+    }
+  },
+  {
+    "name": "result type invalid_event",
+    "contract": "RebuildInvalidEvent",
+    "value": {
+      "status": "invalid_event",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "tick": 9,
+      "reason": "unknown_run",
+      "detail": "run_finished for a run that was never started"
+    }
+  },
+  {
+    "name": "result invalid_event: first_event_not_snapshot",
+    "contract": "RebuildResult",
+    "value": {
+      "status": "invalid_event",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "tick": 9,
+      "reason": "first_event_not_snapshot",
+      "detail": "run_finished for a run that was never started"
+    }
+  },
+  {
+    "name": "result invalid_event: tick_clash",
+    "contract": "RebuildResult",
+    "value": {
+      "status": "invalid_event",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "tick": 9,
+      "reason": "tick_clash",
+      "detail": "run_finished for a run that was never started"
+    }
+  },
+  {
+    "name": "result invalid_event: duplicate_id",
+    "contract": "RebuildResult",
+    "value": {
+      "status": "invalid_event",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "tick": 9,
+      "reason": "duplicate_id",
+      "detail": "run_finished for a run that was never started"
+    }
+  },
+  {
+    "name": "result invalid_event: unknown_run",
+    "contract": "RebuildResult",
+    "value": {
+      "status": "invalid_event",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "tick": 9,
+      "reason": "unknown_run",
+      "detail": "run_finished for a run that was never started"
+    }
+  },
+  {
+    "name": "result invalid_event: run_not_running",
+    "contract": "RebuildResult",
+    "value": {
+      "status": "invalid_event",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "tick": 9,
+      "reason": "run_not_running",
+      "detail": "run_finished for a run that was never started"
+    }
+  },
+  {
+    "name": "result invalid_event: unknown_message",
+    "contract": "RebuildResult",
+    "value": {
+      "status": "invalid_event",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "tick": 9,
+      "reason": "unknown_message",
+      "detail": "run_finished for a run that was never started"
+    }
+  },
+  {
+    "name": "result invalid_event: unknown_gap",
+    "contract": "RebuildResult",
+    "value": {
+      "status": "invalid_event",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "tick": 9,
+      "reason": "unknown_gap",
+      "detail": "run_finished for a run that was never started"
+    }
+  },
+  {
+    "name": "result invalid_event: gap_already_ended",
+    "contract": "RebuildResult",
+    "value": {
+      "status": "invalid_event",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "tick": 9,
+      "reason": "gap_already_ended",
+      "detail": "run_finished for a run that was never started"
+    }
+  },
+  {
+    "name": "result invalid_event: no_output_at_index",
+    "contract": "RebuildResult",
+    "value": {
+      "status": "invalid_event",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "tick": 9,
+      "reason": "no_output_at_index",
+      "detail": "run_finished for a run that was never started"
+    }
+  },
+  {
+    "name": "result invalid_event: index_out_of_range",
+    "contract": "RebuildResult",
+    "value": {
+      "status": "invalid_event",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "tick": 9,
+      "reason": "index_out_of_range",
+      "detail": "run_finished for a run that was never started"
+    }
+  },
+  {
+    "name": "result invalid_event: position_mismatch",
+    "contract": "RebuildResult",
+    "value": {
+      "status": "invalid_event",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "tick": 9,
+      "reason": "position_mismatch",
+      "detail": "run_finished for a run that was never started"
+    }
+  },
+  {
+    "name": "result invalid_event: invalid_branch_point",
+    "contract": "RebuildResult",
+    "value": {
+      "status": "invalid_event",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "tick": 9,
+      "reason": "invalid_branch_point",
+      "detail": "run_finished for a run that was never started"
+    }
+  },
+  {
+    "name": "result invalid_event: run_cell_mismatch",
+    "contract": "RebuildResult",
+    "value": {
+      "status": "invalid_event",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "tick": 9,
+      "reason": "run_cell_mismatch",
+      "detail": "run_finished for a run that was never started"
+    }
+  },
+  {
+    "name": "event cell_deleted with editor jupyterlab",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 3,
+      "wallTimeMs": 1760000000003,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "cell_deleted",
+      "payload": {
+        "cellId": "cell-2"
+      },
+      "editor": "jupyterlab"
+    }
+  },
+  {
+    "name": "event cell_deleted with editor notebook7",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 3,
+      "wallTimeMs": 1760000000003,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "cell_deleted",
+      "payload": {
+        "cellId": "cell-2"
+      },
+      "editor": "notebook7"
+    }
+  },
+  {
+    "name": "event cell_deleted with editor vscode",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 3,
+      "wallTimeMs": 1760000000003,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "cell_deleted",
+      "payload": {
+        "cellId": "cell-2"
+      },
+      "editor": "vscode"
+    }
+  },
+  {
+    "name": "event cell_deleted with editor unknown",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 3,
+      "wallTimeMs": 1760000000003,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "cell_deleted",
+      "payload": {
+        "cellId": "cell-2"
+      },
+      "editor": "unknown"
+    }
+  },
+  {
+    "name": "event cell_deleted with authorConfidence known",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 3,
+      "wallTimeMs": 1760000000003,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "cell_deleted",
+      "payload": {
+        "cellId": "cell-2"
+      },
+      "authorHint": "ai",
+      "authorConfidence": "known"
+    }
+  },
+  {
+    "name": "event cell_deleted with authorConfidence guess",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 3,
+      "wallTimeMs": 1760000000003,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "cell_deleted",
+      "payload": {
+        "cellId": "cell-2"
+      },
+      "authorHint": "ai",
+      "authorConfidence": "guess"
+    }
+  },
+  {
+    "name": "event kernel_restarted: reason crash",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0010",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 15,
+      "wallTimeMs": 1760000000015,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "kernel_restarted",
+      "payload": {
+        "kernelId": "kernel-1",
+        "reason": "crash"
+      }
+    }
+  },
+  {
+    "name": "event kernel_restarted: reason requested",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0010",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 15,
+      "wallTimeMs": 1760000000015,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "kernel_restarted",
+      "payload": {
+        "kernelId": "kernel-1",
+        "reason": "requested"
+      }
+    }
+  },
+  {
+    "name": "event chat_message_added: another chatSource",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0014",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 19,
+      "wallTimeMs": 1760000000019,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "chat_message_added",
+      "payload": {
+        "chatSource": "vscode-copilot",
+        "messageId": "msg-1",
+        "sender": "persona-claude",
+        "senderKind": "agent",
+        "body": "Done.",
+        "chatTimeMs": 1760000000500,
+        "agentSessionId": "session-1"
+      }
+    }
+  },
+  {
+    "name": "event chat_message_added with toolCalls and conversationId",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0014",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 19,
+      "wallTimeMs": 1760000000019,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "chat_message_added",
+      "payload": {
+        "chatSource": "jupyter-ai",
+        "messageId": "msg-1",
+        "sender": "persona-claude",
+        "senderKind": "agent",
+        "body": "Done.",
+        "chatTimeMs": 1760000000500,
+        "agentSessionId": "session-1",
+        "conversationId": "chats/analysis.chat",
+        "toolCalls": [
+          {
+            "toolCallId": "tc-1",
+            "title": "Edit cell",
+            "status": "completed",
+            "action": "edited",
+            "cellId": "cell-1",
+            "code": "print(1)",
+            "output": "1"
+          },
+          {
+            "toolCallId": "tc-2",
+            "title": "Look around",
+            "status": "in_progress",
+            "action": "other"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "event chat_message_updated with toolCalls",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0015",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 20,
+      "wallTimeMs": 1760000000020,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "chat_message_updated",
+      "payload": {
+        "chatSource": "jupyter-ai",
+        "messageId": "msg-1",
+        "body": "Done. More.",
+        "toolCalls": [
+          {
+            "toolCallId": "tc-1",
+            "title": "Edit cell",
+            "status": "completed",
+            "action": "edited",
+            "cellId": "cell-1",
+            "code": "print(1)",
+            "output": "1"
+          },
+          {
+            "toolCallId": "tc-2",
+            "title": "Look around",
+            "status": "in_progress",
+            "action": "other"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "state with chat toolCalls and conversationId",
+    "contract": "RebuiltState",
+    "value": {
+      "schemaVersion": 2,
+      "position": {
+        "branchId": "branch-main",
+        "tick": 20,
+        "lastEventTick": 20,
+        "branchCount": 20
+      },
+      "notebook": {
+        "path": "analysis.ipynb",
+        "metadata": {},
+        "cells": [
+          {
+            "cellId": "cell-1",
+            "cellType": "code",
+            "code": "print('hello')",
+            "revision": 2,
+            "metadata": {
+              "tags": [
+                "demo"
+              ]
+            },
+            "outputs": [
+              {
+                "runId": "run-1",
+                "items": [
+                  {
+                    "outputType": "stream",
+                    "mimeTypes": [
+                      "text/plain"
+                    ],
+                    "contentHash": "sha256:ab12",
+                    "preview": "hello",
+                    "truncated": false,
+                    "sizeBytes": 5,
+                    "searchText": "hello"
+                  }
+                ]
+              }
+            ],
+            "runCount": 1
+          }
+        ]
+      },
+      "runs": [
+        {
+          "runId": "run-1",
+          "cellId": "cell-1",
+          "cellRevision": 2,
+          "runCount": 1,
+          "status": "unfinished",
+          "startedTick": 5,
+          "endedTick": 9
+        }
+      ],
+      "chat": [
+        {
+          "chatSource": "jupyter-ai",
+          "messageId": "msg-1",
+          "sender": "persona-claude",
+          "senderKind": "agent",
+          "body": "Done.",
+          "chatTimeMs": 1760000000500,
+          "agentSessionId": "session-1",
+          "addedTick": 19,
+          "conversationId": "chats/analysis.chat",
+          "toolCalls": [
+            {
+              "toolCallId": "tc-1",
+              "title": "Edit cell",
+              "status": "completed",
+              "action": "edited",
+              "cellId": "cell-1",
+              "code": "print(1)",
+              "output": "1"
+            },
+            {
+              "toolCallId": "tc-2",
+              "title": "Look around",
+              "status": "in_progress",
+              "action": "other"
+            }
+          ]
+        }
+      ],
+      "kernel": {
+        "status": "running",
+        "kernelId": "kernel-1",
+        "kernelName": "python3",
+        "language": "python",
+        "lastRestart": {
+          "kernelId": "kernel-1",
+          "reason": "unknown",
+          "tick": 15
+        }
+      },
+      "gaps": [
+        {
+          "gapId": "gap-1",
+          "source": "browser",
+          "reason": "no_client",
+          "startedTick": 12,
+          "endedTick": 14
+        }
+      ],
+      "detachedOutputs": [
+        {
+          "runId": "run-1",
+          "items": [
+            {
+              "outputType": "stream",
+              "mimeTypes": [
+                "text/plain"
+              ],
+              "contentHash": "sha256:ab12",
+              "preview": "hello",
+              "truncated": false,
+              "sizeBytes": 5,
+              "searchText": "hello"
+            }
+          ]
+        }
+      ],
+      "lastOutsideChange": {
+        "tick": 18
+      }
+    }
+  },
+  {
+    "name": "event recording_gap_started: reason source_closed",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0017",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 22,
+      "wallTimeMs": 1760000000022,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "recording_gap_started",
+      "payload": {
+        "gapId": "gap-1",
+        "source": "chat",
+        "reason": "source_closed"
+      }
+    }
+  },
+  {
+    "name": "event cell_inserted with outputs",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0002",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 2,
+      "wallTimeMs": 1760000000002,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "cell_inserted",
+      "payload": {
+        "cellId": "cell-2",
+        "index": 1,
+        "cellType": "markdown",
+        "code": "# Title",
+        "revision": 1,
+        "metadata": {},
+        "outputs": [
+          {
+            "outputType": "stream",
+            "mimeTypes": [
+              "text/plain"
+            ],
+            "contentHash": "sha256:ab12",
+            "preview": "hello",
+            "truncated": false,
+            "sizeBytes": 5,
+            "searchText": "hello"
+          }
+        ]
+      },
+      "authorHint": "person",
+      "links": {
+        "cellId": "cell-2",
+        "cellRevision": 1
+      }
+    }
+  },
+  {
+    "name": "recorder event notebook_snapshot",
+    "contract": "RecorderEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0001",
+      "explorationId": "exploration-1",
+      "wallTimeMs": 1760000000001,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "notebook_snapshot",
+      "payload": {
+        "path": "analysis.ipynb",
+        "notebookMetadata": {},
+        "kernelName": "python3",
+        "language": "python",
+        "cells": [
+          {
+            "cellId": "cell-1",
+            "cellType": "code",
+            "code": "print('hello')",
+            "revision": 2,
+            "metadata": {
+              "tags": [
+                "demo"
+              ]
+            },
+            "outputs": [
+              {
+                "runId": "run-1",
+                "items": [
+                  {
+                    "outputType": "stream",
+                    "mimeTypes": [
+                      "text/plain"
+                    ],
+                    "contentHash": "sha256:ab12",
+                    "preview": "hello",
+                    "truncated": false,
+                    "sizeBytes": 5,
+                    "searchText": "hello"
+                  }
+                ]
+              }
+            ],
+            "runCount": 1
+          }
+        ]
+      },
+      "authorHint": "blaym"
+    }
+  },
+  {
+    "name": "recorder event cell_inserted",
+    "contract": "RecorderEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0002",
+      "explorationId": "exploration-1",
+      "wallTimeMs": 1760000000002,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "cell_inserted",
+      "payload": {
+        "cellId": "cell-2",
+        "index": 1,
+        "cellType": "markdown",
+        "code": "# Title",
+        "revision": 1,
+        "metadata": {}
+      },
+      "authorHint": "person",
+      "links": {
+        "cellId": "cell-2",
+        "cellRevision": 1
+      }
+    }
+  },
+  {
+    "name": "recorder event cell_deleted",
+    "contract": "RecorderEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "explorationId": "exploration-1",
+      "wallTimeMs": 1760000000003,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "cell_deleted",
+      "payload": {
+        "cellId": "cell-2"
+      }
+    }
+  },
+  {
+    "name": "recorder event cell_moved",
+    "contract": "RecorderEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0004",
+      "explorationId": "exploration-1",
+      "wallTimeMs": 1760000000004,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "cell_moved",
+      "payload": {
+        "cellId": "cell-2",
+        "fromIndex": 1,
+        "toIndex": 0
+      }
+    }
+  },
+  {
+    "name": "recorder event cell_outputs_cleared",
+    "contract": "RecorderEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0005",
+      "explorationId": "exploration-1",
+      "wallTimeMs": 1760000000005,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "cell_outputs_cleared",
+      "payload": {
+        "cellId": "cell-1"
+      }
+    }
+  },
+  {
+    "name": "recorder event cell_type_changed",
+    "contract": "RecorderEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0006",
+      "explorationId": "exploration-1",
+      "wallTimeMs": 1760000000005,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "cell_type_changed",
+      "payload": {
+        "cellId": "cell-2",
+        "cellType": "raw"
+      }
+    }
+  },
+  {
+    "name": "recorder event cell_source_changed",
+    "contract": "RecorderEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0007",
+      "explorationId": "exploration-1",
+      "wallTimeMs": 1760000000006,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "cell_source_changed",
+      "payload": {
+        "cellId": "cell-1",
+        "revision": 3,
+        "code": "print('hi')"
+      },
+      "authorHint": "ai",
+      "links": {
+        "chatTurnId": "turn-1",
+        "cellId": "cell-1",
+        "cellRevision": 3
+      }
+    }
+  },
+  {
+    "name": "recorder event cell_metadata_changed",
+    "contract": "RecorderEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0008",
+      "explorationId": "exploration-1",
+      "wallTimeMs": 1760000000007,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "cell_metadata_changed",
+      "payload": {
+        "cellId": "cell-1",
+        "metadata": {
+          "tags": []
+        }
+      }
+    }
+  },
+  {
+    "name": "recorder event notebook_metadata_changed",
+    "contract": "RecorderEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0009",
+      "explorationId": "exploration-1",
+      "wallTimeMs": 1760000000008,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "notebook_metadata_changed",
+      "payload": {
+        "metadata": {
+          "title": "x"
+        }
+      }
+    }
+  },
+  {
+    "name": "recorder event run_started",
+    "contract": "RecorderEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a000a",
+      "explorationId": "exploration-1",
+      "wallTimeMs": 1760000000009,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "run_started",
+      "payload": {
+        "runId": "run-2",
+        "cellId": "cell-1",
+        "cellRevision": 3,
+        "runCount": 2
+      },
+      "links": {
+        "runId": "run-2"
+      }
+    }
+  },
+  {
+    "name": "recorder event run_finished",
+    "contract": "RecorderEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a000b",
+      "explorationId": "exploration-1",
+      "wallTimeMs": 1760000000010,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "run_finished",
+      "payload": {
+        "runId": "run-2",
+        "status": "ok"
+      }
+    }
+  },
+  {
+    "name": "recorder event output_added",
+    "contract": "RecorderEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a000c",
+      "explorationId": "exploration-1",
+      "wallTimeMs": 1760000000011,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "output_added",
+      "payload": {
+        "runId": "run-2",
+        "cellId": "cell-1",
+        "outputIndex": 0,
+        "item": {
+          "outputType": "stream",
+          "mimeTypes": [
+            "text/plain"
+          ],
+          "contentHash": "sha256:ab12",
+          "preview": "hello",
+          "truncated": false,
+          "sizeBytes": 5,
+          "searchText": "hello"
+        }
+      }
+    }
+  },
+  {
+    "name": "recorder event output_replaced",
+    "contract": "RecorderEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a000d",
+      "explorationId": "exploration-1",
+      "wallTimeMs": 1760000000012,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "output_replaced",
+      "payload": {
+        "runId": "run-2",
+        "cellId": "cell-1",
+        "outputIndex": 0,
+        "item": {
+          "outputType": "stream",
+          "mimeTypes": [
+            "text/plain"
+          ],
+          "contentHash": "sha256:ab12",
+          "preview": "hello",
+          "truncated": false,
+          "sizeBytes": 5,
+          "searchText": "hello"
+        }
+      }
+    }
+  },
+  {
+    "name": "recorder event outputs_cleared",
+    "contract": "RecorderEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a000e",
+      "explorationId": "exploration-1",
+      "wallTimeMs": 1760000000013,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "outputs_cleared",
+      "payload": {
+        "runId": "run-2",
+        "cellId": "cell-1",
+        "wait": true
+      }
+    }
+  },
+  {
+    "name": "recorder event kernel_started",
+    "contract": "RecorderEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a000f",
+      "explorationId": "exploration-1",
+      "wallTimeMs": 1760000000014,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "kernel_started",
+      "payload": {
+        "kernelId": "kernel-1",
+        "kernelName": "python3",
+        "language": "python"
+      }
+    }
+  },
+  {
+    "name": "recorder event kernel_restarted",
+    "contract": "RecorderEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0010",
+      "explorationId": "exploration-1",
+      "wallTimeMs": 1760000000015,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "kernel_restarted",
+      "payload": {
+        "kernelId": "kernel-1",
+        "reason": "unknown"
+      }
+    }
+  },
+  {
+    "name": "recorder event notebook_renamed",
+    "contract": "RecorderEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0011",
+      "explorationId": "exploration-1",
+      "wallTimeMs": 1760000000016,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "notebook_renamed",
+      "payload": {
+        "oldPath": "analysis.ipynb",
+        "newPath": "analysis2.ipynb"
+      }
+    }
+  },
+  {
+    "name": "recorder event notebook_copied",
+    "contract": "RecorderEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0012",
+      "explorationId": "exploration-1",
+      "wallTimeMs": 1760000000017,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "notebook_copied",
+      "payload": {
+        "oldPath": "analysis.ipynb",
+        "newPath": "copy.ipynb",
+        "newExplorationId": "exploration-2"
+      }
+    }
+  },
+  {
+    "name": "recorder event changed_outside_editor",
+    "contract": "RecorderEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0013",
+      "explorationId": "exploration-1",
+      "wallTimeMs": 1760000000018,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "changed_outside_editor",
+      "payload": {
+        "path": "analysis.ipynb",
+        "notebookMetadata": {},
+        "kernelName": "python3",
+        "language": "python",
+        "cells": [
+          {
+            "cellId": "cell-1",
+            "cellType": "code",
+            "code": "print('hello')",
+            "revision": 2,
+            "metadata": {
+              "tags": [
+                "demo"
+              ]
+            },
+            "outputs": [
+              {
+                "runId": "run-1",
+                "items": [
+                  {
+                    "outputType": "stream",
+                    "mimeTypes": [
+                      "text/plain"
+                    ],
+                    "contentHash": "sha256:ab12",
+                    "preview": "hello",
+                    "truncated": false,
+                    "sizeBytes": 5,
+                    "searchText": "hello"
+                  }
+                ]
+              }
+            ],
+            "runCount": 1
+          }
+        ]
+      },
+      "authorHint": "outside"
+    }
+  },
+  {
+    "name": "recorder event chat_message_added",
+    "contract": "RecorderEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0014",
+      "explorationId": "exploration-1",
+      "wallTimeMs": 1760000000019,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "chat_message_added",
+      "payload": {
+        "chatSource": "jupyter-ai",
+        "messageId": "msg-1",
+        "sender": "persona-claude",
+        "senderKind": "agent",
+        "body": "Done.",
+        "chatTimeMs": 1760000000500,
+        "agentSessionId": "session-1"
+      }
+    }
+  },
+  {
+    "name": "recorder event chat_message_updated",
+    "contract": "RecorderEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0015",
+      "explorationId": "exploration-1",
+      "wallTimeMs": 1760000000020,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "chat_message_updated",
+      "payload": {
+        "chatSource": "jupyter-ai",
+        "messageId": "msg-1",
+        "body": "Done. More."
+      }
+    }
+  },
+  {
+    "name": "recorder event branch_point_created",
+    "contract": "RecorderEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0016",
+      "explorationId": "exploration-1",
+      "wallTimeMs": 1760000000021,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "branch_point_created",
+      "payload": {
+        "parentBranchId": "branch-main",
+        "parentTick": 6,
+        "name": "try b"
+      }
+    }
+  },
+  {
+    "name": "recorder event recording_gap_started",
+    "contract": "RecorderEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0017",
+      "explorationId": "exploration-1",
+      "wallTimeMs": 1760000000022,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "recording_gap_started",
+      "payload": {
+        "gapId": "gap-1",
+        "source": "browser",
+        "reason": "no_client"
+      }
+    }
+  },
+  {
+    "name": "recorder event recording_gap_ended",
+    "contract": "RecorderEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0018",
+      "explorationId": "exploration-1",
+      "wallTimeMs": 1760000000023,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "recording_gap_ended",
+      "payload": {
+        "gapId": "gap-1"
+      }
+    }
+  },
+  {
+    "name": "recorder event author_noted",
+    "contract": "RecorderEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0019",
+      "explorationId": "exploration-1",
+      "wallTimeMs": 1760000000024,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "author_noted",
+      "payload": {
+        "action": "ran",
+        "cellId": "cell-1"
+      },
+      "authorHint": "ai",
+      "authorConfidence": "known"
+    }
+  },
+  {
+    "name": "state with clearPending",
+    "contract": "RebuiltState",
+    "value": {
+      "schemaVersion": 2,
+      "position": {
+        "branchId": "branch-main",
+        "tick": 20,
+        "lastEventTick": 20,
+        "branchCount": 20
+      },
+      "notebook": {
+        "path": "analysis.ipynb",
+        "metadata": {},
+        "cells": [
+          {
+            "cellId": "cell-1",
+            "cellType": "code",
+            "code": "print('hello')",
+            "revision": 2,
+            "metadata": {
+              "tags": [
+                "demo"
+              ]
+            },
+            "outputs": [
+              {
+                "runId": "run-1",
+                "items": [
+                  {
+                    "outputType": "stream",
+                    "mimeTypes": [
+                      "text/plain"
+                    ],
+                    "contentHash": "sha256:ab12",
+                    "preview": "hello",
+                    "truncated": false,
+                    "sizeBytes": 5,
+                    "searchText": "hello"
+                  }
+                ],
+                "clearPending": true
+              }
+            ],
+            "runCount": 1
+          }
+        ]
+      },
+      "runs": [
+        {
+          "runId": "run-1",
+          "cellId": "cell-1",
+          "cellRevision": 2,
+          "runCount": 1,
+          "status": "unfinished",
+          "startedTick": 5,
+          "endedTick": 9
+        }
+      ],
+      "chat": [
+        {
+          "chatSource": "jupyter-ai",
+          "messageId": "msg-1",
+          "sender": "persona-claude",
+          "senderKind": "agent",
+          "body": "Done.",
+          "chatTimeMs": 1760000000500,
+          "agentSessionId": "session-1",
+          "addedTick": 19
+        }
+      ],
+      "kernel": {
+        "status": "running",
+        "kernelId": "kernel-1",
+        "kernelName": "python3",
+        "language": "python",
+        "lastRestart": {
+          "kernelId": "kernel-1",
+          "reason": "unknown",
+          "tick": 15
+        }
+      },
+      "gaps": [
+        {
+          "gapId": "gap-1",
+          "source": "browser",
+          "reason": "no_client",
+          "startedTick": 12,
+          "endedTick": 14
+        }
+      ],
+      "detachedOutputs": [
+        {
+          "runId": "run-1",
+          "items": [
+            {
+              "outputType": "stream",
+              "mimeTypes": [
+                "text/plain"
+              ],
+              "contentHash": "sha256:ab12",
+              "preview": "hello",
+              "truncated": false,
+              "sizeBytes": 5,
+              "searchText": "hello"
+            }
+          ]
+        }
+      ],
+      "lastOutsideChange": {
+        "tick": 18
+      }
+    }
+  },
+  {
+    "name": "state",
+    "contract": "RebuiltState",
+    "value": {
+      "schemaVersion": 2,
+      "position": {
+        "branchId": "branch-main",
+        "tick": 20,
+        "lastEventTick": 20,
+        "branchCount": 20
+      },
+      "notebook": {
+        "path": "analysis.ipynb",
+        "metadata": {},
+        "cells": [
+          {
+            "cellId": "cell-1",
+            "cellType": "code",
+            "code": "print('hello')",
+            "revision": 2,
+            "metadata": {
+              "tags": [
+                "demo"
+              ]
+            },
+            "outputs": [
+              {
+                "runId": "run-1",
+                "items": [
+                  {
+                    "outputType": "stream",
+                    "mimeTypes": [
+                      "text/plain"
+                    ],
+                    "contentHash": "sha256:ab12",
+                    "preview": "hello",
+                    "truncated": false,
+                    "sizeBytes": 5,
+                    "searchText": "hello"
+                  }
+                ]
+              }
+            ],
+            "runCount": 1
+          }
+        ]
+      },
+      "runs": [
+        {
+          "runId": "run-1",
+          "cellId": "cell-1",
+          "cellRevision": 2,
+          "runCount": 1,
+          "status": "unfinished",
+          "startedTick": 5,
+          "endedTick": 9
+        }
+      ],
+      "chat": [
+        {
+          "chatSource": "jupyter-ai",
+          "messageId": "msg-1",
+          "sender": "persona-claude",
+          "senderKind": "agent",
+          "body": "Done.",
+          "chatTimeMs": 1760000000500,
+          "agentSessionId": "session-1",
+          "addedTick": 19
+        }
+      ],
+      "kernel": {
+        "status": "running",
+        "kernelId": "kernel-1",
+        "kernelName": "python3",
+        "language": "python",
+        "lastRestart": {
+          "kernelId": "kernel-1",
+          "reason": "unknown",
+          "tick": 15
+        }
+      },
+      "gaps": [
+        {
+          "gapId": "gap-1",
+          "source": "browser",
+          "reason": "no_client",
+          "startedTick": 12,
+          "endedTick": 14
+        }
+      ],
+      "detachedOutputs": [
+        {
+          "runId": "run-1",
+          "items": [
+            {
+              "outputType": "stream",
+              "mimeTypes": [
+                "text/plain"
+              ],
+              "contentHash": "sha256:ab12",
+              "preview": "hello",
+              "truncated": false,
+              "sizeBytes": 5,
+              "searchText": "hello"
+            }
+          ]
+        }
+      ],
+      "lastOutsideChange": {
+        "tick": 18
+      }
+    }
+  },
+  {
+    "name": "state minimal (empty lists, no optional fields)",
+    "contract": "RebuiltState",
+    "value": {
+      "schemaVersion": 2,
+      "position": {
+        "branchId": "branch-main",
+        "tick": 1,
+        "lastEventTick": 1,
+        "branchCount": 1
+      },
+      "notebook": {
+        "path": "analysis.ipynb",
+        "metadata": {},
+        "cells": []
+      },
+      "runs": [],
+      "chat": [],
+      "kernel": {
+        "status": "unknown",
+        "kernelName": "python3",
+        "language": "python"
+      },
+      "gaps": [],
+      "detachedOutputs": []
+    }
+  },
+  {
+    "name": "state with detached output pending clear",
+    "contract": "RebuiltState",
+    "value": {
+      "schemaVersion": 2,
+      "position": {
+        "branchId": "branch-main",
+        "tick": 20,
+        "lastEventTick": 20,
+        "branchCount": 20
+      },
+      "notebook": {
+        "path": "analysis.ipynb",
+        "metadata": {},
+        "cells": [
+          {
+            "cellId": "cell-1",
+            "cellType": "code",
+            "code": "print('hello')",
+            "revision": 2,
+            "metadata": {
+              "tags": [
+                "demo"
+              ]
+            },
+            "outputs": [
+              {
+                "runId": "run-1",
+                "items": [
+                  {
+                    "outputType": "stream",
+                    "mimeTypes": [
+                      "text/plain"
+                    ],
+                    "contentHash": "sha256:ab12",
+                    "preview": "hello",
+                    "truncated": false,
+                    "sizeBytes": 5,
+                    "searchText": "hello"
+                  }
+                ]
+              }
+            ],
+            "runCount": 1
+          }
+        ]
+      },
+      "runs": [
+        {
+          "runId": "run-1",
+          "cellId": "cell-1",
+          "cellRevision": 2,
+          "runCount": 1,
+          "status": "unfinished",
+          "startedTick": 5,
+          "endedTick": 9
+        }
+      ],
+      "chat": [
+        {
+          "chatSource": "jupyter-ai",
+          "messageId": "msg-1",
+          "sender": "persona-claude",
+          "senderKind": "agent",
+          "body": "Done.",
+          "chatTimeMs": 1760000000500,
+          "agentSessionId": "session-1",
+          "addedTick": 19
+        }
+      ],
+      "kernel": {
+        "status": "running",
+        "kernelId": "kernel-1",
+        "kernelName": "python3",
+        "language": "python",
+        "lastRestart": {
+          "kernelId": "kernel-1",
+          "reason": "unknown",
+          "tick": 15
+        }
+      },
+      "gaps": [
+        {
+          "gapId": "gap-1",
+          "source": "browser",
+          "reason": "no_client",
+          "startedTick": 12,
+          "endedTick": 14
+        }
+      ],
+      "detachedOutputs": [
+        {
+          "runId": "run-1",
+          "items": [
+            {
+              "outputType": "stream",
+              "mimeTypes": [
+                "text/plain"
+              ],
+              "contentHash": "sha256:ab12",
+              "preview": "hello",
+              "truncated": false,
+              "sizeBytes": 5,
+              "searchText": "hello"
+            }
+          ],
+          "clearPending": true
+        }
+      ],
+      "lastOutsideChange": {
+        "tick": 18
+      }
+    }
+  },
+  {
+    "name": "generic envelope",
+    "contract": "BlaymEventEnvelope",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a001a",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 1,
+      "wallTimeMs": 1760000000001,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "s0_sample",
+      "payload": {
+        "hello": "world"
+      },
+      "links": {
+        "runId": "run-1",
+        "cellId": "cell-1",
+        "cellRevision": 1
+      }
+    }
+  },
+  {
+    "name": "outline",
+    "contract": "HistoryOutline",
+    "value": {
+      "schemaVersion": 2,
+      "explorationId": "exploration-1",
+      "rootBranchId": "branch-main",
+      "highestTick": 9,
+      "branches": [
+        {
+          "branchId": "branch-main",
+          "name": "main",
+          "ownTicks": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            8
+          ],
+          "runSpans": [
+            {
+              "runId": "run-1",
+              "startedTick": 2,
+              "endedTick": 4
+            },
+            {
+              "runId": "run-2",
+              "startedTick": 5
+            }
+          ]
+        },
+        {
+          "branchId": "branch-b",
+          "name": "try again",
+          "parentBranchId": "branch-main",
+          "parentTick": 4,
+          "ownTicks": [
+            6,
+            7,
+            9
+          ],
+          "runSpans": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "outline minimal",
+    "contract": "HistoryOutline",
+    "value": {
+      "schemaVersion": 2,
+      "explorationId": "exploration-1",
+      "rootBranchId": "branch-main",
+      "highestTick": 1,
+      "branches": [
+        {
+          "branchId": "branch-main",
+          "name": "main",
+          "ownTicks": [
+            1
+          ],
+          "runSpans": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "history advanced",
+    "contract": "HistoryAdvanced",
+    "value": {
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 10
+    }
+  },
+  {
+    "name": "history advanced with run started",
+    "contract": "HistoryAdvanced",
+    "value": {
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 10,
+      "runStarted": "run-3"
+    }
+  },
+  {
+    "name": "history advanced with runs ended",
+    "contract": "HistoryAdvanced",
+    "value": {
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 10,
+      "runsEnded": [
+        "run-1",
+        "run-2"
+      ]
+    }
+  },
+  {
+    "name": "history advanced with no runs ended",
+    "contract": "HistoryAdvanced",
+    "value": {
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 10,
+      "runsEnded": []
+    }
+  },
+  {
+    "name": "history advanced with new branch",
+    "contract": "HistoryAdvanced",
+    "value": {
+      "explorationId": "exploration-1",
+      "branchId": "branch-c",
+      "tick": 10,
+      "newBranch": {
+        "branchId": "branch-c",
+        "name": "c",
+        "parentBranchId": "branch-main",
+        "parentTick": 8,
+        "ownTicks": [
+          10
+        ],
+        "runSpans": []
+      }
+    }
+  },
+  {
+    "name": "ingest request",
+    "contract": "IngestRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "editor": "jupyterlab",
+      "instanceId": "tab-1",
+      "events": [
+        {
+          "schemaVersion": 2,
+          "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0001",
+          "explorationId": "exploration-1",
+          "wallTimeMs": 1760000000001,
+          "userId": "local",
+          "workspaceId": "local",
+          "originId": "origin-1",
+          "type": "notebook_snapshot",
+          "payload": {
+            "path": "analysis.ipynb",
+            "notebookMetadata": {},
+            "kernelName": "python3",
+            "language": "python",
+            "cells": [
+              {
+                "cellId": "cell-1",
+                "cellType": "code",
+                "code": "print('hello')",
+                "revision": 2,
+                "metadata": {
+                  "tags": [
+                    "demo"
+                  ]
+                },
+                "outputs": [
+                  {
+                    "runId": "run-1",
+                    "items": [
+                      {
+                        "outputType": "stream",
+                        "mimeTypes": [
+                          "text/plain"
+                        ],
+                        "contentHash": "sha256:ab12",
+                        "preview": "hello",
+                        "truncated": false,
+                        "sizeBytes": 5,
+                        "searchText": "hello"
+                      }
+                    ]
+                  }
+                ],
+                "runCount": 1
+              }
+            ]
+          },
+          "authorHint": "blaym"
+        },
+        {
+          "schemaVersion": 2,
+          "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+          "explorationId": "exploration-1",
+          "wallTimeMs": 1760000000003,
+          "userId": "local",
+          "workspaceId": "local",
+          "originId": "origin-1",
+          "type": "cell_deleted",
+          "payload": {
+            "cellId": "cell-2"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "ingest request with target branch",
+    "contract": "IngestRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "editor": "jupyterlab",
+      "instanceId": "tab-1",
+      "events": [
+        {
+          "schemaVersion": 2,
+          "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0001",
+          "explorationId": "exploration-1",
+          "wallTimeMs": 1760000000001,
+          "userId": "local",
+          "workspaceId": "local",
+          "originId": "origin-1",
+          "type": "notebook_snapshot",
+          "payload": {
+            "path": "analysis.ipynb",
+            "notebookMetadata": {},
+            "kernelName": "python3",
+            "language": "python",
+            "cells": [
+              {
+                "cellId": "cell-1",
+                "cellType": "code",
+                "code": "print('hello')",
+                "revision": 2,
+                "metadata": {
+                  "tags": [
+                    "demo"
+                  ]
+                },
+                "outputs": [
+                  {
+                    "runId": "run-1",
+                    "items": [
+                      {
+                        "outputType": "stream",
+                        "mimeTypes": [
+                          "text/plain"
+                        ],
+                        "contentHash": "sha256:ab12",
+                        "preview": "hello",
+                        "truncated": false,
+                        "sizeBytes": 5,
+                        "searchText": "hello"
+                      }
+                    ]
+                  }
+                ],
+                "runCount": 1
+              }
+            ]
+          },
+          "authorHint": "blaym"
+        },
+        {
+          "schemaVersion": 2,
+          "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+          "explorationId": "exploration-1",
+          "wallTimeMs": 1760000000003,
+          "userId": "local",
+          "workspaceId": "local",
+          "originId": "origin-1",
+          "type": "cell_deleted",
+          "payload": {
+            "cellId": "cell-2"
+          }
+        }
+      ],
+      "targetBranchId": "branch-b"
+    }
+  },
+  {
+    "name": "ingest request with no events",
+    "contract": "IngestRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "editor": "jupyterlab",
+      "instanceId": "tab-1",
+      "events": []
+    }
+  },
+  {
+    "name": "ingest accepted",
+    "contract": "IngestOutcome",
+    "value": {
+      "status": "accepted",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "branchId": "branch-main",
+      "tick": 3,
+      "duplicate": false
+    }
+  },
+  {
+    "name": "ingest accepted duplicate",
+    "contract": "IngestOutcome",
+    "value": {
+      "status": "accepted",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "branchId": "branch-main",
+      "tick": 3,
+      "duplicate": true
+    }
+  },
+  {
+    "name": "ingest refused",
+    "contract": "IngestOutcome",
+    "value": {
+      "status": "refused",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "reason": "not_active_recorder",
+      "detail": "Another editor is recording this notebook."
+    }
+  },
+  {
+    "name": "ingest refused invalid event with rebuild",
+    "contract": "IngestOutcome",
+    "value": {
+      "status": "refused",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "reason": "invalid_event",
+      "detail": "The run is not running.",
+      "rebuild": {
+        "status": "invalid_event",
+        "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+        "tick": 9,
+        "reason": "unknown_run",
+        "detail": "run_finished for a run that was never started"
+      }
+    }
+  },
+  {
+    "name": "ingest refusal reason: unauthorized",
+    "contract": "IngestOutcome",
+    "value": {
+      "status": "refused",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "reason": "unauthorized",
+      "detail": "Another editor is recording this notebook."
+    }
+  },
+  {
+    "name": "ingest refusal reason: unsupported_schema_version",
+    "contract": "IngestOutcome",
+    "value": {
+      "status": "refused",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "reason": "unsupported_schema_version",
+      "detail": "Another editor is recording this notebook."
+    }
+  },
+  {
+    "name": "ingest refusal reason: unknown_branch",
+    "contract": "IngestOutcome",
+    "value": {
+      "status": "refused",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "reason": "unknown_branch",
+      "detail": "Another editor is recording this notebook."
+    }
+  },
+  {
+    "name": "ingest refusal reason: not_active_recorder",
+    "contract": "IngestOutcome",
+    "value": {
+      "status": "refused",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "reason": "not_active_recorder",
+      "detail": "Another editor is recording this notebook."
+    }
+  },
+  {
+    "name": "ingest refusal reason: invalid_event",
+    "contract": "IngestOutcome",
+    "value": {
+      "status": "refused",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "reason": "invalid_event",
+      "detail": "Another editor is recording this notebook."
+    }
+  },
+  {
+    "name": "ingest refusal reason: conflict",
+    "contract": "IngestOutcome",
+    "value": {
+      "status": "refused",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "reason": "conflict",
+      "detail": "Another editor is recording this notebook."
+    }
+  },
+  {
+    "name": "ingest refusal reason: missing_blob",
+    "contract": "IngestOutcome",
+    "value": {
+      "status": "refused",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "reason": "missing_blob",
+      "detail": "Another editor is recording this notebook."
+    }
+  },
+  {
+    "name": "ingest refusal reason: bad_first_event",
+    "contract": "IngestOutcome",
+    "value": {
+      "status": "refused",
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+      "reason": "bad_first_event",
+      "detail": "Another editor is recording this notebook."
+    }
+  },
+  {
+    "name": "ingest response",
+    "contract": "IngestResponse",
+    "value": {
+      "apiVersion": 1,
+      "outcomes": [
+        {
+          "status": "accepted",
+          "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+          "branchId": "branch-main",
+          "tick": 3,
+          "duplicate": false
+        },
+        {
+          "status": "accepted",
+          "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+          "branchId": "branch-main",
+          "tick": 3,
+          "duplicate": true
+        },
+        {
+          "status": "refused",
+          "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+          "reason": "not_active_recorder",
+          "detail": "Another editor is recording this notebook."
+        }
+      ]
+    }
+  },
+  {
+    "name": "create branch request",
+    "contract": "CreateBranchRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "fromBranchId": "branch-main",
+      "fromTick": 4,
+      "name": "try again"
+    }
+  },
+  {
+    "name": "create branch ok",
+    "contract": "CreateBranchResponse",
+    "value": {
+      "status": "ok",
+      "branch": {
+        "branchId": "branch-b",
+        "name": "try again",
+        "parentBranchId": "branch-main",
+        "parentTick": 4,
+        "ownTicks": [
+          6,
+          7,
+          9
+        ],
+        "runSpans": []
+      }
+    }
+  },
+  {
+    "name": "create branch refused: unknown_moment",
+    "contract": "CreateBranchResponse",
+    "value": {
+      "status": "refused",
+      "reason": "unknown_moment",
+      "detail": "A cell was still running at that moment."
+    }
+  },
+  {
+    "name": "create branch refused: moment_not_rebuildable",
+    "contract": "CreateBranchResponse",
+    "value": {
+      "status": "refused",
+      "reason": "moment_not_rebuildable",
+      "detail": "A cell was still running at that moment."
+    }
+  },
+  {
+    "name": "create branch refused: unsettled_moment",
+    "contract": "CreateBranchResponse",
+    "value": {
+      "status": "refused",
+      "reason": "unsettled_moment",
+      "detail": "A cell was still running at that moment."
+    }
+  },
+  {
+    "name": "create branch refused: not_on_line",
+    "contract": "CreateBranchResponse",
+    "value": {
+      "status": "refused",
+      "reason": "not_on_line",
+      "detail": "A cell was still running at that moment."
+    }
+  },
+  {
+    "name": "create branch refused: unauthorized",
+    "contract": "CreateBranchResponse",
+    "value": {
+      "status": "refused",
+      "reason": "unauthorized",
+      "detail": "A cell was still running at that moment."
+    }
+  },
+  {
+    "name": "set active branch request",
+    "contract": "SetActiveBranchRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "branchId": "branch-b"
+    }
+  },
+  {
+    "name": "set active branch ok",
+    "contract": "SetActiveBranchResponse",
+    "value": {
+      "status": "ok",
+      "branchId": "branch-b"
+    }
+  },
+  {
+    "name": "set active branch refused",
+    "contract": "SetActiveBranchResponse",
+    "value": {
+      "status": "refused",
+      "reason": "unknown_branch",
+      "detail": "No such branch."
+    }
+  },
+  {
+    "name": "set active branch refused unauthorized",
+    "contract": "SetActiveBranchResponse",
+    "value": {
+      "status": "refused",
+      "reason": "unauthorized",
+      "detail": "No such branch."
+    }
+  },
+  {
+    "name": "claim recorder request",
+    "contract": "ClaimRecorderRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "editor": "jupyterlab",
+      "instanceId": "tab-1"
+    }
+  },
+  {
+    "name": "claim recorder granted",
+    "contract": "ClaimRecorderResponse",
+    "value": {
+      "status": "granted"
+    }
+  },
+  {
+    "name": "claim recorder refused",
+    "contract": "ClaimRecorderResponse",
+    "value": {
+      "status": "refused",
+      "holderEditor": "vscode",
+      "detail": "VS Code is recording this notebook."
+    }
+  },
+  {
+    "name": "put blob response",
+    "contract": "PutBlobResponse",
+    "value": {
+      "contentHash": "sha256:ab12",
+      "storedBytes": 120,
+      "originalBytes": 400,
+      "truncated": false
+    }
+  },
+  {
+    "name": "put blob response truncated",
+    "contract": "PutBlobResponse",
+    "value": {
+      "contentHash": "sha256:ab12",
+      "storedBytes": 0,
+      "originalBytes": 0,
+      "truncated": true
+    }
+  },
+  {
+    "name": "events since request",
+    "contract": "EventsSinceRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "afterTick": 0
+    }
+  },
+  {
+    "name": "events since response",
+    "contract": "EventsSinceResponse",
+    "value": {
+      "apiVersion": 1,
+      "events": [
+        {
+          "schemaVersion": 2,
+          "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0001",
+          "explorationId": "exploration-1",
+          "branchId": "branch-main",
+          "tick": 1,
+          "wallTimeMs": 1760000000001,
+          "userId": "local",
+          "workspaceId": "local",
+          "originId": "origin-1",
+          "type": "notebook_snapshot",
+          "payload": {
+            "path": "analysis.ipynb",
+            "notebookMetadata": {},
+            "kernelName": "python3",
+            "language": "python",
+            "cells": [
+              {
+                "cellId": "cell-1",
+                "cellType": "code",
+                "code": "print('hello')",
+                "revision": 2,
+                "metadata": {
+                  "tags": [
+                    "demo"
+                  ]
+                },
+                "outputs": [
+                  {
+                    "runId": "run-1",
+                    "items": [
+                      {
+                        "outputType": "stream",
+                        "mimeTypes": [
+                          "text/plain"
+                        ],
+                        "contentHash": "sha256:ab12",
+                        "preview": "hello",
+                        "truncated": false,
+                        "sizeBytes": 5,
+                        "searchText": "hello"
+                      }
+                    ]
+                  }
+                ],
+                "runCount": 1
+              }
+            ]
+          },
+          "authorHint": "blaym"
+        },
+        {
+          "schemaVersion": 2,
+          "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0002",
+          "explorationId": "exploration-1",
+          "branchId": "branch-main",
+          "tick": 2,
+          "wallTimeMs": 1760000000002,
+          "userId": "local",
+          "workspaceId": "local",
+          "originId": "origin-1",
+          "type": "cell_inserted",
+          "payload": {
+            "cellId": "cell-2",
+            "index": 1,
+            "cellType": "markdown",
+            "code": "# Title",
+            "revision": 1,
+            "metadata": {}
+          },
+          "authorHint": "person",
+          "links": {
+            "cellId": "cell-2",
+            "cellRevision": 1
+          }
+        }
+      ],
+      "outline": {
+        "schemaVersion": 2,
+        "explorationId": "exploration-1",
+        "rootBranchId": "branch-main",
+        "highestTick": 9,
+        "branches": [
+          {
+            "branchId": "branch-main",
+            "name": "main",
+            "ownTicks": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              8
+            ],
+            "runSpans": [
+              {
+                "runId": "run-1",
+                "startedTick": 2,
+                "endedTick": 4
+              },
+              {
+                "runId": "run-2",
+                "startedTick": 5
+              }
+            ]
+          },
+          {
+            "branchId": "branch-b",
+            "name": "try again",
+            "parentBranchId": "branch-main",
+            "parentTick": 4,
+            "ownTicks": [
+              6,
+              7,
+              9
+            ],
+            "runSpans": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "events since response with no events",
+    "contract": "EventsSinceResponse",
+    "value": {
+      "apiVersion": 1,
+      "events": [],
+      "outline": {
+        "schemaVersion": 2,
+        "explorationId": "exploration-1",
+        "rootBranchId": "branch-main",
+        "highestTick": 9,
+        "branches": [
+          {
+            "branchId": "branch-main",
+            "name": "main",
+            "ownTicks": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              8
+            ],
+            "runSpans": [
+              {
+                "runId": "run-1",
+                "startedTick": 2,
+                "endedTick": 4
+              },
+              {
+                "runId": "run-2",
+                "startedTick": 5
+              }
+            ]
+          },
+          {
+            "branchId": "branch-b",
+            "name": "try again",
+            "parentBranchId": "branch-main",
+            "parentTick": 4,
+            "ownTicks": [
+              6,
+              7,
+              9
+            ],
+            "runSpans": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "timeline index request",
+    "contract": "TimelineIndexRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "branchId": "branch-main"
+    }
+  },
+  {
+    "name": "timeline index request with range and limit",
+    "contract": "TimelineIndexRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "fromTick": 2,
+      "toTick": 9,
+      "limit": 5000
+    }
+  },
+  {
+    "name": "timeline index response",
+    "contract": "TimelineIndexResponse",
+    "value": {
+      "apiVersion": 1,
+      "ticks": [
+        1,
+        2
+      ],
+      "timesMs": [
+        1760000000001,
+        1760000000002
+      ],
+      "kinds": [
+        "snapshot",
+        "run_ok"
+      ],
+      "authors": [
+        "unknown",
+        "ai"
+      ],
+      "confidences": [
+        null,
+        "guess"
+      ],
+      "cellIds": [
+        null,
+        "cell-1"
+      ],
+      "runIds": [
+        null,
+        "run-1"
+      ],
+      "truncated": false
+    }
+  },
+  {
+    "name": "timeline index response truncated",
+    "contract": "TimelineIndexResponse",
+    "value": {
+      "apiVersion": 1,
+      "ticks": [
+        1,
+        2
+      ],
+      "timesMs": [
+        1760000000001,
+        1760000000002
+      ],
+      "kinds": [
+        "snapshot",
+        "run_ok"
+      ],
+      "authors": [
+        "unknown",
+        "ai"
+      ],
+      "confidences": [
+        null,
+        "guess"
+      ],
+      "cellIds": [
+        null,
+        "cell-1"
+      ],
+      "runIds": [
+        null,
+        "run-1"
+      ],
+      "truncated": true,
+      "nextTick": 3
+    }
+  },
+  {
+    "name": "events between request",
+    "contract": "EventsBetweenRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "fromTick": 1,
+      "toTick": 2
+    }
+  },
+  {
+    "name": "events between request with maxEvents",
+    "contract": "EventsBetweenRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "fromTick": 1,
+      "toTick": 2,
+      "maxEvents": 2000
+    }
+  },
+  {
+    "name": "events between response",
+    "contract": "EventsBetweenResponse",
+    "value": {
+      "apiVersion": 1,
+      "events": [
+        {
+          "schemaVersion": 2,
+          "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0001",
+          "explorationId": "exploration-1",
+          "branchId": "branch-main",
+          "tick": 1,
+          "wallTimeMs": 1760000000001,
+          "userId": "local",
+          "workspaceId": "local",
+          "originId": "origin-1",
+          "type": "notebook_snapshot",
+          "payload": {
+            "path": "analysis.ipynb",
+            "notebookMetadata": {},
+            "kernelName": "python3",
+            "language": "python",
+            "cells": [
+              {
+                "cellId": "cell-1",
+                "cellType": "code",
+                "code": "print('hello')",
+                "revision": 2,
+                "metadata": {
+                  "tags": [
+                    "demo"
+                  ]
+                },
+                "outputs": [
+                  {
+                    "runId": "run-1",
+                    "items": [
+                      {
+                        "outputType": "stream",
+                        "mimeTypes": [
+                          "text/plain"
+                        ],
+                        "contentHash": "sha256:ab12",
+                        "preview": "hello",
+                        "truncated": false,
+                        "sizeBytes": 5,
+                        "searchText": "hello"
+                      }
+                    ]
+                  }
+                ],
+                "runCount": 1
+              }
+            ]
+          },
+          "authorHint": "blaym"
+        },
+        {
+          "schemaVersion": 2,
+          "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0002",
+          "explorationId": "exploration-1",
+          "branchId": "branch-main",
+          "tick": 2,
+          "wallTimeMs": 1760000000002,
+          "userId": "local",
+          "workspaceId": "local",
+          "originId": "origin-1",
+          "type": "cell_inserted",
+          "payload": {
+            "cellId": "cell-2",
+            "index": 1,
+            "cellType": "markdown",
+            "code": "# Title",
+            "revision": 1,
+            "metadata": {}
+          },
+          "authorHint": "person",
+          "links": {
+            "cellId": "cell-2",
+            "cellRevision": 1
+          }
+        }
+      ],
+      "truncated": false
+    }
+  },
+  {
+    "name": "events between response truncated",
+    "contract": "EventsBetweenResponse",
+    "value": {
+      "apiVersion": 1,
+      "events": [
+        {
+          "schemaVersion": 2,
+          "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0001",
+          "explorationId": "exploration-1",
+          "branchId": "branch-main",
+          "tick": 1,
+          "wallTimeMs": 1760000000001,
+          "userId": "local",
+          "workspaceId": "local",
+          "originId": "origin-1",
+          "type": "notebook_snapshot",
+          "payload": {
+            "path": "analysis.ipynb",
+            "notebookMetadata": {},
+            "kernelName": "python3",
+            "language": "python",
+            "cells": [
+              {
+                "cellId": "cell-1",
+                "cellType": "code",
+                "code": "print('hello')",
+                "revision": 2,
+                "metadata": {
+                  "tags": [
+                    "demo"
+                  ]
+                },
+                "outputs": [
+                  {
+                    "runId": "run-1",
+                    "items": [
+                      {
+                        "outputType": "stream",
+                        "mimeTypes": [
+                          "text/plain"
+                        ],
+                        "contentHash": "sha256:ab12",
+                        "preview": "hello",
+                        "truncated": false,
+                        "sizeBytes": 5,
+                        "searchText": "hello"
+                      }
+                    ]
+                  }
+                ],
+                "runCount": 1
+              }
+            ]
+          },
+          "authorHint": "blaym"
+        },
+        {
+          "schemaVersion": 2,
+          "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0002",
+          "explorationId": "exploration-1",
+          "branchId": "branch-main",
+          "tick": 2,
+          "wallTimeMs": 1760000000002,
+          "userId": "local",
+          "workspaceId": "local",
+          "originId": "origin-1",
+          "type": "cell_inserted",
+          "payload": {
+            "cellId": "cell-2",
+            "index": 1,
+            "cellType": "markdown",
+            "code": "# Title",
+            "revision": 1,
+            "metadata": {}
+          },
+          "authorHint": "person",
+          "links": {
+            "cellId": "cell-2",
+            "cellRevision": 1
+          }
+        }
+      ],
+      "truncated": true,
+      "nextTick": 3
+    }
+  },
+  {
+    "name": "search request",
+    "contract": "SearchRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "query": "residuals"
+    }
+  },
+  {
+    "name": "search request with kinds and limit",
+    "contract": "SearchRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "query": "residuals",
+      "kinds": [
+        "code",
+        "chat",
+        "output_text",
+        "table_columns",
+        "chart_text"
+      ],
+      "limit": 20
+    }
+  },
+  {
+    "name": "search hit",
+    "contract": "SearchHit",
+    "value": {
+      "branchId": "branch-main",
+      "tick": 5,
+      "kind": "code",
+      "snippet": "plot(residuals)"
+    }
+  },
+  {
+    "name": "search hit kind: chat",
+    "contract": "SearchHit",
+    "value": {
+      "branchId": "branch-main",
+      "tick": 5,
+      "kind": "chat",
+      "snippet": "plot(residuals)"
+    }
+  },
+  {
+    "name": "search hit kind: output_text",
+    "contract": "SearchHit",
+    "value": {
+      "branchId": "branch-main",
+      "tick": 5,
+      "kind": "output_text",
+      "snippet": "plot(residuals)"
+    }
+  },
+  {
+    "name": "search hit kind: table_columns",
+    "contract": "SearchHit",
+    "value": {
+      "branchId": "branch-main",
+      "tick": 5,
+      "kind": "table_columns",
+      "snippet": "plot(residuals)"
+    }
+  },
+  {
+    "name": "search hit kind: chart_text",
+    "contract": "SearchHit",
+    "value": {
+      "branchId": "branch-main",
+      "tick": 5,
+      "kind": "chart_text",
+      "snippet": "plot(residuals)"
+    }
+  },
+  {
+    "name": "search response",
+    "contract": "SearchResponse",
+    "value": {
+      "apiVersion": 1,
+      "hits": [
+        {
+          "branchId": "branch-main",
+          "tick": 5,
+          "kind": "code",
+          "snippet": "plot(residuals)"
+        }
+      ]
+    }
+  },
+  {
+    "name": "store limits",
+    "contract": "StoreLimits",
+    "value": {
+      "snapshotInterval": 200,
+      "inlineOutputBytes": 16384,
+      "maxStoredOutputBytes": 10485760,
+      "truncatedPreviewBytes": 262144,
+      "indexedTextBytesPerItem": 65536,
+      "chatMessageMaxBytes": 1048576,
+      "blobGzipLevel": 6
+    }
+  },
+  {
+    "name": "store limits empty",
+    "contract": "StoreLimits",
+    "value": {}
+  },
+  {
+    "name": "store limits partial",
+    "contract": "StoreLimits",
+    "value": {
+      "snapshotInterval": 50
+    }
+  },
+  {
+    "name": "service info",
+    "contract": "ServiceInfo",
+    "value": {
+      "apiVersion": 1,
+      "schemaVersion": 2
+    }
+  },
+  {
+    "name": "state at request",
+    "contract": "StateAtRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 4
+    }
+  },
+  {
+    "name": "outline request",
+    "contract": "OutlineRequest",
+    "value": {
+      "explorationId": "exploration-1"
+    }
+  },
+  {
+    "name": "get blob request",
+    "contract": "GetBlobRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "contentHash": "sha256:ab12"
+    }
+  },
+  {
+    "name": "store limits: gzip level 1 and 9 (bounds)",
+    "contract": "StoreLimits",
+    "value": {
+      "blobGzipLevel": 1
+    }
+  },
+  {
+    "name": "store limits: gzip level 9",
+    "contract": "StoreLimits",
+    "value": {
+      "blobGzipLevel": 9
+    }
+  },
+  {
+    "name": "store limits: zero inline and preview bytes",
+    "contract": "StoreLimits",
+    "value": {
+      "inlineOutputBytes": 0,
+      "truncatedPreviewBytes": 0
+    }
+  },
+  {
+    "name": "search request: limit 1 (bound)",
+    "contract": "SearchRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "query": "residuals",
+      "limit": 1
+    }
+  },
+  {
+    "name": "events since request: afterTick 0 (bound)",
+    "contract": "EventsSinceRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "afterTick": 0
+    }
+  },
+  {
+    "name": "ingest request: several event kinds",
+    "contract": "IngestRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "editor": "jupyterlab",
+      "instanceId": "tab-1",
+      "events": [
+        {
+          "schemaVersion": 2,
+          "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0001",
+          "explorationId": "exploration-1",
+          "wallTimeMs": 1760000000001,
+          "userId": "local",
+          "workspaceId": "local",
+          "originId": "origin-1",
+          "type": "notebook_snapshot",
+          "payload": {
+            "path": "analysis.ipynb",
+            "notebookMetadata": {},
+            "kernelName": "python3",
+            "language": "python",
+            "cells": [
+              {
+                "cellId": "cell-1",
+                "cellType": "code",
+                "code": "print('hello')",
+                "revision": 2,
+                "metadata": {
+                  "tags": [
+                    "demo"
+                  ]
+                },
+                "outputs": [
+                  {
+                    "runId": "run-1",
+                    "items": [
+                      {
+                        "outputType": "stream",
+                        "mimeTypes": [
+                          "text/plain"
+                        ],
+                        "contentHash": "sha256:ab12",
+                        "preview": "hello",
+                        "truncated": false,
+                        "sizeBytes": 5,
+                        "searchText": "hello"
+                      }
+                    ]
+                  }
+                ],
+                "runCount": 1
+              }
+            ]
+          },
+          "authorHint": "blaym"
+        },
+        {
+          "schemaVersion": 2,
+          "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0003",
+          "explorationId": "exploration-1",
+          "wallTimeMs": 1760000000003,
+          "userId": "local",
+          "workspaceId": "local",
+          "originId": "origin-1",
+          "type": "cell_deleted",
+          "payload": {
+            "cellId": "cell-2"
+          }
+        },
+        {
+          "schemaVersion": 2,
+          "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0001",
+          "explorationId": "exploration-1",
+          "wallTimeMs": 1760000000001,
+          "userId": "local",
+          "workspaceId": "local",
+          "originId": "origin-1",
+          "type": "notebook_snapshot",
+          "payload": {
+            "path": "analysis.ipynb",
+            "notebookMetadata": {},
+            "kernelName": "python3",
+            "language": "python",
+            "cells": [
+              {
+                "cellId": "cell-1",
+                "cellType": "code",
+                "code": "print('hello')",
+                "revision": 2,
+                "metadata": {
+                  "tags": [
+                    "demo"
+                  ]
+                },
+                "outputs": [
+                  {
+                    "runId": "run-1",
+                    "items": [
+                      {
+                        "outputType": "stream",
+                        "mimeTypes": [
+                          "text/plain"
+                        ],
+                        "contentHash": "sha256:ab12",
+                        "preview": "hello",
+                        "truncated": false,
+                        "sizeBytes": 5,
+                        "searchText": "hello"
+                      }
+                    ]
+                  }
+                ],
+                "runCount": 1
+              }
+            ]
+          },
+          "authorHint": "blaym"
+        }
+      ]
+    }
+  },
+  {
+    "name": "gap reason: switched_off",
+    "contract": "BlaymEvent",
+    "value": {
+      "schemaVersion": 2,
+      "eventId": "3f2b8c1e-5a7d-4e19-9c3b-1d2e4f6a0017",
+      "explorationId": "exploration-1",
+      "branchId": "branch-main",
+      "tick": 22,
+      "wallTimeMs": 1760000000022,
+      "userId": "local",
+      "workspaceId": "local",
+      "originId": "origin-1",
+      "type": "recording_gap_started",
+      "payload": {
+        "gapId": "gap-1",
+        "source": "browser",
+        "reason": "switched_off"
+      }
+    }
+  },
+  {
+    "name": "run output group: snapshot runId",
+    "contract": "RunOutputs",
+    "value": {
+      "runId": "snapshot:evt-1",
+      "items": [
+        {
+          "outputType": "stream",
+          "mimeTypes": [
+            "text/plain"
+          ],
+          "contentHash": "sha256:ab12",
+          "preview": "hello",
+          "truncated": false,
+          "sizeBytes": 5,
+          "searchText": "hello"
+        }
+      ]
+    }
+  },
+  {
+    "name": "resolve cell revision request",
+    "contract": "ResolveCellRevisionRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "cellId": "cell-1",
+      "code": "x = 1"
+    }
+  },
+  {
+    "name": "resolve cell revision request with branch",
+    "contract": "ResolveCellRevisionRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "cellId": "cell-1",
+      "code": "x = 1",
+      "branchId": "branch-main"
+    }
+  },
+  {
+    "name": "resolve cell revision request: empty code",
+    "contract": "ResolveCellRevisionRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "cellId": "cell-1",
+      "code": ""
+    }
+  },
+  {
+    "name": "resolve cell revision ok",
+    "contract": "ResolveCellRevisionResponse",
+    "value": {
+      "status": "ok",
+      "cellRevision": 3
+    }
+  },
+  {
+    "name": "resolve cell revision unknown cell",
+    "contract": "ResolveCellRevisionResponse",
+    "value": {
+      "status": "unknown_cell"
+    }
+  },
+  {
+    "name": "resolve cell revision code differs",
+    "contract": "ResolveCellRevisionResponse",
+    "value": {
+      "status": "code_differs",
+      "currentRevision": 5
+    }
+  },
+  {
+    "name": "resolve cell revision unknown history",
+    "contract": "ResolveCellRevisionResponse",
+    "value": {
+      "status": "unknown_history"
+    }
+  },
+  {
+    "name": "prepare outputs request",
+    "contract": "PrepareOutputsRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        }
+      ]
+    }
+  },
+  {
+    "name": "prepare outputs request: no outputs",
+    "contract": "PrepareOutputsRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "outputs": []
+    }
+  },
+  {
+    "name": "prepare outputs request: 200 outputs (bound)",
+    "contract": "PrepareOutputsRequest",
+    "value": {
+      "explorationId": "exploration-1",
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": "hi\n"
+        }
+      ]
+    }
+  },
+  {
+    "name": "prepare outputs response",
+    "contract": "PrepareOutputsResponse",
+    "value": {
+      "apiVersion": 1,
+      "items": [
+        {
+          "outputType": "stream",
+          "mimeTypes": [
+            "text/plain"
+          ],
+          "contentHash": "sha256:ab12",
+          "preview": "hello",
+          "truncated": false,
+          "sizeBytes": 5,
+          "searchText": "hello"
+        }
+      ]
+    }
+  },
+  {
+    "name": "prepare outputs response: no items",
+    "contract": "PrepareOutputsResponse",
+    "value": {
+      "apiVersion": 1,
+      "items": []
+    }
+  },
+  {
+    "name": "prepare outputs response: two items",
+    "contract": "PrepareOutputsResponse",
+    "value": {
+      "apiVersion": 1,
+      "items": [
+        {
+          "outputType": "stream",
+          "mimeTypes": [
+            "text/plain"
+          ],
+          "contentHash": "sha256:ab12",
+          "preview": "hello",
+          "truncated": false,
+          "sizeBytes": 5,
+          "searchText": "hello"
+        },
+        {
+          "outputType": "stream",
+          "mimeTypes": [
+            "text/plain"
+          ],
+          "contentHash": "sha256:ab12",
+          "preview": "hello",
+          "truncated": false,
+          "sizeBytes": 5,
+          "searchText": "hello"
+        }
+      ]
+    }
+  },
+  {
+    "name": "notebook registration",
+    "contract": "NotebookRegistration",
+    "value": {
+      "path": "analysis.ipynb",
+      "editor": "jupyterlab",
+      "instanceId": "tab-1",
+      "cellIdsStable": true,
+      "fingerprint": {
+        "nbformat": "4.5",
+        "sourceHash": "sha256:ab12"
+      },
+      "cellAliases": {}
+    }
+  },
+  {
+    "name": "notebook registration: old notebook with aliases",
+    "contract": "NotebookRegistration",
+    "value": {
+      "path": "analysis.ipynb",
+      "editor": "jupyterlab",
+      "instanceId": "tab-1",
+      "cellIdsStable": false,
+      "fingerprint": {
+        "nbformat": "4.4",
+        "sourceHash": "sha256:cd34"
+      },
+      "cellAliases": {
+        "tmp-1": "cell-1"
+      }
+    }
+  },
+  {
+    "name": "notebook registration: all options",
+    "contract": "NotebookRegistration",
+    "value": {
+      "path": "analysis.ipynb",
+      "editor": "jupyterlab",
+      "instanceId": "tab-1",
+      "cellIdsStable": true,
+      "fingerprint": {
+        "nbformat": "4.5",
+        "cellIds": [
+          "cell-1",
+          "cell-2"
+        ],
+        "sourceHash": "sha256:ab12"
+      },
+      "cellAliases": {},
+      "setRecording": true,
+      "collaboration": false,
+      "takeover": true
+    }
+  },
+  {
+    "name": "notebook status",
+    "contract": "NotebookStatus",
+    "value": {
+      "apiVersion": 1,
+      "notebookId": "nb-1",
+      "explorationId": "nb-1",
+      "recording": true,
+      "active": true,
+      "needsRegister": false,
+      "needsResync": false,
+      "runsOpen": 0,
+      "openGaps": [],
+      "cellRevisions": {
+        "cell-1": 3
+      },
+      "notices": []
+    }
+  },
+  {
+    "name": "notebook status: other recorder active",
+    "contract": "NotebookStatus",
+    "value": {
+      "apiVersion": 1,
+      "notebookId": "nb-1",
+      "explorationId": "nb-1",
+      "recording": true,
+      "active": false,
+      "needsRegister": false,
+      "needsResync": false,
+      "runsOpen": 0,
+      "openGaps": [],
+      "cellRevisions": {
+        "cell-1": 3
+      },
+      "notices": [],
+      "holderInstanceId": "tab-2",
+      "reason": "other_recorder_active"
+    }
+  },
+  {
+    "name": "notebook status: open gaps, notices and resync",
+    "contract": "NotebookStatus",
+    "value": {
+      "apiVersion": 1,
+      "notebookId": "nb-1",
+      "explorationId": "nb-1",
+      "recording": true,
+      "active": true,
+      "needsRegister": false,
+      "needsResync": true,
+      "runsOpen": 2,
+      "openGaps": [
+        {
+          "gapId": "gap-1",
+          "source": "browser",
+          "reason": "switched_off"
+        }
+      ],
+      "cellRevisions": {
+        "cell-1": 3
+      },
+      "notices": [
+        {
+          "code": "moved"
+        },
+        {
+          "code": "copied"
+        }
+      ]
+    }
+  }
+]

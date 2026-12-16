@@ -1,0 +1,7 @@
+Blaym for Jupyter contracts (blaym-notebook-types)
+Copyright 2026 Gary Pate
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This package bundles no third-party code. The Pydantic models are generated
+from the project's own TypeScript contracts.

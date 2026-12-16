@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling>=1.5.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "blaym-notebook-types"
+version = "0.1.0"
+description = "Shared Blaym Jupyter contracts: Pydantic models and JSON Schema"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.11"
+classifiers = [
+    "License :: OSI Approved :: Apache Software License",
+    "Framework :: Jupyter",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = ["pydantic>=2"]
+
+[project.urls]
+Homepage = "https://github.com/EngineSeer40/blaym-notebook-types"
+Issues = "https://github.com/EngineSeer40/blaym-notebook-types/issues"
+Source = "https://github.com/EngineSeer40/blaym-notebook-types"
+[project.optional-dependencies]
+dev = [
+    # Pinned: generated output depends on these exact versions (python:check).
+    "datamodel-code-generator==0.99.0",
+    "black==26.10.1",
+    "isort==8.0.1",
+    "pytest",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["python/blaym_notebook_types"]
+
+[tool.pytest.ini_options]
+testpaths = ["python/tests"]

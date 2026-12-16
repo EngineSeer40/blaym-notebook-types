@@ -1,0 +1,35 @@
+{
+  "name": "blaym-notebook-types",
+  "version": "0.1.0",
+  "description": "Shared Blaym Jupyter contracts and protocol types",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "schema"
+  ],
+  "scripts": {
+    "build": "tsc && npm run schema && npm run python:generate",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist",
+    "schema": "ts-json-schema-generator --path src/contracts.ts --type '*' --tsconfig tsconfig.json -o schema/blaym-jupyter-contracts.schema.json && mkdir -p python/blaym_notebook_types/schema && cp schema/blaym-jupyter-contracts.schema.json python/blaym_notebook_types/schema/blaym-jupyter-contracts.schema.json",
+    "schema:check": "tmp=$(mktemp) && ts-json-schema-generator --path src/contracts.ts --type '*' --tsconfig tsconfig.json -o \"$tmp\" && diff -u schema/blaym-jupyter-contracts.schema.json \"$tmp\" && diff -u python/blaym_notebook_types/schema/blaym-jupyter-contracts.schema.json \"$tmp\"; rc=$?; rm -f \"$tmp\"; exit $rc",
+    "test": "jest",
+    "python:generate": "scripts/generate-python.sh",
+    "python:check": "scripts/check-python.sh",
+    "python:test": ".venv/bin/python -m pytest -q python/tests",
+    "fixtures": "python3 scripts/make-fixtures.py"
+  },
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "jest": "^30.5.2",
+    "ts-jest": "^29.4.15",
+    "ts-json-schema-generator": "^2.4.0",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1"
+  }
+}

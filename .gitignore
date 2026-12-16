@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+
+# Local-only internal docs — never published
+docs/
+.venv/
+__pycache__/
+*.egg-info/
